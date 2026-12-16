@@ -10,3 +10,10 @@ Order of choice:
 3. Never reuse the same player photo for a different player's story. Never photos from BCCI, ICC, PTI,
    ANI, Getty, Cricinfo or news sites (copyrighted).
 All Pexels, free to use; credit "📷 Representative image (Pexels)".
+
+## Templates
+- Match RESULT: tools/result.py (no player photo needed; stadium/ photo tinted in the winner's colour):
+  python3 result.py out.png photos/cricket/stadium/<id>.jpg "<WINNER>" "won by X runs|wickets" "IND" "397/8" "50 overs" "SL" "345/10" "48.2 overs" "<top performers>" "<series status>"
+  Use a team-celebration photo instead of the stadium only if a licensed one exists (Wikimedia Commons, credited).
+- Player MILESTONE (50/100/5 wickets): hero.py with that player's own cut-out (celebrating). No cut-out of that player = use news.py with a stadium/ or action/ photo.
+- WICKET / player out: news.py with an action/ photo or that player's own photo (dejected).
