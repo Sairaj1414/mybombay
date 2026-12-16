@@ -20,7 +20,3 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 2. A matching place or subject from this library, marked "Rep. image" on the card and "Representative image" in the caption.
 3. Nothing fits: skip the story, or send it to the owner for a photo. Never a photo of a different person, a different event, or a lookalike place.
 
-## Circle photo (news.py 7th argument) — every news post gets one
-- Best: a real public person tied to the story (minister, official, player, celebrity), from a licensed photo, credited.
-- Otherwise: a representative person doing the story's activity (commuter, worker, cleaner), ideally a silhouette or face not clearly identifiable.
-- Never: the accused, a victim, a minor, a private person named in the story, or a stock face placed where it reads as the accused.

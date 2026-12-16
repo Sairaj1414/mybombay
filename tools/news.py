@@ -1,11 +1,10 @@
 """News card, 1080x1350: photo on top, category tag, big condensed headline (*words* in yellow),
 one-line summary, source footer.
-Usage: python3 news.py out.png photo.jpg "TAG" "Headline with *key words*" "Short summary" "Source: PTI" [person.jpg]
-person.jpg: a person tied to the story, shown in a ringed circle on the right (never the accused or a victim).
+Usage: python3 news.py out.png photo.jpg "TAG" "Headline with *key words*" "Short summary" "Source: PTI"
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
-from design import fit, tokens, circle
+from design import fit, tokens
 
 W, H, M = 1080, 1350, 56
 ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
@@ -25,7 +24,7 @@ def layout(d, text, size, width):
     lines.append(line)
     return font, sp, lines
 
-def news(out, photo, tag, headline, summary, source, person=""):
+def news(out, photo, tag, headline, summary, source):
     im = Image.new("RGB", (W, H), NAVY)
     ph = ImageEnhance.Contrast(fit(photo, W, PHOTO_H)).enhance(1.08)
     im.paste(ph, (0, 0))
@@ -34,8 +33,6 @@ def news(out, photo, tag, headline, summary, source, person=""):
     im.paste(Image.new("RGB", (W, 300), NAVY), (0, PHOTO_H - 300), fade)
     top = Image.linear_gradient("L").rotate(180).resize((W, 180)).point(lambda v: int(v * 0.6))
     im.paste(Image.new("RGB", (W, 180), (0, 0, 0)), (0, 0), top)
-    if person:  # circle sits above the headline block so it never covers text
-        circle(im, person, W - M - 150, 545, 150, ring=10)
     d = ImageDraw.Draw(im)
 
     # brand
