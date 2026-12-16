@@ -5,19 +5,19 @@ Add the swipe pill on every slide except the last: python3 swipe.py out.png out.
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
-from design import wrap, fit
+from design import wrap, show
 from news import W, H, M, IN, YEL, WHITE, NAVY, layout
 
-PH = 560
+PH = 680
 
 def fact(out, photo, num, heading, body, source):
     im = Image.new("RGB", (W, H), NAVY)
     top = 170
     if photo != "-":
-        im.paste(fit(photo, W, PH), (0, 0))
-        fade = Image.linear_gradient("L").resize((W, 220))  # photo melts into black, like news.py
-        im.paste(Image.new("RGB", (W, 220), NAVY), (0, PH - 220), fade)
-        top = PH - 200
+        im.paste(show(photo, W, PH), (0, 0))
+        fade = Image.linear_gradient("L").resize((W, 140))  # photo melts into black, like news.py
+        im.paste(Image.new("RGB", (W, 140), NAVY), (0, PH - 140), fade)
+        top = PH - 170
     d = ImageDraw.Draw(im)
     bf = ImageFont.truetype(IN + "InterDisplay-Black.otf", 30)
     bw = d.textlength("MY BOMBAY", font=bf)
@@ -26,7 +26,7 @@ def fact(out, photo, num, heading, body, source):
 
     nf = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf", 150)
     d.text((M, top), num.upper(), font=nf, fill=YEL, stroke_width=4, stroke_fill=NAVY)
-    y = top + 230
+    y = top + 210
     font, sp, lines = layout(d, heading, 84, W - 2 * M)
     assert len(lines) <= 3, "heading too long: max 3 lines"
     for line in lines:
@@ -38,7 +38,7 @@ def fact(out, photo, num, heading, body, source):
     sf = ImageFont.truetype(IN + "Inter-Medium.otf", 40)
     for ln in wrap(d, body, sf, W - 2 * M):
         d.text((M, y), ln, font=sf, fill=(225, 225, 225)); y += 56
-    assert y <= 1110, "body too long: it would hit the swipe pill"
+    assert y <= 1125, "body too long: it would hit the swipe pill"
 
     d.line([M, H - 92, W - M, H - 92], fill=(55, 55, 55), width=2)
     ff = ImageFont.truetype(IN + "Inter-SemiBold.otf", 28)

@@ -5,7 +5,7 @@ Usage:
   python3 design.py reel out.mp4 "TAG" "Headline with *key words*" "Line 1|Line 2|Line 3" "Source"
 """
 import os, subprocess, sys, tempfile
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 INK, WHITE, YEL, RED, MUTE = (10, 12, 20), (255, 255, 255), (255, 214, 0), (226, 30, 45), (150, 156, 170)
 F = "/usr/share/fonts/opentype/inter/"
@@ -195,6 +195,21 @@ def fit(path, w, h):
     im = Image.new("RGB", (w, h), (58, 64, 82))
     ImageDraw.Draw(im).text((w // 2, h // 2), "PHOTO", font=font("Inter-Bold.otf", max(24, w // 10)), fill=(120, 128, 150), anchor="mm")
     return im
+
+def show(path, w, h, keep=0.82):
+    """Like fit(), but never hides much of the photo: if cover-crop would keep < `keep` of it,
+    the whole photo is shown on a blurred, darkened copy of itself (owner: no half-hidden photos)."""
+    if not (path and os.path.exists(path)):
+        return fit(path, w, h)
+    im = Image.open(path).convert("RGB")
+    r, R = im.width / im.height, w / h
+    if min(r / R, R / r) >= keep:
+        return fit(path, w, h)
+    bg = fit(path, w, h).filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.45))
+    s = min(w / im.width, h / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    bg.paste(im, ((w - im.width) // 2, (h - im.height) // 2))
+    return bg
 
 def circle(im, path, cx, cy, r, ring=10):
     ph = fit(path, 2 * r, 2 * r)

@@ -4,7 +4,7 @@ Usage: python3 news.py out.png photo.jpg "TAG" "Headline with *key words*" "Shor
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
-from design import fit, tokens
+from design import show, tokens
 
 W, H, M = 1080, 1350, 56
 ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
@@ -26,7 +26,7 @@ def layout(d, text, size, width):
 
 def news(out, photo, tag, headline, summary, source):
     im = Image.new("RGB", (W, H), NAVY)
-    ph = ImageEnhance.Contrast(fit(photo, W, PHOTO_H)).enhance(1.08)
+    ph = ImageEnhance.Contrast(show(photo, W, PHOTO_H)).enhance(1.08)
     im.paste(ph, (0, 0))
     # photo melts into the navy panel
     fade = Image.linear_gradient("L").resize((W, 300))
