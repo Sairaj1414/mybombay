@@ -4,7 +4,6 @@ SETUP
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).
 - Read posts/news-log.txt (one line per handled story: date | headline | source URL | article time | photo source).
 - Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp). Never repost a story in the log or on the page, even reworded.
-- Pending clips: if posts/clips.txt has ASKED lines, check the page inbox ONCE (instagram_list_all_conversations) for replies from those handles. Clear "yes" -> mark YES with the reply time; "no" -> NO; asked > 24 h ago with no reply -> DROPPED.
 
 1. FIND FRESH STORIES
 - WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today". Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
@@ -36,15 +35,6 @@ SETUP
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt (end the line with "| posts/<file>.jpg"; the night summary reuses it). Commit, push, check raw URL = 200.
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.
-
-6c. CLIP REQUEST (owner, 2026-12-17; phase 1: the owner sends the messages himself)
-- For each card posted this run, search (WebSearch) for a fresh video of THIS event posted by an ordinary person on Instagram/X/YouTube.
-  Never news channels, news sites, ANI/PTI/Reuters, or anything with a channel logo/watermark. Never download it yet.
-- Found one -> append to posts/clips.txt: "<date> | <story slug> | <clip URL> | @<uploader> | ASKED" and put in the report:
-  the clip link + a ready message for the owner to send from @mybombay.in:
-  "Hi! Can @mybombay.in share your video of <story> on our page with full credit to you? Reply YES to allow 🙏"
-- A clip is used ONLY after the uploader's YES is in the inbox (or the owner confirms it). Credit "🎥 @<uploader>" in the caption.
-  No reply / no -> never use it. (Building the Reel from a YES clip: not automated yet; report it to the owner.)
 
 6b. NO POSTABLE STORY this run -> follow tools/flows/backup.md (one evergreen post, if its limits allow).
 
