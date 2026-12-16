@@ -19,7 +19,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 ## Known limits
 - Instagram connector (mcp.ai) Basic plan = 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
-  Upgrade link (owner only): https://api.mcp.ai/billing/checkout/bci_CfUb4pgt5C34D3g19e1c04tD
+  Upgrade (owner only): https://app.mcp.ai/mcps/instagram/subscribe (checkout links change per error; use this stable page)
 - Save calls: fetch recent media once per run (not before every post); get the permalink only once per post.
 
 ## How to learn (do this at the end of every run)
@@ -42,3 +42,4 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 - 2026-12-16: Free licensed HD action/team photos of current cricketers are almost nonexistent -> use result.py design + stadium photos; ask owner for player photos.
 - 2026-12-16: Search results saying "0 days ago" can still be old -> always read the article's own timestamp.
 - 2026-12-16: Stock photos of identifiable people must not be shown in a bad light (Pexels license) -> for "offender" stories use faceless shots (hands, feet, silhouettes) or a place photo.
+- 2026-12-16: Hourly run at 19:41 IST hit the daily limit on its first call (limit used up earlier) -> until 03:00 UTC, make only the one get-media call, then stop and report; don't search or build cards that can't be posted.
