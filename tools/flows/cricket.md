@@ -1,5 +1,6 @@
 # CRICKET flow — most relevant photo for each cricket post (not always the same player)
 
+OWNER RULE: cricket checks run ONLY on days India's men's team plays (checked each morning with fetch_sports_data); no checks on other days.
 OWNER RULE: if India loses a match, do NOT post the result or anything celebrating the opponent. Skip it and just report to the owner.
 
 Order of choice:
@@ -19,3 +20,13 @@ All Pexels, free to use; credit "📷 Representative image (Pexels)".
   Use a team-celebration photo instead of the stadium only if a licensed one exists (Wikimedia Commons, credited).
 - Player MILESTONE (50/100/5 wickets): hero.py with that player's own cut-out (celebrating). No cut-out of that player = use news.py with a stadium/ or action/ photo.
 - WICKET / player out: news.py with an action/ photo or that player's own photo (dejected).
+
+
+## MATCH DAY LOOP (daily cricket task)
+1. Morning: fetch_sports_data scores, league cricket, team India. Keep only India men's senior matches (skip Women, India A, U19) starting today (IST). None -> stop, post nothing, no report.
+2. Match today: send_later to this session at the start time. Then every 5 min: fetch game_stats and post only big moments:
+   - an Indian century or 5-wicket haul
+   - India's innings total
+   - the result, ONLY if India win or tie (never post an opponent win)
+   Each post must be verified first. Never post the same moment twice (check posts/news-log.txt).
+3. After the result (or abandonment), stop the loop and send one short report.
