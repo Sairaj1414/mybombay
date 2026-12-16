@@ -50,3 +50,4 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 - 2026-12-16: FPJ "Updated" time can be hours/days after the event (racecourse ruling was on LiveLaw the day before; Metro 5 trials began "on Monday") -> check the event date in the text and search other outlets for an earlier report before calling it fresh.
 - 2026-12-16: Fresh FPJ-only stories had no 2nd outlet within the hour -> skip them (don't post single-source); they may qualify next run if another outlet picks them up with a new development.
 
+- 2026-12-16: 20:41 IST run found 0 qualifying stories (only follow-ups; AICWA letter on Balaji firing first reported ~17:21 IST, Scroll aquifers = single-source feature) -> NewsNow ?type=ln "Latest" list is the fastest freshness check; if nothing there is < 2 h and Mumbai-specific, skip early and post nothing.
