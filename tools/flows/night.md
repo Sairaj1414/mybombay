@@ -1,0 +1,37 @@
+# NIGHT SUMMARY flow (daily, ~22:45 IST): one carousel "Today in Mumbai" = cover + today's top posted stories
+
+Owner asked for this on 2026-12-16. It only repeats stories the page ALREADY posted today (already verified),
+so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
+
+1. TODAY'S POSTS
+- Current time IST. Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp,media_type, limit 30).
+- Keep posts from today (IST). Drop: weather posts, earlier night summaries, stories/reels.
+- Cricket: keep only ONE card per match (the result if India won/tied, else the latest innings/milestone card).
+  Duplicates of the same story (e.g. two century posts): keep one.
+- Order: biggest Mumbai story first, cricket last. Max 9 stories (carousel limit is 10 items incl. cover).
+- Fewer than 2 stories -> post nothing, report why, stop.
+
+2. SLIDES
+- For each kept post, use the exact card that was posted: posts/<date>-*.jpg (the log line's file if listed,
+  else the file whose name matches the story). Read it to confirm it is the posted card (same headline).
+  Not found -> skip that story (don't rebuild from memory).
+- Cover (new file every day):
+  cd tools && python3 news.py out.png photos/weather/clear/<dusk/skyline photo, different from yesterday> "NIGHT SUMMARY" "Today in *Mumbai*" "<Weekday>, <D Month>. <3-4 topics, short, ' · ' separated>" "Daily roundup"
+  Note: *highlight* markers only work around whole words separated by spaces (no "*word*:").
+  Read the cover: big text, nothing cut off, summary max 2 lines.
+
+3. PUBLISH (one carousel)
+- Cover JPG q92 -> posts/<YYYY-MM-DD>-night-cover.jpg. Commit, push, check every slide's raw URL = 200
+  (https://raw.githubusercontent.com/Sairaj1414/mybombay/main/posts/<file>).
+- instagram_create_carousel_container (ig_user_id "me", child_image_urls [cover, slide1, ...], caption)
+  -> instagram_post_ig_user_media_publish (creation_id) -> instagram_get_ig_media (fields permalink).
+- On "Bad Gateway": check the page first so nothing posts twice, wait 30 s, retry (max 3).
+- Caption (English, from the posted captions only):
+  "TODAY IN MUMBAI 🌙 <D Month>"
+  one line per story: "1. <short headline>" (no emoji on tragedy lines)
+  "Which story caught your eye? 👇" (drop it if the day's top story is a death/tragedy)
+  "Swipe for details. Sources and photo credits are on each post."
+  #MumbaiNews #Mumbai #MumbaiToday #MumbaiUpdates #MyBombay
+- Append "<date> | NIGHT SUMMARY (POSTED HH:MM IST) | <n> stories | posts/<cover file>" to posts/news-log.txt, commit, push.
+
+4. REPORT (SendUserMessage): permalink + story list, or why nothing was posted. Then "How to learn" from PLAYBOOK.md.
