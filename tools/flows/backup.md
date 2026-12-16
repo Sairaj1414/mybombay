@@ -30,8 +30,7 @@ WHEN (check posts/news-log.txt, lines tagged BACKUP)
   Photo per slide (owner, 2026-12-16): each slide gets a photo matching THAT fact (same place/building/subject;
   Commons old photos, other angles of the place, library). Same photo rules as the cover. No fitting photo -> "-" (text only),
   never a wrong place. Try not to repeat the cover photo.
-  then python3 swipe.py sN.png sN.png on every slide except the LAST.
-- Each slide's fact must be in both sources. Read every slide: big text, nothing cut off, no overlap with SWIPE.
+- Each slide's fact must be in both sources. Read every slide: big text, nothing cut off, SWIPE pill on the cover ONLY (owner, 2026-12-16).
 - Usual FINAL VERIFICATION from flows/news.md (facts, readability, photo, duplicate).
 
 4. PUBLISH: JPG q92 each -> posts/<date>-<slug>-<n>.jpg (new names), commit, push, every raw URL = 200.

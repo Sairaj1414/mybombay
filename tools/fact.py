@@ -1,7 +1,7 @@
 """Carousel inside slide, 1080x1350, same look as news.py: photo on top, number, big heading, body text.
 Usage: python3 fact.py out.png <photo.jpg | -> "<NUMBER e.g. 01 or STEP 1>" "Heading with *key words*" "Body, max ~4 lines" "<source>"
 Photo "-" = text only (use when no photo of the SAME place/subject exists).
-Add the swipe pill on every slide except the last: python3 swipe.py out.png out.png
+No swipe pill on these slides (owner: cover only).
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
