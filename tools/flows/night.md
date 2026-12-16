@@ -18,7 +18,8 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
 - Cover (new file every day):
   cd tools && python3 news.py out.png photos/weather/clear/<dusk/skyline photo, different from yesterday> "NIGHT SUMMARY" "Today in *Mumbai*" "<Weekday>, <D Month>. <3-4 topics, short, ' · ' separated>" "Daily roundup"
   Note: *highlight* markers only work around whole words separated by spaces (no "*word*:").
-  Read the cover: big text, nothing cut off, summary max 2 lines.
+  then add the swipe arrow: python3 swipe.py out.png cover.png
+  Read the cover: big text, nothing cut off, summary max 2 lines, SWIPE pill not touching the summary.
 
 3. PUBLISH (one carousel)
 - Cover JPG q92 -> posts/<YYYY-MM-DD>-night-cover.jpg. Commit, push, check every slide's raw URL = 200
