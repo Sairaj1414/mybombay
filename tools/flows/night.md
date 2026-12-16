@@ -4,7 +4,8 @@ Owner asked for this on 2026-12-16. It only repeats stories the page ALREADY pos
 so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
 
 1. TODAY'S POSTS
-- Current time IST. Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp,media_type, limit 30).
+- Current time IST. If the run starts between 00:00 and 05:00 IST, "today" = the previous IST date (the day that just ended); use that date in cover, caption and filenames.
+- Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp,media_type, limit 30).
 - Keep posts from today (IST). Drop: weather posts, backup posts (OLD BOMBAY / MUMBAI TIPS), earlier night summaries, stories/reels.
 - Cricket: keep only ONE card per match (the result if India won/tied, else the latest innings/milestone card).
   Duplicates of the same story (e.g. two century posts): keep one.
