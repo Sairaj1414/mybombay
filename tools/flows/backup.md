@@ -22,13 +22,20 @@ WHEN (check posts/news-log.txt, lines tagged BACKUP)
   in caption; else tools/photos/news/<topic>/ library photo of the SAME place. Wrong place = pick another topic.
 - TIPS: library photo matching the subject (train, metro, traffic, airport...), "Rep. image".
 
-3. CARD
- cd tools && python3 news.py out.png <photo> "OLD BOMBAY" "<5-9 words, *key words*>" "<max 2 lines>" "<Source · 📷 credit>"
- (TAG "MUMBAI TIPS" for tips). Then the usual FINAL VERIFICATION from flows/news.md (facts, readability, photo, duplicate).
+3. CAROUSEL (owner, 2026-12-16: backup posts are carousels, 4-6 slides)
+- Cover: cd tools && python3 news.py c.png <photo> "OLD BOMBAY" "<5-9 words, *key words*>" "<max 2 lines>" "<Source · 📷 credit>"
+  then python3 swipe.py c.png c.png   (TAG "MUMBAI TIPS" for tips)
+- Then 3-5 slides, one fact (OLD BOMBAY) or one step (TIPS) each:
+  python3 fact.py sN.png "<01 | STEP 1>" "<heading, *key words*>" "<body, max ~5 lines>" "<short source>"
+  then python3 swipe.py sN.png sN.png on every slide except the LAST.
+- Each slide's fact must be in both sources. Read every slide: big text, nothing cut off, no overlap with SWIPE.
+- Usual FINAL VERIFICATION from flows/news.md (facts, readability, photo, duplicate).
 
-4. PUBLISH: same as flows/news.md step 6. Log line:
+4. PUBLISH: JPG q92 each -> posts/<date>-<slug>-<n>.jpg (new names), commit, push, every raw URL = 200.
+ instagram_create_carousel_container (ig_user_id "me", child_image_urls [cover, s1...], caption)
+ -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (permalink). Log line (cover file):
  "<date> | BACKUP <OLD BOMBAY|MUMBAI TIPS> | <topic> (POSTED HH:MM IST) | <source URLs> | posts/<file>.jpg"
-- Caption: OLD BOMBAY: "DID YOU KNOW? 🏛️" hook, 2-3 fact lines, "Have you been here? 👇", sources, photo credit,
+- Caption: OLD BOMBAY: "DID YOU KNOW? 🏛️" hook, one line per slide fact, "Swipe for the story 👉", "Have you been here? 👇", sources, photo credit,
   #OldBombay #MumbaiHistory #Mumbai #MumbaiNews #MyBombay. TIPS: "MUMBAI TIP 💡" hook, 3 numbered steps,
   "Save this for later 📌", source, #MumbaiTips #MumbaiLocal #Mumbai #MumbaiNews #MyBombay.
 
