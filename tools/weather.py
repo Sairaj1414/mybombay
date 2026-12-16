@@ -1,11 +1,12 @@
 """Daily Mumbai weather card, 1080x1350, calm 'weather app' look:
 greeting, thin giant temperature beside a weather icon, frosted-glass stat panel, 5-day strip.
-Usage: python3 weather.py out.png photo.jpg data.json
+Usage: python3 weather.py out.png data.json [photo.jpg]
+Without a photo, one is picked from photos/weather/<clear|cloudy|haze|rain>/, rotating by date so it changes daily.
 data.json: {"date": "Thu, 17 Dec", "cond": "Mostly Cloudy", "high": 30, "low": 20, "rain": 10,
             "wind": 37, "tip": "Pleasant morning, warm afternoon",
             "week": [{"day": "FRI", "cond": "cloudy", "high": 31}, ... 5 items]}
 """
-import json, sys
+import datetime, glob, json, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 from design import fit
 
@@ -61,6 +62,15 @@ def icon(k, size):
             d.rounded_rectangle([S * x0, y, S * x1, y + S * 0.05], radius=S * 0.025, fill=(235, 240, 250))
     return im.resize((size, size), Image.LANCZOS)
 
+FOLDER = {"sun": "clear", "partly": "clear", "cloud": "cloudy", "haze": "haze", "rain": "rain"}
+
+def pick_photo(cond, day=None):
+    """A different photo each day: cycle through the pool for today's weather by date."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    pool = sorted(glob.glob(os.path.join(here, "photos", "weather", FOLDER[kind(cond)], "*.jpg")))
+    assert pool, f"no photos for {cond}"
+    return pool[(day or datetime.date.today()).toordinal() % len(pool)]
+
 def glass(im, box, r=36):
     """Frosted panel: blurred, lightened background with a soft white edge."""
     x0, y0, x1, y1 = box
@@ -78,11 +88,13 @@ def shadow_text(im, xy, text, font, anchor="la", blur=14, alpha=170):
     im.paste((0, 0, 0, 255), (0, 0), m.filter(ImageFilter.GaussianBlur(blur)))
     ImageDraw.Draw(im).text(xy, text, font=font, fill=WHITE, anchor=anchor)
 
-def weather(out, photo, data_path):
+def weather(out, data_path, photo=None):
     w = json.load(open(data_path))
+    photo = photo or pick_photo(w["cond"])
+    print("photo:", photo)
     im = ImageEnhance.Color(fit(photo, W, H)).enhance(1.1).convert("RGBA")
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    top = Image.linear_gradient("L").rotate(180).resize((W, 700)).point(lambda v: int(v * 0.75))
+    top = Image.linear_gradient("L").rotate(180).resize((W, 700)).point(lambda v: int(v * 0.88))
     bot = Image.linear_gradient("L").resize((W, 700)).point(lambda v: int(v * 0.85))
     shade.paste((10, 25, 55, 255), (0, 0, W, 700), top)      # deep-sky tint behind the greeting and temperature
     shade.paste((5, 12, 30, 255), (0, H - 700, W, H), bot)   # night-blue behind the panels
@@ -95,8 +107,8 @@ def weather(out, photo, data_path):
     d.rounded_rectangle([M, 52, M + bw + 32, 100], radius=10, fill=YEL)
     d.text((M + 16, 76), "MY BOMBAY", font=bf, fill=(18, 18, 18), anchor="lm")
     d.text((W - M, 76), w["date"], font=f("InterDisplay-Medium.otf", 32), fill=SOFT, anchor="rm")
-    d.text((M, 160), "Good Morning, Mumbai", font=f("InterDisplay-Bold.otf", 66), fill=WHITE)
-    d.text((M, 250), "Here's your weather for today", font=f("Inter-Regular.otf", 34), fill=SOFT)
+    shadow_text(im, (M, 160), "Good Morning, Mumbai", f("InterDisplay-Bold.otf", 66), alpha=200)
+    shadow_text(im, (M, 250), "Here's your weather for today", f("Inter-Medium.otf", 34), blur=8, alpha=220)
 
     # hero: thin temperature + icon
     shadow_text(im, (M - 8, 300), f"{w['high']}°", f("InterDisplay-ExtraLight.otf", 300))
@@ -137,4 +149,6 @@ def weather(out, photo, data_path):
 
 if __name__ == "__main__":
     assert kind("Mostly Cloudy") == "cloud" and kind("Partly cloudy") == "partly" and kind("Light rain") == "rain"
+    d0 = datetime.date(2026, 12, 17)
+    assert pick_photo("Sunny", d0) != pick_photo("Sunny", d0 + datetime.timedelta(1)), "photo must change day to day"
     weather(*sys.argv[1:])
