@@ -82,7 +82,9 @@ def news(out, photo, tag, headline, summary, source):
     # footer
     d.line([M, H - 92, W - M, H - 92], fill=(55, 55, 55), width=2)
     ff = ImageFont.truetype(IN + "Inter-SemiBold.otf", 28)
-    d.text((M, H - 52), "Follow @mybombay.in for Mumbai news", font=ff, fill=(175, 175, 175), anchor="lm")
+    left = "@mybombay.in"
+    assert d.textlength(left, font=ff) + d.textlength(source, font=ff) + 40 <= W - 2 * M, "source too long for footer"
+    d.text((M, H - 52), left, font=ff, fill=(175, 175, 175), anchor="lm")
     d.text((W - M, H - 52), source, font=ff, fill=(175, 175, 175), anchor="rm")
     im.save(out)
 
