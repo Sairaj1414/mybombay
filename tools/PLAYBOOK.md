@@ -1,0 +1,44 @@
+# mybombay.in PLAYBOOK
+
+Read this file fully at the start of EVERY run, follow it, and update the Lessons section at the end (see "How to learn").
+Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
+
+## Owner rules (never change these; only the owner can)
+1. Never put the owner's name in any post, caption, file or commit message.
+2. ONLY the latest news: the article's own timestamp must be within the last 2 hours.
+3. Verify every post at the end (facts, freshness, readability, photo, duplicates), then upload it. Do not ask the owner first.
+4. Photos: the most relevant photo for THAT news. Real photo of the actual event first (official/licensed), then real person/place, then a fresh representative photo, then the library. HD (>= 1080 px short side), sharp, mood matches (win = celebration, loss/out = dejected).
+5. Never use copyrighted photos from news sites, PTI, ANI, Getty, BCCI, ICC, Reuters or Google Images, even with credit.
+6. Big, readable text. Nothing cut off or overlapping.
+7. News card = tools/news.py (photo on top, BLACK bottom, red tag, yellow highlights). No circle photo.
+8. Weather card = tools/weather.py (calm weather-app look, different background every day).
+9. Cricket: most relevant photo for that story, not always the same player. Results = tools/result.py.
+10. Sensitive stories (crime, politics, deaths...) only with the extra checks in flows/news.md.
+11. Captions in English.
+
+## Known limits
+- Instagram connector (mcp.ai) Basic plan = 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
+  (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
+  Upgrade link (owner only): https://api.mcp.ai/billing/checkout/bci_CfUb4pgt5C34D3g19e1c04tD
+- Save calls: fetch recent media once per run (not before every post); get the permalink only once per post.
+
+## How to learn (do this at the end of every run)
+- If something failed, was slow, or you found a better way: append ONE dated line under "Lessons" below
+  (what happened -> what to do instead). Keep each line short. Don't duplicate an existing lesson.
+- You may make small, safe improvements to tools/flows/*.md or the templates when a lesson clearly calls for it
+  (e.g. a better search query, a fixed layout bug). Never weaken or remove an Owner rule.
+- If the Lessons list passes 40 lines, merge similar ones.
+- Commit with: git -c user.name="mybombay bot" -c user.email="noreply@mybombay.in" commit -m "Lessons: ..." and push.
+
+## Lessons
+- 2026-12-16: Instagram create call sometimes returns "Bad Gateway" -> wait 30 s and retry (max 3); check the page first so nothing posts twice.
+- 2026-12-16: raw.githubusercontent.com caches files -> always use a NEW filename for every post image.
+- 2026-12-16: Wikimedia Commons sometimes returns 429 (too many requests) -> try again later via the browser; don't hammer it.
+- 2026-12-16: WebFetch on pexels.com search pages is blocked (robots) -> search Pexels in the browser; images.pexels.com direct downloads work from the shell.
+- 2026-12-16: Openverse shows a Cloudflare bot check and Bing's "free to use" filter returns junk -> don't rely on them.
+- 2026-12-16: Fonts have no emoji glyphs -> no emoji inside card text (captions are fine).
+- 2026-12-16: Small text at the very bottom was called unreadable by the owner -> keep text big and high; use shadows on busy photos.
+- 2026-12-16: Long footer text overlapped -> news.py footer is "@mybombay.in" left + short source right (asserts if too long).
+- 2026-12-16: Free licensed HD action/team photos of current cricketers are almost nonexistent -> use result.py design + stadium photos; ask owner for player photos.
+- 2026-12-16: Search results saying "0 days ago" can still be old -> always read the article's own timestamp.
+- 2026-12-16: Stock photos of identifiable people must not be shown in a bad light (Pexels license) -> for "offender" stories use faceless shots (hands, feet, silhouettes) or a place photo.
