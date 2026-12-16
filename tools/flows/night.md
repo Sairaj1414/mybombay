@@ -8,7 +8,10 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
 - Keep posts from today (IST). Drop: weather posts, earlier night summaries, stories/reels.
 - Cricket: keep only ONE card per match (the result if India won/tied, else the latest innings/milestone card).
   Duplicates of the same story (e.g. two century posts): keep one.
-- Order: biggest Mumbai story first, cricket last. Max 9 stories (carousel limit is 10 items incl. cover).
+- Order (owner, 2026-12-16): most engaged first. One instagram_get_ig_media_insights call with ig_media_ids
+  [all kept ids], metric [reach,likes,comments,saved,shares]. Score = likes + 2*comments + 3*(saved+shares); reach breaks ties.
+  Insights missing for a post -> rank it by judgement. Never put a death/tragedy story after a light one that's
+  directly next to it in a joking way. Max 9 stories (carousel limit is 10 items incl. cover).
 - Fewer than 2 stories -> post nothing, report why, stop.
 
 2. SLIDES
