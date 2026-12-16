@@ -47,3 +47,6 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 - 2026-12-16: Unattended runs: WebFetch of a URL not seen in a WebSearch result fails (PROVENANCE_REQUIRED) -> search first so the listing URL appears, then fetch. FPJ /mumbai came back as a 13 h old cached copy; NewsNow Mumbai page was live (its clock times looked like UTC; confirm on the article).
 - 2026-12-16: Commons API returns 429 from the shell and en.wikipedia.org is blocked by the proxy -> for a real-person photo, ask the web-fetch agent for the Commons File page; else use a relevant library photo (e.g. construction/17504471 shows an L&T site).
 - 2026-12-16: Wrote a caption line not in the sources and had to re-create the container -> draft the caption only from the article facts before the create call.
+- 2026-12-16: FPJ "Updated" time can be hours/days after the event (racecourse ruling was on LiveLaw the day before; Metro 5 trials began "on Monday") -> check the event date in the text and search other outlets for an earlier report before calling it fresh.
+- 2026-12-16: Fresh FPJ-only stories had no 2nd outlet within the hour -> skip them (don't post single-source); they may qualify next run if another outlet picks them up with a new development.
+
