@@ -18,7 +18,7 @@ WHEN (check posts/news-log.txt, lines tagged BACKUP)
 - No politics, religion, caste or crime topics.
 
 2. PHOTO (owner rule 4/5)
-- OLD BOMBAY: real photo of that place: Wikimedia Commons (old public-domain photos are best), author + license
+- OLD BOMBAY: real photo of that place (Commons often fails from here: check the library first, e.g. crowd/ = Gateway of India): Wikimedia Commons (old public-domain photos are best), author + license
   in caption; else tools/photos/news/<topic>/ library photo of the SAME place. Wrong place = pick another topic.
 - TIPS: library photo matching the subject (train, metro, traffic, airport...), "Rep. image".
 
