@@ -18,7 +18,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 11. Captions in English.
 
 ## Known limits
-- Instagram connector (mcp.ai) Basic plan = 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
+- Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
   Upgrade (owner only): https://app.mcp.ai/mcps/instagram/subscribe (checkout links change per error; use this stable page)
 - Save calls: fetch recent media once per run (not before every post); get the permalink only once per post.
