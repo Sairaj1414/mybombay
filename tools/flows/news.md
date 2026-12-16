@@ -1,4 +1,4 @@
-# NEWS flow (hourly): up to 4 fresh Mumbai news cards, each posted as soon as it is ready and verified (no waiting between posts)
+# NEWS flow (hourly): up to 4 fresh Mumbai news cards: first one as soon as it is ready, then the rest about 15 min apart
 
 SETUP
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).
@@ -31,7 +31,7 @@ SETUP
 
 5. FINAL VERIFICATION (owner rule) — Read out.png and confirm: facts match; article still < 3 h old; text big/readable, nothing cut/overlapping; best available photo, sharp, licensed, credited; sensitive checks pass; not a duplicate. Fix or skip.
 
-6. PUBLISH each card IMMEDIATELY once it passes verification (owner rule: no waiting between posts)
+6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting.
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt. Commit, push, check raw URL = 200.
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.
