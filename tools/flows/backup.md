@@ -23,10 +23,13 @@ WHEN (check posts/news-log.txt, lines tagged BACKUP)
 - TIPS: library photo matching the subject (train, metro, traffic, airport...), "Rep. image".
 
 3. CAROUSEL (owner, 2026-12-16: backup posts are carousels, 4-6 slides)
-- Cover: cd tools && python3 news.py c.png <photo> "OLD BOMBAY" "<5-9 words, *key words*>" "<max 2 lines>" "<Source · 📷 credit>"
+- Cover: cd tools && python3 news.py c.png <photo> "OLD BOMBAY" "<5-9 words, *key words*>" "<max 2 lines>" "<Source · Photo: credit>"
   then python3 swipe.py c.png c.png   (TAG "MUMBAI TIPS" for tips)
 - Then 3-5 slides, one fact (OLD BOMBAY) or one step (TIPS) each:
-  python3 fact.py sN.png "<01 | STEP 1>" "<heading, *key words*>" "<body, max ~5 lines>" "<short source>"
+  python3 fact.py sN.png <photo | -> "<01 | STEP 1>" "<heading, *key words*>" "<body, max ~4 lines>" "<short source · Photo: credit>"
+  Photo per slide (owner, 2026-12-16): each slide gets a photo matching THAT fact (same place/building/subject;
+  Commons old photos, other angles of the place, library). Same photo rules as the cover. No fitting photo -> "-" (text only),
+  never a wrong place. Try not to repeat the cover photo.
   then python3 swipe.py sN.png sN.png on every slide except the LAST.
 - Each slide's fact must be in both sources. Read every slide: big text, nothing cut off, no overlap with SWIPE.
 - Usual FINAL VERIFICATION from flows/news.md (facts, readability, photo, duplicate).

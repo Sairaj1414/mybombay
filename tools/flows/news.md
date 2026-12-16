@@ -26,7 +26,7 @@ SETUP
  Never news-site/agency photos. Never a different person/event passed off as this one. No faces of accused, victims, minors. Nothing fits = skip.
 
 4. CARD (from tools/)
- python3 news.py out.png <photo> "<TAG>" "<Headline 5-9 words, *key words*>" "<summary, max 2 lines>" "<Outlet1, Outlet2 · 📷 Source | Rep. image>"
+ python3 news.py out.png <photo> "<TAG>" "<Headline 5-9 words, *key words*>" "<summary, max 2 lines>" "<Outlet1, Outlet2 · Photo: Source | Rep. image>"  (no emoji on the card: fonts lack them)
  TAG: CIVIC, TRAFFIC, TRAIN, METRO, WEATHER, AIR QUALITY, BUSINESS, SPORTS, CITY, CRIME, POLITICS, BREAKING. Shorten and rerun if it asserts.
 
 5. FINAL VERIFICATION (owner rule) — Read out.png and confirm: facts match; article still < 3 h old; text big/readable, nothing cut/overlapping; best available photo, sharp, licensed, credited; sensitive checks pass; not a duplicate. Fix or skip.
