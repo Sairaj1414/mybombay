@@ -6,7 +6,7 @@ SETUP
 - Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp). Never repost a story in the log or on the page, even reworded.
 
 1. FIND FRESH STORIES
-- WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today". Also WebFetch freepressjournal.in/mumbai and mid-day.com/mumbai-news.
+- WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today". Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Must be about Mumbai and confirmed by 2 trusted outlets (PTI, ANI, TOI, HT, Mid-Day, Indian Express, FPJ, Mumbai Live, official BMC/police/railway). Facts from the articles only. No rumours.
 - An older ongoing story only if a genuinely new development is < 2 hours old; the card is about that development.

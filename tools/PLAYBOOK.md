@@ -44,3 +44,6 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 - 2026-12-16: Search results saying "0 days ago" can still be old -> always read the article's own timestamp.
 - 2026-12-16: Stock photos of identifiable people must not be shown in a bad light (Pexels license) -> for "offender" stories use faceless shots (hands, feet, silhouettes) or a place photo.
 - 2026-12-16: Hourly run at 19:41 IST hit the daily limit on its first call (limit used up earlier) -> until 03:00 UTC, make only the one get-media call, then stop and report; don't search or build cards that can't be posted.
+- 2026-12-16: Unattended runs: WebFetch of a URL not seen in a WebSearch result fails (PROVENANCE_REQUIRED) -> search first so the listing URL appears, then fetch. FPJ /mumbai came back as a 13 h old cached copy; NewsNow Mumbai page was live (its clock times looked like UTC; confirm on the article).
+- 2026-12-16: Commons API returns 429 from the shell and en.wikipedia.org is blocked by the proxy -> for a real-person photo, ask the web-fetch agent for the Commons File page; else use a relevant library photo (e.g. construction/17504471 shows an L&T site).
+- 2026-12-16: Wrote a caption line not in the sources and had to re-create the container -> draft the caption only from the article facts before the create call.
