@@ -36,4 +36,6 @@ SETUP
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.
 
+6b. NO POSTABLE STORY this run -> follow tools/flows/backup.md (one evergreen post, if its limits allow).
+
 7. REPORT — SendUserMessage: posted (headline, article time, real/rep photo, permalink); skipped + why. Then do "How to learn" from PLAYBOOK.md.

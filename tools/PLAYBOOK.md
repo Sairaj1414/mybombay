@@ -1,7 +1,7 @@
 # mybombay.in PLAYBOOK
 
 Read this file fully at the start of EVERY run, follow it, and update the Lessons section at the end (see "How to learn").
-Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary).
+Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing).
 
 ## Owner rules (never change these; only the owner can)
 1. Never put the owner's name in any post, caption, file or commit message.
