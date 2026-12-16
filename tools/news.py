@@ -9,7 +9,7 @@ from design import fit, tokens
 W, H, M = 1080, 1350, 56
 ANTON = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
 IN = "/usr/share/fonts/opentype/inter/"
-YEL, RED, WHITE, NAVY = (255, 214, 0), (226, 35, 42), (255, 255, 255), (10, 14, 28)
+YEL, RED, WHITE, NAVY = (255, 214, 0), (226, 35, 42), (255, 255, 255), (0, 0, 0)
 PHOTO_H = 800
 
 def layout(d, text, size, width):
@@ -76,14 +76,14 @@ def news(out, photo, tag, headline, summary, source):
     assert len(out_lines) <= 2, "summary too long: keep it to 2 lines"
     y += 36
     for ln in out_lines:
-        d.text((M, y), ln, font=sf, fill=(205, 212, 228)); y += 50
+        d.text((M, y), ln, font=sf, fill=(215, 215, 215)); y += 50
     assert y <= H - 110, "text runs into the footer: shorten headline or summary"
 
     # footer
-    d.line([M, H - 92, W - M, H - 92], fill=(60, 70, 95), width=2)
+    d.line([M, H - 92, W - M, H - 92], fill=(55, 55, 55), width=2)
     ff = ImageFont.truetype(IN + "Inter-SemiBold.otf", 28)
-    d.text((M, H - 52), "Follow @mybombay.in for Mumbai news", font=ff, fill=(170, 180, 200), anchor="lm")
-    d.text((W - M, H - 52), source, font=ff, fill=(170, 180, 200), anchor="rm")
+    d.text((M, H - 52), "Follow @mybombay.in for Mumbai news", font=ff, fill=(175, 175, 175), anchor="lm")
+    d.text((W - M, H - 52), source, font=ff, fill=(175, 175, 175), anchor="rm")
     im.save(out)
 
 if __name__ == "__main__":
