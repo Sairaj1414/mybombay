@@ -13,6 +13,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md.
 7. News card = tools/news.py (photo on top, BLACK bottom, red tag, yellow highlights). No circle photo.
 8. Weather card = tools/weather.py (calm weather-app look, different background every day).
 9. Cricket: most relevant photo for that story, not always the same player. Results = tools/result.py.
+   If India LOSES, never post the opponent's win (no result card, no opponent celebration). Post only India wins/draws and Indian milestones.
 10. Sensitive stories (crime, politics, deaths...) only with the extra checks in flows/news.md.
 11. Captions in English.
 

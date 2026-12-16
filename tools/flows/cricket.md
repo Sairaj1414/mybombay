@@ -1,5 +1,7 @@
 # CRICKET flow — most relevant photo for each cricket post (not always the same player)
 
+OWNER RULE: if India loses a match, do NOT post the result or anything celebrating the opponent. Skip it and just report to the owner.
+
 Order of choice:
 1. The player the post is about (the one who scored, took wickets, got out, or was player of the match):
    a licensed photo (Wikimedia Commons, credited) or one the owner sent. Cut out with rembg for hero.py.
