@@ -1,6 +1,7 @@
-# NEWS flow (hourly): up to 4 fresh Mumbai news cards: first one as soon as it is ready, then the rest about 15 min apart
+# NEWS flow (every 15 min): ONE fresh Mumbai news card per run, posted within 15 minutes of the run starting
 
 SETUP
+- 4 runs per hour (:11 :26 :41 :56), each posts ONE story. Before making the card, CLAIM the story: append "<date> | <headline> | CLAIMED <time> | <url>" to posts/news-log.txt, commit and push at once. If the push is rejected, pull, and if another run already claimed or posted that story, pick another.
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).
 - Read posts/news-log.txt (one line per handled story: date | headline | source URL | article time | photo source).
 - Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp). Never repost a story in the log or on the page, even reworded.
@@ -31,7 +32,7 @@ SETUP
 
 5. FINAL VERIFICATION (owner rule) — Read out.png and confirm: facts match; article still < 3 h old; text big/readable, nothing cut/overlapping; best available photo, sharp, licensed, credited; sensitive checks pass; not a duplicate. Fix or skip.
 
-6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting.
+6. PUBLISH right after verification. Owner rule: one post every 15 min, so the whole run (find, photo, card, check, post) must finish within 15 minutes. If no story passes every check by ~13 min, post nothing this slot.
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt. Commit, push, check raw URL = 200.
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.
