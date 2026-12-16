@@ -1,0 +1,1 @@
+# Clip permission requests (see flows/news.md 6c). date | story | clip URL | @uploader | ASKED/YES <time>/NO/DROPPED
