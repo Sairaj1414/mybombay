@@ -20,7 +20,7 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
   else the file whose name matches the story). Read it to confirm it is the posted card (same headline).
   Not found -> skip that story (don't rebuild from memory).
 - Cover (new file every day):
-  cd tools && python3 news.py out.png photos/weather/clear/<dusk/skyline photo, different from yesterday> "NIGHT SUMMARY" "Today in *Mumbai*" "<Weekday>, <D Month>. <3-4 topics, short, ' · ' separated>" "Daily roundup"
+  cd tools && python3 news.py out.png photos/weather/clear/<dusk/skyline photo, different from the one in yesterday's NIGHT SUMMARY log line> "NIGHT SUMMARY" "Today in *Mumbai*" "<Weekday>, <D Month>. <3-4 topics, short, ' · ' separated>" "Daily roundup"
   Note: *highlight* markers only work around whole words separated by spaces (no "*word*:").
   then add the swipe arrow: python3 swipe.py out.png cover.png
   Read the cover: big text, nothing cut off, summary max 2 lines, SWIPE pill not touching the summary.
@@ -37,7 +37,7 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
   "Which story caught your eye? 👇" (drop it if the day's top story is a death/tragedy)
   "Swipe for details. Sources and photo credits are on each post."
   #MumbaiNews #Mumbai #MumbaiToday #MumbaiUpdates #MyBombay
-- Append "<date> | NIGHT SUMMARY (POSTED HH:MM IST) | <n> stories | posts/<cover file>" to posts/news-log.txt, commit, push.
+- Append "<date> | NIGHT SUMMARY (POSTED HH:MM IST) | <n> stories | posts/<cover file> | cover photo photos/weather/clear/<id>.jpg | <permalink>" to posts/news-log.txt, commit, push.
 
 3b. RECAP REEL (owner, 2026-12-17: Reels reach more people). After the carousel, same stories, same order, no cover:
 - cd tools && python3 recap.py ../posts/<YYYY-MM-DD>-recap.mp4 "<D Mon>" <slide1.jpg> <slide2.jpg> ...
