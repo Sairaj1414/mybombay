@@ -39,4 +39,11 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
   #MumbaiNews #Mumbai #MumbaiToday #MumbaiUpdates #MyBombay
 - Append "<date> | NIGHT SUMMARY (POSTED HH:MM IST) | <n> stories | posts/<cover file>" to posts/news-log.txt, commit, push.
 
+3b. RECAP REEL (owner, 2026-12-17: Reels reach more people). After the carousel, same stories, same order, no cover:
+- cd tools && python3 recap.py ../posts/<YYYY-MM-DD>-recap.mp4 "<D Mon>" <slide1.jpg> <slide2.jpg> ...
+- Read 3 frames (first 2 s show the "Mumbai in N seconds" hook; card + counter readable). Commit, push, raw URL 200.
+- instagram_post_ig_user_media media_type REELS, video_url, share_to_feed false (the carousel is already in the feed), caption:
+  "MUMBAI IN <N> SECONDS ⏱️ <D Month>" / one line per story as in the carousel caption / "Follow @mybombay.in for Mumbai news every day" /
+  #MumbaiNews #Mumbai #MumbaiToday #Reels #MyBombay  -> _publish -> permalink. Add the permalink to the report.
+
 4. REPORT (SendUserMessage): permalink + story list, or why nothing was posted. Then "How to learn" from PLAYBOOK.md.

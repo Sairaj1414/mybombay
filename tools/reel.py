@@ -1,8 +1,12 @@
-"""Vertical Reel edit, 1080x1920: yellow MY BOMBAY tag top-left, red tag + headline over a bottom fade.
-No creator handle on the video (owner: credit goes in the caption only).
-Usage: python3 reel.py out.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" ["Yellow line"] [max_seconds]
+"""Vertical Reel edit, 1080x1920: yellow MY BOMBAY tag, red tag + headline over a bottom fade,
+optional big hook line for the first seconds and optional English subtitles of the speech.
+All text stays in the Instagram Reels safe zone. No creator handle on the video (owner: credit in caption only).
+Usage: python3 reel.py out.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" [--sub "Yellow line"]
+                       [--hook "Big first line?"] [--start 0] [--len 30] [--subs]
+--subs: speech -> English subtitles (Whisper large-v3, ~3 GB download on first use, ~1.5 min per 30 s).
+        The subtitle text is printed and saved next to out.mp4 as .srt.txt: read it, and drop --subs if it looks wrong.
 """
-import os, subprocess, sys, tempfile
+import argparse, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, M = 1080, 1920, 60
@@ -11,6 +15,11 @@ W, H, M = 1080, 1920, 60
 TOP, BOTTOM, RIGHT = 250, H - 420, W - 180
 IN = "/usr/share/fonts/opentype/inter/"
 F = lambda n, s: ImageFont.truetype(IN + n, s)
+ROW = 82
+
+
+def headline_top(n_rows):
+    return BOTTOM - ROW * n_rows - 90  # top of the red tag
 
 
 def overlay(path, tag, lines, sub=""):
@@ -22,31 +31,113 @@ def overlay(path, tag, lines, sub=""):
     d.rounded_rectangle([M, TOP, M + d.textlength("MY BOMBAY", font=t) + 40, TOP + 72], radius=12, fill=(255, 214, 0))
     d.text((M + 20, TOP + 36), "MY BOMBAY", font=t, fill=(0, 0, 0), anchor="lm")
     rows = [(l, F("Inter-ExtraBold.otf", 66), (255, 255, 255)) for l in lines] + ([(sub, F("Inter-ExtraBold.otf", 56), (255, 214, 0))] if sub else [])
-    y = BOTTOM - 82 * len(rows)
+    y = headline_top(len(rows)) + 90
     r = F("Inter-Bold.otf", 38)
     d.rounded_rectangle([M, y - 90, M + d.textlength(tag, font=r) + 36, y - 28], radius=10, fill=(220, 30, 40))
     d.text((M + 18, y - 59), tag, font=r, fill=(255, 255, 255), anchor="lm")
     for text, f, col in rows:
         assert M + d.textlength(text, font=f) <= RIGHT, f"line too long for the safe zone: {text}"
         d.text((M, y), text, font=f, fill=col)
-        y += 82
+        y += ROW
     im.save(path)
 
 
-def render(out, src, tag, lines, sub="", max_s=60):
-    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
-    end = min(dur, max_s)
-    png = os.path.join(tempfile.mkdtemp(), "o.png")
-    overlay(png, tag, lines, sub)
-    # shortcut: assumes the clip has an audio track; a silent clip makes ffmpeg fail, add anullsrc if that happens
+def hook_png(path, text):
+    """Big centred hook, wrapped to the safe width, on a yellow box."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f = F("Inter-Black.otf", 84)
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and M + 40 + d.textlength(cur + " " + w, font=f) > RIGHT - 40:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    lines.append(cur)
+    assert len(lines) <= 3, "hook too long: max 3 lines"
+    assert all(M + 40 + d.textlength(l, font=f) <= RIGHT - 40 for l in lines), "a hook word is too long"
+    h = 104 * len(lines) + 50
+    y0 = 760 - h // 2
+    d.rounded_rectangle([M, y0, RIGHT, y0 + h], radius=24, fill=(255, 214, 0, 245))
+    for i, l in enumerate(lines):
+        d.text(((M + RIGHT) / 2, y0 + 25 + 52 + 104 * i), l, font=f, fill=(0, 0, 0), anchor="mm")
+    im.save(path)
+
+
+def speech_to_subs(src, start, length):
+    """Whisper large-v3 -> English segments [(start, end, text)] for the trimmed part."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(length), "-i", src,
+                          "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768  # PyAV in this image can't open files itself
+    m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+    _, info = m.transcribe(audio[:16000 * 30], vad_filter=True)
+    task = "transcribe" if info.language == "en" else "translate"
+    segs, _ = m.transcribe(audio, task=task, vad_filter=True, language=info.language)
+    return [(s.start, s.end, s.text.strip()) for s in segs if s.text.strip()]
+
+
+def ass(path, segs, bottom_y):
+    t = lambda s: f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
+    with open(path, "w") as f:
+        f.write(f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter,56,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,1,0,0,0,100,100,0,0,3,12,0,2,{M},{W - RIGHT},{H - bottom_y},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""")
+        for a, b, text in segs:
+            f.write(f"Dialogue: 0,{t(a)},{t(b)},S,,0,0,0,,{text}\n")
+
+
+def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False):
+    probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
+    dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
+    end = min(dur, length)
+    has_audio = bool(probe("-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0"))
+    tmp = tempfile.mkdtemp()
+    overlay(f"{tmp}/o.png", tag, lines, sub)
+    inputs = ["-ss", str(start), "-t", str(end), "-i", src, "-i", f"{tmp}/o.png"]
     # scale+pad keeps the whole frame for non-vertical sources
-    v = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30[v];[v][1:v]overlay=0:0,fade=t=out:st={end - 0.7}:d=0.7[o]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(end), "-i", src, "-i", png, "-filter_complex",
-                    v + f";[0:a]afade=t=out:st={end - 1}:d=1[a]", "-map", "[o]", "-map", "[a]",
+    v = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30[b];[b][1:v]overlay=0:0[v0]"
+    last = "v0"
+    if subs and has_audio:
+        segs = speech_to_subs(src, start, end)
+        with open(os.path.splitext(out)[0] + ".srt.txt", "w") as f:
+            f.writelines(f"{a:.1f}-{b:.1f} {x}\n" for a, b, x in segs)
+        print("SUBTITLES:", *[f"{a:.1f}-{b:.1f} {x}" for a, b, x in segs] or ["(no speech)"], sep="\n  ")
+        if segs:
+            n_rows = len(lines) + (1 if sub else 0)
+            ass(f"{tmp}/s.ass", segs, headline_top(n_rows) - 30)
+            v += f";[{last}]subtitles={tmp}/s.ass[v1]"; last = "v1"
+    if hook:
+        hook_png(f"{tmp}/h.png", hook)
+        inputs += ["-i", f"{tmp}/h.png"]
+        v += f";[{last}][2:v]overlay=0:0:enable='lt(t,2.5)'[v2]"; last = "v2"
+    v += f";[{last}]fade=t=out:st={end - 0.7}:d=0.7[o]"
+    if has_audio:
+        v += f";[0:a]afade=t=out:st={end - 1}:d=1[a]"; amap = "[a]"
+    else:  # silent clip: add a silent track so Instagram treats it as a normal video
+        inputs += ["-f", "lavfi", "-t", str(end), "-i", "anullsrc=r=44100:cl=stereo"]
+        amap = f"{len([x for x in inputs if x == '-i']) - 1}:a"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", v, "-map", "[o]", "-map", amap,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    render(a[0], a[1], a[2], a[3].split("|"), a[4] if len(a) > 4 else "", float(a[5]) if len(a) > 5 else 60)
+    p = argparse.ArgumentParser()
+    p.add_argument("out"); p.add_argument("src"); p.add_argument("tag"); p.add_argument("lines")
+    p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
+    p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=30)
+    p.add_argument("--subs", action="store_true")
+    a = p.parse_args()
+    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs)
