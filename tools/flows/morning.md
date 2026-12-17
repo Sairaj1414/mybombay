@@ -7,7 +7,7 @@ Goal: the one Reel a Mumbaikar watches before leaving home. 3-5 slides x 4 s, ne
    b) Commuter alerts for TODAY (train/Metro blocks, road closures, water cuts, strikes): official source or 2 outlets.
    c) Top 1-3 Mumbai/Maharashtra stories since 21:00 IST yesterday (news.md checks: 2 outlets or a big source, sensitive checks, no rumours).
       Reuse a card already made for a posted story (posts/*.jpg); otherwise make one with tools/news.py (same rules as news.md step 3-4).
-   Nothing but the weather -> still post (weather + "Have a good day, Mumbai" is not allowed as a fake slide: use 2 real slides minimum; if only 1, skip the Reel).
+   Need at least 2 real slides (weather + 1 alert/story); only the weather -> skip the Reel today (the weather card is already posted).
 3. BUILD: cd tools && python3 recap.py ../posts/<YYYY-MM-DD>-morning.mp4 --morning "<D Mon>" <slide1.jpg> <slide2.jpg> ...
    Read 3 frames: text readable, nothing cut.
 4. POST as REELS (clips.md step 5). Caption: "MUMBAI THIS MORNING ☀️ <D Mon>" / one line per slide / "Send this to your Mumbai group 📲" / sources /
