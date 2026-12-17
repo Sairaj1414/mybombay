@@ -28,7 +28,8 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
     Owner, 2026-12-17 20:22 IST: "Focus on reels more than cards" -> spend real effort on 3c for every story (embedded reel/X links, official accounts, original uploaders) and run flows/clips.md whenever a news run has spare time; a card is the fallback, not the default.
 17. Reels = the main product (owner, 2026-12-17 22:30 IST: "Increase the quantity of reels with highest quality"). Data that day: image cards reached 3-5 accounts
-    (followers only), real-footage Reels 109-118, a 7 s Reel beat a 33 s one 30x. So: aim for 6-10 Reels per IST day (news Reels + viral clips together),
+    (followers only), real-footage Reels 109-118, a 7 s Reel beat a 33 s one 30x. So (raised by owner 2026-12-18 00:10 IST: "at least 2 per hr, more is also ok"): at least 2 Reels per hour 07:00-23:00 IST (news Reels + clips together,
+    count the page's Reels in the last 60 min); if fewer than 2 pass the checks, use big-source clips (rule 18) and photo Reels before giving up;
     every Reel 7-15 s with a hook in the first second; at most 2 image cards per IST day, only for must-know info (train blocks, water cuts, big civic orders).
     Quality is never traded for quantity: real footage of THIS event only, all checks still apply; no usable footage -> no Reel. Best times: 08:00-10:30 and 18:30-23:00 IST.
 18. Instagram/X as sources (owner, 2026-12-17 23:30 IST): search Mumbai AND Maharashtra news and clips on Instagram and X too, and follow the big

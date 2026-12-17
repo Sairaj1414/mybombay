@@ -2,6 +2,7 @@
 
 SETUP
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).
+- Queue first: posts/queue.txt holds Reels prepared at night. Any line with post_after (IST) in the past and not marked POSTED -> post it now (clips.md step 5, caption from its file), mark the line "POSTED <permalink>", log it, then go on.
 - Read posts/news-log.txt (one line per handled story: date | headline | source URL | article time | photo source).
 - Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp). Never repost a story in the log or on the page, even reworded.
 
