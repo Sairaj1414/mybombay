@@ -27,6 +27,10 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), calm (soft). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
     Owner, 2026-12-17 20:22 IST: "Focus on reels more than cards" -> spend real effort on 3c for every story (embedded reel/X links, official accounts, original uploaders) and run flows/clips.md whenever a news run has spare time; a card is the fallback, not the default.
+17. Reels = the main product (owner, 2026-12-17 22:30 IST: "Increase the quantity of reels with highest quality"). Data that day: image cards reached 3-5 accounts
+    (followers only), real-footage Reels 109-118, a 7 s Reel beat a 33 s one 30x. So: aim for 6-10 Reels per IST day (news Reels + viral clips together),
+    every Reel 7-15 s with a hook in the first second; at most 2 image cards per IST day, only for must-know info (train blocks, water cuts, big civic orders).
+    Quality is never traded for quantity: real footage of THIS event only, all checks still apply; no usable footage -> no Reel. Best times: 08:00-10:30 and 18:30-23:00 IST.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls

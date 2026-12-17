@@ -36,7 +36,10 @@ SETUP
  instagram.com/reel/ or x.com/.../status/ links (grep the page) or the official accounts. Same rules as flows/clips.md steps 1-4: original uploader
  only, never a news-site/channel/agency logo, look at 4 frames (really this event), every line in 2 outlets, sensitive checks.
  Found -> make a Reel with tools/reel.py using the story's TAG (not "VIRAL VIDEO") and post it as REELS (clips.md step 5; caption credits "🎥 Video: @<uploader>").
- Log it in posts/news-log.txt ("REEL") AND posts/clips.txt; it counts toward the clips daily limit. No usable video in ~10 min -> image card below.
+ Log it in posts/news-log.txt ("REEL") AND posts/clips.txt; it counts toward the clips daily limit.
+ No video clip but REAL photos of this exact event from an official source (3a) -> photo Reel: ffmpeg slow zoom on each photo (2-3 photos, ~3 s each,
+ e.g. ffmpeg -i p.jpg (no -loop: zoompan d=90 makes the 3 s) -vf "scale=2160:-2,zoompan=z='min(zoom+0.0012,1.15)':d=90:s=1080x1920:fps=30", -pix_fmt yuv420p), concat, then reel.py with --voice (facts from the 2 outlets).
+ No video and no real event photo -> image card below ONLY if it is must-know info (rule 17: max 2 cards per IST day, count today's POSTED cards in the log); otherwise skip.
 
 4. CARD (from tools/)
  python3 news.py out.png <photo> "<TAG>" "<Headline 5-9 words, *key words*>" "<summary, max 2 lines>" "<Outlet1, Outlet2 · Photo: Source | Rep. image>"  (no emoji on the card: fonts lack them)
@@ -49,7 +52,7 @@ SETUP
  Not related -> a high-quality photo of THAT person (HD, sharp, recent look): an older post from their own account, Wikimedia Commons (credit author + license),
  or official film/brand promo material. Never a place/stock photo, never paparazzi/agency/news-site photos (rule 5). No usable photo of the person -> skip. TAG: ENTERTAINMENT.
 
-6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting (shell waits: sleep <= 540 s per call, the tool stops at 600 s).
+6. PUBLISH: post the first Reel/card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting (shell waits: sleep <= 540 s per call, the tool stops at 600 s).
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt (end the line with "| posts/<file>.jpg"; the night summary reuses it). Commit, push, check raw URL = 200.
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.

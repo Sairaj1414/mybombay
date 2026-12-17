@@ -2,7 +2,7 @@
 optional big hook line for the first seconds and optional English subtitles of the speech.
 All text stays in the Instagram Reels safe zone. No creator handle on the video (owner: credit in caption only).
 Usage: python3 reel.py out.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" [--sub "Yellow line"]
-                       [--hook "Big first line?"] [--start 0] [--len 30] [--subs]
+                       [--hook "Big first line?"] [--start 0] [--len 12] [--subs]
 --subs: speech -> English subtitles (Whisper large-v3, ~3 GB download on first use, ~1.5 min per 30 s).
         The subtitle text is printed and saved next to out.mp4 as .srt.txt: read it, and drop --subs if it looks wrong.
 """
@@ -164,7 +164,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out"); p.add_argument("src"); p.add_argument("tag"); p.add_argument("lines")
     p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
-    p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=30)
+    p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=12)
     p.add_argument("--subs", action="store_true")
     p.add_argument("--music", default="news", choices=["news", "upbeat", "calm", "trending"])
     p.add_argument("--fill", type=float, help="wide clip: zoom to a 4:5 crop; 0 = left edge, 0.5 = centre, 1 = right edge")

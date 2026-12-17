@@ -11,7 +11,8 @@ SCORE (owner, 2026-12-17: upload by score). Score every candidate that passes th
   Action 0-1 (1 an authority responded: BMC, police, railway, airport, FDA...)
   POST ONLY 7+. Highest score first. Write the score in the log line ("POSTED 8/10 <permalink>", "SKIPPED 5/10 <reason>").
   Calibration: Mumbai Airport T2 cockroach reel = 2+0+2+2+1 = 7 (posted); Nariman Point khau galli = 1+0+1+1+0 = 3 (skip).
-LIMITS (owner, 2026-12-17): max 9 viral Reels per IST day (count today's POSTED lines in posts/clips.txt; at 9 stop) and max 3 per run.
+LIMITS (owner, 2026-12-17, raised 22:30 IST by rule 17): max 12 Reels per IST day (count today's POSTED lines in posts/clips.txt; at 12 stop) and max 3 per run.
+Quality bar stays 7+/10. Strong clip found at night (23:00-07:00 IST) -> prepare it, post it in the next 08:00-10:30 slot if still < 24 h old.
 Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
 1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
@@ -26,8 +27,8 @@ Before each post, check the page's latest post time (the one get-media call, ref
    - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
 3. DOWNLOAD: (fresh machine: pip install -q --break-system-packages yt-dlp faster-whisper) then yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
 4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" --sub "Yellow line"
-          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <15-30> [--subs if people speak] [--music news|upbeat|calm|trending] [--voice "<script>"] [--fill 0-1]
-   Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 15-30 s, not the whole clip.
+          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <7-15> [--subs if people speak] [--music news|upbeat|calm|trending] [--voice "<script>"] [--fill 0-1]
+   Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 7-15 s (rule 17: a 7 s Reel beat a 33 s one 30x), never the whole clip. Hook text must be on screen from frame 1.
    --subs: English subtitles via Whisper; READ the printed subtitles: any wrong/odd line or a name not in the sources -> rerun without --subs.
    No creator handle on the video (owner). All text stays in the Reels safe zone (reel.py asserts it: lines <= ~840 px wide, so keep them short).
    --voice (owner, 2026-12-17): Indian-English AI voiceover (edge-tts; pip install edge-tts). Script = facts from the 2 outlets only,
@@ -39,6 +40,7 @@ Before each post, check the page's latest post time (the one get-media call, ref
    Read 3 frames of the result: text big, nothing cut/overlapping.
 5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
    _publish (it waits for processing) -> get_ig_media permalink.
+   Useful-info Reels (blocks, water cuts, closures): end the caption with "Send this to someone who needs it 📲" (shares spread the page).
    Caption: CAPS hook + 1 emoji / 2-3 fact lines / question / "🎥 Video: @<uploader> (Instagram|X)" / "Source: <outlets>" / 5-8 hashtags ending #MumbaiNews #MyBombay.
 6. LOG: every candidate you checked but didn't post -> "<date> | <slug> | <post URL> | @<uploader> | SKIPPED <reason>" so later runs don't redo it.
    Append "<date> | <slug> | <post URL> | @<uploader> | POSTED <permalink>" to posts/clips.txt. Report to the owner (SendUserMessage + PushNotification) with permalink, uploader profile and news date.
