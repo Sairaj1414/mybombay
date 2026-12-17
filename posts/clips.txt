@@ -1,2 +1,3 @@
 # Clip permission requests (see flows/news.md 6c). date | story | clip URL | @uploader | ASKED/YES <time>/NO/DROPPED
 2026-12-17 | nariman-point-khau-galli-hygiene | https://www.instagram.com/reel/Dg7y6pqIgGh/ | @iamketanpawar | ASKED
+2026-12-17 | mumbai-airport-t2-cockroach-naashto | https://www.instagram.com/reel/Dg903MKtNZ3/ | @manava.naik | ASKED
