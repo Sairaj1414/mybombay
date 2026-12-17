@@ -4,6 +4,7 @@ a big public reaction, a star with a Mumbai civic angle) AND a video that grabs 
 More than one strong video in a run -> post each, strongest first, 10-15 min apart (owner: never all at once); prepare the next while waiting.
 SCORE (owner, 2026-12-17: upload by score). Score every candidate that passes the checks, out of 10:
   Mumbai impact 0-3 (3 city-wide/many Mumbaikars, 2 a big place like the airport/a station/a whole area, 1 one spot, 0 not really Mumbai)
+  (owner rule 15: a big Maharashtra/India political story scores Mumbai impact 2-3, e.g. a leader's protest at Vidhan Bhavan/Parliament = 2)
   Freshness 0-2 (2 video < 12 h, 1 < 24 h, 0 < 48 h)
   Video strength 0-2 (2 grabs you in the first 2 s, clear and HD; 1 okay; 0 shaky/dark/slow)
   Spread 0-2 (2 three+ outlets or a very big reaction like 10k+ likes; 1 two outlets)
@@ -14,6 +15,7 @@ LIMITS (owner, 2026-12-17): max 9 viral Reels per IST day (count today's POSTED 
 Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
 1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
+   Politics (rule 15): also check FPJ /india + /mumbai political video stories; leaders' own X/Instagram posts count as the original uploader.
    Fast route: FPJ /mumbai + /viral (and Curly Tales, TV9 Marathi, eSakal) articles of the last 48 h; grep the page for embedded
    instagram.com/reel/ or x.com/.../status/ links. Never posts with a news-site/channel/agency logo (FPJ, ANI, IANS, PTI...) and never reposts:
    trace the ORIGINAL uploader (other outlets' embeds usually show it).
