@@ -111,7 +111,7 @@ def tts(text, path, voice="en-IN-PrabhatNeural"):
     assert os.path.getsize(path) > 1000, "voiceover came back empty"
 
 
-def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice=""):
+def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice="", fill=None):
     probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
     dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
     end = min(dur, length)
@@ -120,7 +120,8 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
     overlay(f"{tmp}/o.png", tag, lines, sub)
     inputs = ["-ss", str(start), "-t", str(end), "-i", src, "-i", f"{tmp}/o.png"]
     # whole frame kept for non-vertical sources, on a blurred fill of itself instead of black bars
-    v = (f"[0:v]split[s1][s2];[s1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30,eq=brightness=-0.15[bg];"
+    crop = f"crop=ih*4/5:ih:(iw-ih*4/5)*{fill}:0," if fill is not None else ""  # tight 4:5 zoom on the action
+    v = (f"[0:v]{crop}split[s1][s2];[s1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30,eq=brightness=-0.15[bg];"
          f"[s2]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30[b];[b][1:v]overlay=0:0[v0]")
     last = "v0"
     if subs and has_audio:
@@ -165,7 +166,8 @@ if __name__ == "__main__":
     p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=30)
     p.add_argument("--subs", action="store_true")
-    p.add_argument("--music", default="news", choices=["news", "upbeat", "calm"])
+    p.add_argument("--music", default="news", choices=["news", "upbeat", "calm", "trending"])
+    p.add_argument("--fill", type=float, help="wide clip: zoom to a 4:5 crop; 0 = left edge, 0.5 = centre, 1 = right edge")
     p.add_argument("--voice", default="", help="voiceover script (facts only, from the 2 outlets)")
     a = p.parse_args()
-    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music, a.voice)
+    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music, a.voice, a.fill)

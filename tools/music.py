@@ -11,6 +11,8 @@ MOODS = {
     "news":   (104, [(57, "m"), (53, "M"), (48, "M"), (55, "M")], True, 4),   # Am F C G, steady pulse
     "upbeat": (118, [(48, "M"), (55, "M"), (57, "m"), (53, "M")], True, 5),   # C G Am F
     "calm":   (80,  [(50, "m"), (46, "M"), (53, "M"), (48, "M")], False, 3),  # Dm Bb F C
+    # owner liked the feel of a news-page "viral moment" Reel: warm, melodic, no vocals, ~86 bpm in F
+    "trending": (86, [(53, "M"), (48, "M"), (50, "m"), (46, "M")], True, 6),  # F C Dm Bb
 }
 
 
@@ -37,6 +39,10 @@ def track(bpm, chords, drums, bright, secs=60):
         for i in range(8):  # bass eighths
             n = beat // 2; p = s + i * n
             out[p:p + n] += 0.18 * tone(NOTE(root - 12), n, 3) * env(n, 0.005, 0.1)
+        if bright >= 6:  # melodic pluck arpeggio on top (gives the "trending" track its hook)
+            for i, iv in enumerate((12, 16 if q == "M" else 15, 19, 24, 19, 16 if q == "M" else 15, 12, 19)):
+                n = beat // 2; p = s + i * n
+                out[p:p + n] += 0.07 * tone(NOTE(root + iv), n, 2) * np.exp(-np.arange(n) / (0.12 * SR))
         if drums:
             for i in range(4):
                 p = s + i * beat; n = int(0.25 * SR)
