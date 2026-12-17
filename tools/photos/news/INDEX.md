@@ -20,3 +20,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 2. A matching place or subject from this library, marked "Rep. image" on the card and "Representative image" in the caption.
 3. Nothing fits: skip the story, or send it to the owner for a photo. Never a photo of a different person, a different event, or a lookalike place.
 
+- politics/270288.jpg: two studio microphones on black (Pexels 270288), neutral for speech/language/political statements
