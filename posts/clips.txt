@@ -12,3 +12,4 @@
 2026-12-17 | goa-airport-cisf-escalator | https://www.freepressjournal.in/india/video-alert-cisf-personnel-stops-moving-escalator-at-goa-airport-to-rescue-mumbai-bound-passenger-after-he-loses-balance | ? | SKIPPED not Mumbai (Goa airport)
 2026-12-17 | am-naik-mortal-remains-pali-hill | https://x.com/PTI_News/status/2133406239036190972 | @PTI_News | SKIPPED agency (PTI) video, death story
 2026-12-17 | security-guard-birthday-humiliation | https://www.instagram.com/reel/Dg4x1MzBANb/ | ? | SKIPPED 1/10 not shown to be Mumbai, FPJ 15 Dec, shames a private person
+2026-12-17 | rohit-pawar-vidhan-bhavan-steps | https://www.freepressjournal.in/mumbai/rohit-pawar-sleeps-on-nagpur-vidhan-bhavan-steps-during-overnight-protest-for-farmers-relief-cong-mla-offers-blanket-video | ? | SKIPPED 0/10 Nagpur, not Mumbai (13:11 IST run: no other fresh Mumbai uploader video on FPJ /mumbai /viral /trending)
