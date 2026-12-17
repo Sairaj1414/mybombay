@@ -169,7 +169,7 @@ if __name__ == "__main__":
     p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=12)
     p.add_argument("--subs", action="store_true")
-    p.add_argument("--music", default="news", choices=["news", "upbeat", "calm", "trending"])
+    p.add_argument("--music", default="news", choices=["news", "upbeat", "trending"])
     p.add_argument("--audio", default="mix", choices=["mix", "natural", "music"], help="natural: real sound only; music: replace real sound")
     p.add_argument("--fill", type=float, help="wide clip: zoom to a 4:5 crop; 0 = left edge, 0.5 = centre, 1 = right edge")
     p.add_argument("--voice", default="", help="voiceover script (facts only, from the 2 outlets)")

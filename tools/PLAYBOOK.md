@@ -24,7 +24,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 15. Politics (owner, 2026-12-17): also post big Maharashtra and India political stories (posts AND Reels), not only Mumbai ones,
     e.g. Vidhan Bhavan/Parliament action, CM/PM decisions, major protests by leaders. Same freshness, 2-outlet and sensitive (neutral) checks. TAG: POLITICS.
 16. Music (owner, 2026-12-17; see rule 18 for natural sound): never post a Reel without music unless its natural sound is good. reel.py/recap.py always add a track from tools/music/ (original, made by tools/music.py, so
-    no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), calm (soft). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
+    no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), trending (soft/visual clips; owner 2026-12-17: calm track was "very irritating", never use calm). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
     Owner, 2026-12-17 20:22 IST: "Focus on reels more than cards" -> spend real effort on 3c for every story (embedded reel/X links, official accounts, original uploaders) and run flows/clips.md whenever a news run has spare time; a card is the fallback, not the default.
 17. Reels = the main product (owner, 2026-12-17 22:30 IST: "Increase the quantity of reels with highest quality"). Data that day: image cards reached 3-5 accounts
