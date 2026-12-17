@@ -26,10 +26,12 @@ Before each post, check the page's latest post time (the one get-media call, ref
    - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
 3. DOWNLOAD: (fresh machine: pip install -q --break-system-packages yt-dlp faster-whisper) then yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
 4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" --sub "Yellow line"
-          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <15-30> [--subs if people speak] [--music news|upbeat|calm]
+          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <15-30> [--subs if people speak] [--music news|upbeat|calm] [--voice "<script>"]
    Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 15-30 s, not the whole clip.
    --subs: English subtitles via Whisper; READ the printed subtitles: any wrong/odd line or a name not in the sources -> rerun without --subs.
    No creator handle on the video (owner). All text stays in the Reels safe zone (reel.py asserts it: lines <= ~840 px wide, so keep them short).
+   --voice (owner, 2026-12-17): Indian-English AI voiceover (edge-tts; pip install edge-tts). Script = facts from the 2 outlets only,
+   ~2.4 words/s, must end before the clip (asserts). Use it when the clip has no speech worth hearing. Check it by transcribing the result.
    Music is always added (owner rule 16); check the result has an audio stream (ffprobe).
    Read 3 frames of the result: text big, nothing cut/overlapping.
 5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
