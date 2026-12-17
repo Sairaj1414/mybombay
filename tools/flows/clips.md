@@ -9,7 +9,7 @@
    - Story confirmed by 2 outlets; every line on the video/caption is in both. One-outlet details are left out.
    - Sensitive checks from flows/news.md. No shaming ordinary private people (metro hair-combing, drunk fights), no stunts that invite copying.
    - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
-3. DOWNLOAD: yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
+3. DOWNLOAD: (fresh machine: pip install -q --break-system-packages yt-dlp faster-whisper) then yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
 4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" --sub "Yellow line"
           --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <15-30> [--subs if people speak]
    Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 15-30 s, not the whole clip.
