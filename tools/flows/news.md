@@ -8,6 +8,7 @@ SETUP
 1. FIND FRESH STORIES
 - WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today". Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
+- Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
 - Must be about Mumbai and confirmed by 2 trusted outlets (PTI, ANI, TOI, HT, Mid-Day, Indian Express, FPJ, Mumbai Live, official BMC/police/railway). Facts from the articles only. No rumours.
 - An older ongoing story only if a genuinely new development is < 2 hours old; the card is about that development.
 
@@ -36,7 +37,7 @@ SETUP
  python3 news.py out.png <photo> "<TAG>" "<Headline 5-9 words, *key words*>" "<summary, max 2 lines>" "<Outlet1, Outlet2 · Photo: Source | Rep. image>"  (no emoji on the card: fonts lack them)
  TAG: CIVIC, TRAFFIC, TRAIN, METRO, WEATHER, AIR QUALITY, BUSINESS, SPORTS, CITY, CRIME, POLITICS, BREAKING. Shorten and rerun if it asserts.
 
-5. FINAL VERIFICATION (owner rule) — Read out.png and confirm: facts match; article still < 3 h old; text big/readable, nothing cut/overlapping; best available photo, sharp, licensed, credited, main subject fully visible (not cut by the crop); sensitive checks pass; not a duplicate. Fix or skip.
+5. FINAL VERIFICATION (owner rule) — Read out.png and confirm: facts match; article still < 3 h old (< 6 h for a 5 h-window story); text big/readable, nothing cut/overlapping; best available photo, sharp, licensed, credited, main subject fully visible (not cut by the crop); sensitive checks pass; not a duplicate. Fix or skip.
 
 3b. BOLLYWOOD stories (owner rule 12): same freshness, 2-outlet and sensitive checks. Mumbai angle only (civic issue a star raised, shoot/Film City/theatre news, voting, festivals, local train/Metro). No gossip, rumours, relationships, "sources say".
  Photo: the star's OWN most recent Instagram post (from their verified account, not a fan or paparazzi page) if it relates to this news -> download it with yt-dlp/instaloader by post URL, credit "📷 @<handle> (Instagram)".

@@ -6,6 +6,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 ## Owner rules (never change these; only the owner can)
 1. Never put the owner's name in any post, caption, file or commit message.
 2. ONLY the latest news: the article's own timestamp must be within the last 2 hours.
+   Exception (owner, 2026-12-17): if nothing < 2 h qualifies, a GOOD, worthy story up to 5 hours old may be posted (big Mumbai impact, not filler).
 3. Verify every post at the end (facts, freshness, readability, photo, duplicates), then upload it. Do not ask the owner first.
 4. Photos: the most relevant photo for THAT news. Real photo of the actual event first (official/licensed), then real person/place, then a fresh representative photo, then the library. HD (>= 1080 px short side), sharp, mood matches (win = celebration, loss/out = dejected).
 5. Never use copyrighted photos from news sites, PTI, ANI, Getty, BCCI, ICC, Reuters or Google Images, even with credit.
