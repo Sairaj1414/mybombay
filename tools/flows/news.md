@@ -46,7 +46,7 @@ SETUP
  Not related -> a high-quality photo of THAT person (HD, sharp, recent look): an older post from their own account, Wikimedia Commons (credit author + license),
  or official film/brand promo material. Never a place/stock photo, never paparazzi/agency/news-site photos (rule 5). No usable photo of the person -> skip. TAG: ENTERTAINMENT.
 
-6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting.
+6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting (shell waits: sleep <= 540 s per call, the tool stops at 600 s).
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt (end the line with "| posts/<file>.jpg"; the night summary reuses it). Commit, push, check raw URL = 200.
 - instagram_post_ig_user_media (ig_user_id "me", image_url, alt_text, caption) -> instagram_post_ig_user_media_publish -> instagram_get_ig_media (PUBLISHED id, fields permalink).
 - Caption: CAPS hook + 1 emoji (none for tragedies); 2-3 fact lines; Mumbai angle; 1 question (not for tragedies); "Source: ..."; photo credit; 5-8 hashtags ending #MumbaiNews #MyBombay.
