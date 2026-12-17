@@ -30,8 +30,11 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 17. Reels = the main product (owner, 2026-12-17 22:30 IST: "Increase the quantity of reels with highest quality"). Data that day: image cards reached 3-5 accounts
     (followers only), real-footage Reels 109-118, a 7 s Reel beat a 33 s one 30x. So (raised by owner 2026-12-18 00:10 IST: "at least 2 per hr, more is also ok"): at least 2 Reels per hour 07:00-23:00 IST (news Reels + clips together,
     count the page's Reels in the last 60 min); if fewer than 2 pass the checks, use big-source clips (rule 18) and photo Reels before giving up;
-    every Reel 7-15 s with a hook in the first second; at most 2 image cards per IST day, only for must-know info (train blocks, water cuts, big civic orders).
-    Quality is never traded for quantity: real footage of THIS event only, all checks still apply; no usable footage -> no Reel. Best times: 08:00-10:30 and 18:30-23:00 IST.
+    every Reel 7-15 s with a hook in the first second; image cards are replaced by photo Reels (see below).
+    Quality is never traded for quantity: all checks still apply.
+    Owner 2026-12-18: ANY story that impacts Mumbai people goes out as a Reel, even with no footage: real event footage > real event photos >
+    real place photos > library photos (photo Reel, news.md 3c, marked Rep. image), with music that fits the mood: news (alerts, civic, politics,
+    serious), upbeat (good news, fun, festivals), trending (soft, visual, nature). Image cards only when the owner asks. Best times: 08:00-10:30 and 18:30-23:00 IST.
 18. Instagram/X as sources (owner, 2026-12-17 23:30 IST): search Mumbai AND Maharashtra news and clips on Instagram and X too, and follow the big
     sources in tools/flows/sources.md every run. A clip or post from a BIG source (official account, verified news channel/paper, verified public figure
     with 100k+ followers) needs no 2-outlet check: the big source itself is the confirmation. Still always: look at 2 frames (is it really this event),

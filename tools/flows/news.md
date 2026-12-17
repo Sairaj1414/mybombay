@@ -41,7 +41,7 @@ SETUP
  Log it in posts/news-log.txt ("REEL") AND posts/clips.txt; it counts toward the clips daily limit.
  No video clip but REAL photos of this exact event from an official source (3a) -> photo Reel: ffmpeg slow zoom on each photo (2-3 photos, ~3 s each,
  e.g. ffmpeg -i p.jpg (no -loop: zoompan d=90 makes the 3 s) -vf "scale=2160:-2,zoompan=z='min(zoom+0.0012,1.15)':d=90:s=1080x1920:fps=30", -pix_fmt yuv420p), concat, then reel.py with --voice (facts from the 2 outlets).
- No video and no real event photo -> image card below ONLY if it is must-know info (rule 17: max 2 cards per IST day, count today's POSTED cards in the log); otherwise skip.
+ No video and no real event photo -> photo Reel anyway from real place photos or the library (rule 17, owner 2026-12-18: Mumbai-impact stories are always Reels; music by mood). Image card (step 4) only if the owner asks.
 
 4. CARD (from tools/)
  python3 news.py out.png <photo> "<TAG>" "<Headline 5-9 words, *key words*>" "<summary, max 2 lines>" "<Outlet1, Outlet2 · Photo: Source | Rep. image>"  (no emoji on the card: fonts lack them)
