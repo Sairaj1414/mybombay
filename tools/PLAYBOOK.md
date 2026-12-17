@@ -38,6 +38,10 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     sensitive checks (rule 10), freshness, no duplicates; credit the source in the caption. Small/unknown accounts: old rules (2 outlets, original uploader).
     Audio (owner, same time; updates rule 16): good natural sound (speech, crowd, the event itself) -> reel.py --audio natural (real sound only);
     bad/no/copyrighted sound -> --audio music (replace with our original track). Never keep copyrighted songs from the clip.
+19. Always be fastest (owner, 2026-12-18): first on Mumbai news beats perfect. Speed order every run:
+    a) post a queued/ready item in the first 5 min; b) live lists first (shell curl of Mid-Day sitemap, FPJ, HT; big sources), WebSearch only if those give nothing;
+    c) the first strong item goes out within ~15 min of the run start: 7-10 s, hook + 2 lines, no --subs/--voice unless the clip is useless without them;
+    d) research the next item only after the first one is posted. Never skip the checks (real event, big source or 2 outlets, sensitive, no duplicate): a wrong post is slower than a late one.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
