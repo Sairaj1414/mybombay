@@ -2,6 +2,14 @@
 Runs HOURLY (owner, 2026-12-17). Post only STRONG stories: big Mumbai impact (city-wide problem, action by BMC/police/railway/airport,
 a big public reaction, a star with a Mumbai civic angle) AND a video that grabs attention in the first 2 s. Most hours will post nothing; that's fine.
 More than one strong video in a run -> post each, strongest first, 10-15 min apart (owner: never all at once); prepare the next while waiting.
+SCORE (owner, 2026-12-17: upload by score). Score every candidate that passes the checks, out of 10:
+  Mumbai impact 0-3 (3 city-wide/many Mumbaikars, 2 a big place like the airport/a station/a whole area, 1 one spot, 0 not really Mumbai)
+  Freshness 0-2 (2 video < 12 h, 1 < 24 h, 0 < 48 h)
+  Video strength 0-2 (2 grabs you in the first 2 s, clear and HD; 1 okay; 0 shaky/dark/slow)
+  Spread 0-2 (2 three+ outlets or a very big reaction like 10k+ likes; 1 two outlets)
+  Action 0-1 (1 an authority responded: BMC, police, railway, airport, FDA...)
+  POST ONLY 7+. Highest score first. Write the score in the log line ("POSTED 8/10 <permalink>", "SKIPPED 5/10 <reason>").
+  Calibration: Mumbai Airport T2 cockroach reel = 2+0+2+2+1 = 7 (posted); Nariman Point khau galli = 1+0+1+1+0 = 3 (skip).
 LIMITS (owner, 2026-12-17): max 9 viral Reels per IST day (count today's POSTED lines in posts/clips.txt; at 9 stop) and max 3 per run.
 Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
