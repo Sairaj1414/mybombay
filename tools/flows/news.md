@@ -33,7 +33,8 @@ SETUP
 
 3b. BOLLYWOOD stories (owner rule 12): same freshness, 2-outlet and sensitive checks. Mumbai angle only (civic issue a star raised, shoot/Film City/theatre news, voting, festivals, local train/Metro). No gossip, rumours, relationships, "sources say".
  Photo: the star's OWN most recent Instagram post (from their verified account, not a fan or paparazzi page) if it relates to this news -> download it with yt-dlp/instaloader by post URL, credit "📷 @<handle> (Instagram)".
- Not related -> a high-quality image that matches the story, picked like 3c/3d (place, cinema, set; never paparazzi/agency/news-site photos). TAG: ENTERTAINMENT.
+ Not related -> a high-quality photo of THAT person (HD, sharp, recent look): an older post from their own account, Wikimedia Commons (credit author + license),
+ or official film/brand promo material. Never a place/stock photo, never paparazzi/agency/news-site photos (rule 5). No usable photo of the person -> skip. TAG: ENTERTAINMENT.
 
 6. PUBLISH: post the first card as soon as it passes verification, then about 15 min between posts (owner rule: never all at once). Prepare the next card while waiting.
 - JPG q92 -> posts/<YYYY-MM-DD>-<slug>.jpg (new name). Append to posts/news-log.txt (end the line with "| posts/<file>.jpg"; the night summary reuses it). Commit, push, check raw URL = 200.

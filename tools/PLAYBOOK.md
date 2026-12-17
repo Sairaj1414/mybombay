@@ -17,7 +17,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 10. Sensitive stories (crime, politics, deaths...) only with the extra checks in flows/news.md.
 11. Captions in English.
 12. Bollywood (owner, 2026-12-17): only stories with a Mumbai angle. Photo = the star's own most recent Instagram post if it relates to that news;
-    otherwise a high-quality image that matches the story.
+    otherwise a high-quality photo of THAT person. Always the person's photo, never a place or stock photo.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
