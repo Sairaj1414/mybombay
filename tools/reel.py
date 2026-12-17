@@ -101,7 +101,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")  # tools/music.py makes these
 
 
-def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news"):
+def tts(text, path, voice="en-IN-PrabhatNeural"):
+    """Neural voiceover (Microsoft Edge TTS, Indian English male). Needs pip install edge-tts."""
+    import asyncio, certifi
+    if os.path.exists("/root/.ccr/ca-bundle.crt"):  # cloud proxy re-signs TLS; edge-tts reads certifi at import
+        certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
+    import edge_tts
+    asyncio.run(edge_tts.Communicate(text, voice, rate="+8%").save(path))
+    assert os.path.getsize(path) > 1000, "voiceover came back empty"
+
+
+def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice=""):
     probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
     dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
     end = min(dur, length)
@@ -109,8 +119,9 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
     tmp = tempfile.mkdtemp()
     overlay(f"{tmp}/o.png", tag, lines, sub)
     inputs = ["-ss", str(start), "-t", str(end), "-i", src, "-i", f"{tmp}/o.png"]
-    # scale+pad keeps the whole frame for non-vertical sources
-    v = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30[b];[b][1:v]overlay=0:0[v0]"
+    # whole frame kept for non-vertical sources, on a blurred fill of itself instead of black bars
+    v = (f"[0:v]split[s1][s2];[s1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30,eq=brightness=-0.15[bg];"
+         f"[s2]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30[b];[b][1:v]overlay=0:0[v0]")
     last = "v0"
     if subs and has_audio:
         segs = speech_to_subs(src, start, end)
@@ -130,10 +141,18 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
     track = f"{MUSIC}/{music}.m4a"; assert os.path.exists(track), f"no music track {track}: run tools/music.py"
     mi = len([x for x in inputs if x == "-i"])
     inputs += ["-stream_loop", "-1", "-t", str(end), "-i", track]
-    if has_audio:
-        v += f";[{mi}:a]volume=0.35[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[mx]"
-    else:
-        v += f";[{mi}:a]volume=0.7,atrim=0:{end}[mx]"
+    # voiceover on top: real sound and music duck under it
+    mix = [f"[{mi}:a]volume={0.15 if voice else 0.35 if has_audio else 0.7},atrim=0:{end}[m]"]
+    ins = (["[0:a]volume=0.25[r]"] if voice and has_audio else []) + mix
+    labels = ("[r]" if voice and has_audio else "[0:a]" if has_audio else "") + "[m]"
+    if voice:
+        tts(voice, f"{tmp}/v.mp3")
+        vlen = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/v.mp3"], text=True))
+        assert vlen + 0.3 <= end, f"voiceover {vlen:.1f}s is longer than the clip {end:.1f}s: shorten the text"
+        inputs += ["-i", f"{tmp}/v.mp3"]
+        ins.append(f"[{mi + 1}:a]adelay=300:all=1,volume=1.6[vo]"); labels += "[vo]"
+    n = labels.count("[")
+    v += ";" + ";".join(ins) + f";{labels}amix=inputs={n}:duration=longest:normalize=0,atrim=0:{end},alimiter=limit=0.9[mx]"
     v += f";[mx]afade=t=out:st={end - 1}:d=1[a]"; amap = "[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", v, "-map", "[o]", "-map", amap,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -147,5 +166,6 @@ if __name__ == "__main__":
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=30)
     p.add_argument("--subs", action="store_true")
     p.add_argument("--music", default="news", choices=["news", "upbeat", "calm"])
+    p.add_argument("--voice", default="", help="voiceover script (facts only, from the 2 outlets)")
     a = p.parse_args()
-    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music)
+    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music, a.voice)
