@@ -10,8 +10,9 @@ SETUP
 - Fastest live check (shell curl, not stored copies): mid-day.com/news-sitemap.xml (grep /mumbai + publication_date), hindustantimes.com/cities/mumbai-news (firstPublishedDate, in UTC: add 5:30), freepressjournal.in/mumbai (datePublished). Do this first; skip searches if nothing is fresh. HT: the headline sits up to ~3000 chars BEFORE each firstPublishedDate. Read article text from the shell too (JSON-LD "articleBody"); web-fetch of sitemap URLs can fail PROVENANCE_REQUIRED.
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
+- Instagram/X (owner rule 18): check the big sources in flows/sources.md and search "Mumbai news today" / "Maharashtra news today" with x.com / instagram in the query. A post by a big source counts as confirmed (no 2nd outlet needed); its video goes to 3c.
 - Politics (owner rule 15): big Maharashtra/India political stories also qualify (search "Maharashtra politics today", "Vidhan Bhavan today", "Parliament today"); neutral facts only.
-- Must be about Mumbai (or Maharashtra/India politics, rule 15) and confirmed by 2 trusted outlets (PTI, ANI, TOI, HT, Mid-Day, Indian Express, FPJ, Mumbai Live, official BMC/police/railway). Facts from the articles only. No rumours.
+- Must be about Mumbai or Maharashtra (rules 15, 18) and confirmed by a big source's own post (rule 18) or 2 trusted outlets (PTI, ANI, TOI, HT, Mid-Day, Indian Express, FPJ, Mumbai Live, official BMC/police/railway). Facts from the articles only. No rumours.
 - An older ongoing story only if a genuinely new development is < 2 hours old; the card is about that development.
 
 2. SENSITIVE STORIES (crime, police/court cases, politics, religion, caste, accidents, deaths, disasters, minors): post only if ALL pass, else skip

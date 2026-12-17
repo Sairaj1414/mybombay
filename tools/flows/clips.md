@@ -15,19 +15,23 @@ LIMITS (owner, 2026-12-17, raised 22:30 IST by rule 17): max 12 Reels per IST da
 Quality bar stays 7+/10. Strong clip found at night (23:00-07:00 IST) -> prepare it, post it in the next 08:00-10:30 slot if still < 24 h old.
 Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
-1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
+1. FIND (rule 18): first the big sources in tools/flows/sources.md, then Instagram/X search, then outlet embeds.
+   From the cloud: Instagram/X profile pages and X search need a login (blocked); what works: WebSearch (mode extended) like
+   "Mumbai video today site:x.com", "Mumbai reel today instagram", "<big source> Mumbai video", "Maharashtra viral video today",
+   outlets' embedded instagram.com/reel/ and x.com/.../status/ links, and yt-dlp by post URL (yt-dlp -O "%(timestamp)s %(uploader)s %(title)s" <URL>).
+   Big source clip -> 2-outlet check not needed (rule 18), only frames + sensitive + freshness. Video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
    Politics (rule 15): also check FPJ /india + /mumbai political video stories; leaders' own X/Instagram posts count as the original uploader.
    Fast route: FPJ /mumbai + /viral (and Curly Tales, TV9 Marathi, eSakal) articles of the last 48 h; grep the page for embedded
-   instagram.com/reel/ or x.com/.../status/ links. Never posts with a news-site/channel/agency logo (FPJ, ANI, IANS, PTI...) and never reposts:
-   trace the ORIGINAL uploader (other outlets' embeds usually show it).
+   instagram.com/reel/ or x.com/.../status/ links. Big verified channels' own clips are allowed (owner, rule 18; credit "🎥 Video: @<channel>"); if Instagram flags/removes one, stop using that
+   channel and tell the owner. Small accounts: never reposts, trace the ORIGINAL uploader (other outlets' embeds usually show it).
 2. CHECK (skip if any fails):
    - Look at 4 frames: it really is Mumbai and really is this event (a "Mumbai highway" clip was Beijing).
-   - Story confirmed by 2 outlets; every line on the video/caption is in both. One-outlet details are left out.
+   - Small accounts: story confirmed by 2 outlets; every line on the video/caption is in both. Big source (rule 18): its own post is enough; text only from what it says.
    - Sensitive checks from flows/news.md. No shaming ordinary private people (metro hair-combing, drunk fights), no stunts that invite copying.
    - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
 3. DOWNLOAD: (fresh machine: pip install -q --break-system-packages yt-dlp faster-whisper) then yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
 4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" --sub "Yellow line"
-          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <7-15> [--subs if people speak] [--music news|upbeat|calm|trending] [--voice "<script>"] [--fill 0-1]
+          --hook "<question/shock line, max 3 short lines>" --start <best moment s> --len <7-15> [--subs if people speak] [--music news|upbeat|calm|trending] [--audio natural|music|mix] [--voice "<script>"] [--fill 0-1]
    Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 7-15 s (rule 17: a 7 s Reel beat a 33 s one 30x), never the whole clip. Hook text must be on screen from frame 1.
    --subs: English subtitles via Whisper; READ the printed subtitles: any wrong/odd line or a name not in the sources -> rerun without --subs.
    No creator handle on the video (owner). All text stays in the Reels safe zone (reel.py asserts it: lines <= ~840 px wide, so keep them short).
@@ -36,7 +40,7 @@ Before each post, check the page's latest post time (the one get-media call, ref
    --fill (owner, 2026-12-17: "like the moneycontrol Reels"): wide clips are zoomed to a tight 4:5 crop on the action; pick the
    value from a timed frame grid (0 = left, 1 = right). --music trending = original warm melodic track in that style.
    Never copy another page's Reel audio, even if the owner likes it (rule 16): make a similar original track with tools/music.py.
-   Music is always added (owner rule 16); check the result has an audio stream (ffprobe).
+   Audio (rule 18): listen-check by transcribing/volumedetect: good natural sound -> --audio natural; bad/none/a copyrighted song -> --audio music; check the result has an audio stream (ffprobe).
    Read 3 frames of the result: text big, nothing cut/overlapping.
 5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
    _publish (it waits for processing) -> get_ig_media permalink.

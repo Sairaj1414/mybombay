@@ -23,7 +23,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     Credit the creator in the caption only, not on the video. Flow: tools/flows/clips.md.
 15. Politics (owner, 2026-12-17): also post big Maharashtra and India political stories (posts AND Reels), not only Mumbai ones,
     e.g. Vidhan Bhavan/Parliament action, CM/PM decisions, major protests by leaders. Same freshness, 2-outlet and sensitive (neutral) checks. TAG: POLITICS.
-16. Music (owner, 2026-12-17): never post a Reel without music. reel.py/recap.py always add a track from tools/music/ (original, made by tools/music.py, so
+16. Music (owner, 2026-12-17; see rule 18 for natural sound): never post a Reel without music unless its natural sound is good. reel.py/recap.py always add a track from tools/music/ (original, made by tools/music.py, so
     no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), calm (soft). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
     Owner, 2026-12-17 20:22 IST: "Focus on reels more than cards" -> spend real effort on 3c for every story (embedded reel/X links, official accounts, original uploaders) and run flows/clips.md whenever a news run has spare time; a card is the fallback, not the default.
@@ -31,6 +31,12 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     (followers only), real-footage Reels 109-118, a 7 s Reel beat a 33 s one 30x. So: aim for 6-10 Reels per IST day (news Reels + viral clips together),
     every Reel 7-15 s with a hook in the first second; at most 2 image cards per IST day, only for must-know info (train blocks, water cuts, big civic orders).
     Quality is never traded for quantity: real footage of THIS event only, all checks still apply; no usable footage -> no Reel. Best times: 08:00-10:30 and 18:30-23:00 IST.
+18. Instagram/X as sources (owner, 2026-12-17 23:30 IST): search Mumbai AND Maharashtra news and clips on Instagram and X too, and follow the big
+    sources in tools/flows/sources.md every run. A clip or post from a BIG source (official account, verified news channel/paper, verified public figure
+    with 100k+ followers) needs no 2-outlet check: the big source itself is the confirmation. Still always: look at 2 frames (is it really this event),
+    sensitive checks (rule 10), freshness, no duplicates; credit the source in the caption. Small/unknown accounts: old rules (2 outlets, original uploader).
+    Audio (owner, same time; updates rule 16): good natural sound (speech, crowd, the event itself) -> reel.py --audio natural (real sound only);
+    bad/no/copyrighted sound -> --audio music (replace with our original track). Never keep copyrighted songs from the clip.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls

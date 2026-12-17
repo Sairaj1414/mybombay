@@ -111,7 +111,7 @@ def tts(text, path, voice="en-IN-PrabhatNeural"):
     assert os.path.getsize(path) > 1000, "voiceover came back empty"
 
 
-def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice="", fill=None):
+def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice="", fill=None, audio="mix"):
     probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
     dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
     end = min(dur, length)
@@ -143,9 +143,12 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
     mi = len([x for x in inputs if x == "-i"])
     inputs += ["-stream_loop", "-1", "-t", str(end), "-i", track]
     # voiceover on top: real sound and music duck under it
-    mix = [f"[{mi}:a]volume={0.15 if voice else 0.35 if has_audio else 0.7},atrim=0:{end}[m]"]
-    ins = (["[0:a]volume=0.25[r]"] if voice and has_audio else []) + mix
-    labels = ("[r]" if voice and has_audio else "[0:a]" if has_audio else "") + "[m]"
+    # owner 2026-12-17: --audio natural = real sound only (when it is good), music = replace bad real sound, mix = both
+    keep = has_audio and audio != "music"
+    mvol = 0 if audio == "natural" and has_audio else 0.15 if voice else 0.35 if keep else 0.7
+    mix = [f"[{mi}:a]volume={mvol},atrim=0:{end}[m]"]
+    ins = (["[0:a]volume=0.25[r]"] if voice and keep else []) + mix
+    labels = ("[r]" if voice and keep else "[0:a]" if keep else "") + "[m]"
     if voice:
         tts(voice, f"{tmp}/v.mp3")
         vlen = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/v.mp3"], text=True))
@@ -167,7 +170,8 @@ if __name__ == "__main__":
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=12)
     p.add_argument("--subs", action="store_true")
     p.add_argument("--music", default="news", choices=["news", "upbeat", "calm", "trending"])
+    p.add_argument("--audio", default="mix", choices=["mix", "natural", "music"], help="natural: real sound only; music: replace real sound")
     p.add_argument("--fill", type=float, help="wide clip: zoom to a 4:5 crop; 0 = left edge, 0.5 = centre, 1 = right edge")
     p.add_argument("--voice", default="", help="voiceover script (facts only, from the 2 outlets)")
     a = p.parse_args()
-    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music, a.voice, a.fill)
+    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music, a.voice, a.fill, a.audio)
