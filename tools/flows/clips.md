@@ -1,7 +1,7 @@
 # VIRAL VIDEO flow (owner rule 13): find a fresh Mumbai video worth posting, edit it, post it as a Reel straight away
 Runs HOURLY (owner, 2026-12-17). Post only STRONG stories: big Mumbai impact (city-wide problem, action by BMC/police/railway/airport,
 a big public reaction, a star with a Mumbai civic angle) AND a video that grabs attention in the first 2 s. Most hours will post nothing; that's fine.
-Max 1 Reel per run. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
+More than one strong video in a run -> post each, strongest first, 10-15 min apart (owner: never all at once); prepare the next while waiting. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
 1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
    Fast route: FPJ /mumbai + /viral (and Curly Tales, TV9 Marathi, eSakal) articles of the last 48 h; grep the page for embedded
