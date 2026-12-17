@@ -1,6 +1,7 @@
 """Daily 'Mumbai in 30 seconds' Reel from the day's already-posted cards (1080x1350 jpgs), 1080x1920.
 Each card ~4 s with a crossfade, on a blurred copy of itself; title + counter stay in the Reels safe zone.
 Usage: python3 recap.py out.mp4 "16 Dec" card1.jpg card2.jpg ...   (2-9 cards, most important first)
+       python3 recap.py out.mp4 --morning "18 Dec" weather.jpg news1.jpg ...   (daily "Mumbai This Morning" Reel, flows/morning.md)
 """
 import subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
@@ -27,16 +28,16 @@ def frame(card, title, n, total, path):
     bg.save(path)
 
 
-def render(out, date, cards):
+def render(out, date, cards, title="MUMBAI TODAY", hook=None, music="upbeat"):
     assert 2 <= len(cards) <= 9, "2-9 cards"
     tmp = tempfile.mkdtemp()
     ins, chain = [], ""
     for i, c in enumerate(cards):
-        frame(c, f"MUMBAI TODAY · {date}", i + 1, len(cards), f"{tmp}/{i}.png")
+        frame(c, f"{title} · {date}", i + 1, len(cards), f"{tmp}/{i}.png")
         ins += ["-loop", "1", "-t", str(SEC), "-i", f"{tmp}/{i}.png"]
     n = len(cards)
-    hook_png(f"{tmp}/h.png", f"Mumbai in {round(n * (SEC - FADE) + FADE)} seconds")
-    ins += ["-i", f"{tmp}/h.png", "-stream_loop", "-1", "-i", f"{MUSIC}/upbeat.m4a"]  # owner: every Reel has music
+    hook_png(f"{tmp}/h.png", hook or f"Mumbai in {round(n * (SEC - FADE) + FADE)} seconds")
+    ins += ["-i", f"{tmp}/h.png", "-stream_loop", "-1", "-i", f"{MUSIC}/{music}.m4a"]  # owner: every Reel has music
     for i in range(n):
         chain += f"[{i}:v]fps=30,format=yuv420p,setsar=1[c{i}];"
     last = "c0"
@@ -51,4 +52,7 @@ def render(out, date, cards):
 
 
 if __name__ == "__main__":
-    render(sys.argv[1], sys.argv[2], sys.argv[3:])
+    if sys.argv[2] == "--morning":
+        render(sys.argv[1], sys.argv[3], sys.argv[4:], "THIS MORNING", "Your Mumbai morning update", "news")
+    else:
+        render(sys.argv[1], sys.argv[2], sys.argv[3:])
