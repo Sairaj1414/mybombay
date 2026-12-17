@@ -20,6 +20,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     otherwise a high-quality photo of THAT person. Always the person's photo, never a place or stock photo.
 13. Viral videos (owner, 2026-12-17): a fresh Mumbai video worth posting is edited and posted as a Reel straight away, without waiting for permission.
     Credit the creator in the caption only, not on the video. Flow: tools/flows/clips.md.
+14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
