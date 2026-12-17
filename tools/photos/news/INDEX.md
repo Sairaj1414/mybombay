@@ -22,3 +22,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 
 - politics/270288.jpg: two studio microphones on black (Pexels 270288). Owner (2026-12-17): do NOT use for politics stories; use a photo of the leader/party instead
 - water/545014.jpg: running tap, hands washing (Pexels 545014). Water cuts, water bans, supply news
+- politics/rahul-narwekar.jpg: Rahul Narwekar, Speaker (en-wiki File:Rahul_Narwekar.jpeg, Ruzbeh Raja, CC BY-SA 4.0)
