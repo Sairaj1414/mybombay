@@ -13,7 +13,7 @@ SCORE (owner, 2026-12-17: upload by score). Score every candidate that passes th
   Calibration: Mumbai Airport T2 cockroach reel = 2+0+2+2+1 = 7 (posted); Nariman Point khau galli = 1+0+1+1+0 = 3 (skip).
 LIMITS (owner, 2026-12-17, raised 22:30 IST by rule 17): at least 2 Reels per hour 07:00-23:00 IST (owner 2026-12-18), no daily cap except Instagram's API limit (~50 posts per 24 h: stop at 45 and tell the owner); max 4 per run, 10+ min apart.
 Quality bar stays 7+/10. Strong clip found at night (23:00-07:00 IST) -> prepare it, commit the mp4 and add it to posts/queue.txt (post_after | mp4 | caption file | log line); the first run after post_after posts it if still < 24 h old.
-Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
+Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Queue first: post any due line in posts/queue.txt (same as news.md SETUP). Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
 1. FIND (rule 18): first the big sources in tools/flows/sources.md, then Instagram/X search, then outlet embeds.
    From the cloud: Instagram/X profile pages and X search need a login (blocked); what works: WebSearch (mode extended) like
