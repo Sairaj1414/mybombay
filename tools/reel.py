@@ -6,6 +6,9 @@ import os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, M = 1080, 1920, 60
+# Instagram Reels safe zone: no text in the top 250 px (Reels header, camera), the bottom 420 px
+# (username, caption, audio) or the right 180 px (like/comment/share buttons).
+TOP, BOTTOM, RIGHT = 250, H - 420, W - 180
 IN = "/usr/share/fonts/opentype/inter/"
 F = lambda n, s: ImageFont.truetype(IN + n, s)
 
@@ -13,18 +16,18 @@ F = lambda n, s: ImageFont.truetype(IN + n, s)
 def overlay(path, tag, lines, sub=""):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for y in range(1290, H):  # bottom fade keeps text readable on any frame
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(235 * min(1, (y - 1290) / 260))))
+    for y in range(1000, H):  # bottom fade keeps text readable on any frame
+        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(235 * min(1, (y - 1000) / 300))))
     t = F("Inter-Black.otf", 44)
-    d.rounded_rectangle([M, 70, M + d.textlength("MY BOMBAY", font=t) + 40, 142], radius=12, fill=(255, 214, 0))
-    d.text((M + 20, 106), "MY BOMBAY", font=t, fill=(0, 0, 0), anchor="lm")
+    d.rounded_rectangle([M, TOP, M + d.textlength("MY BOMBAY", font=t) + 40, TOP + 72], radius=12, fill=(255, 214, 0))
+    d.text((M + 20, TOP + 36), "MY BOMBAY", font=t, fill=(0, 0, 0), anchor="lm")
     rows = [(l, F("Inter-ExtraBold.otf", 66), (255, 255, 255)) for l in lines] + ([(sub, F("Inter-ExtraBold.otf", 56), (255, 214, 0))] if sub else [])
-    y = 1740 - 82 * len(rows)  # text block ends above Instagram's bottom UI
+    y = BOTTOM - 82 * len(rows)
     r = F("Inter-Bold.otf", 38)
     d.rounded_rectangle([M, y - 90, M + d.textlength(tag, font=r) + 36, y - 28], radius=10, fill=(220, 30, 40))
     d.text((M + 18, y - 59), tag, font=r, fill=(255, 255, 255), anchor="lm")
     for text, f, col in rows:
-        assert d.textlength(text, font=f) <= W - 2 * M, f"line too long: {text}"
+        assert M + d.textlength(text, font=f) <= RIGHT, f"line too long for the safe zone: {text}"
         d.text((M, y), text, font=f, fill=col)
         y += 82
     im.save(path)

@@ -11,7 +11,8 @@
    - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
 3. DOWNLOAD: yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
 4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" "Yellow line"
-   No creator handle on the video (owner). Read 3 frames of the result: text big, nothing cut/overlapping.
+   No creator handle on the video (owner). All text stays in the Reels safe zone (reel.py asserts it: lines <= ~840 px wide, so keep them short).
+   Read 3 frames of the result: text big, nothing cut/overlapping.
 5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
    _publish (it waits for processing) -> get_ig_media permalink.
    Caption: CAPS hook + 1 emoji / 2-3 fact lines / question / "🎥 Video: @<uploader> (Instagram|X)" / "Source: <outlets>" / 5-8 hashtags ending #MumbaiNews #MyBombay.
