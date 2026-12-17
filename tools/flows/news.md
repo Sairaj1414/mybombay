@@ -6,7 +6,7 @@ SETUP
 - Call instagram_get_ig_user_media for "me" ONCE (fields caption,timestamp). Never repost a story in the log or on the page, even reworded.
 
 1. FIND FRESH STORIES
-- WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today" (pass allowed_domains: freepressjournal.in, mid-day.com, hindustantimes.com, timesofindia.indiatimes.com, mumbailive.com; plain queries return Wikipedia junk). Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
+- WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today" (put outlet names in the query, e.g. "freepressjournal mid-day"; allowed_domains with mode extended gets PROXY_REJECTED; plain queries return Wikipedia junk). Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
 - Must be about Mumbai and confirmed by 2 trusted outlets (PTI, ANI, TOI, HT, Mid-Day, Indian Express, FPJ, Mumbai Live, official BMC/police/railway). Facts from the articles only. No rumours.
