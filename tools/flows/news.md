@@ -24,6 +24,7 @@ SETUP
 3. PHOTO (fresh for every story)
  a) Real photo of THIS event from an official source that releases photos for media use (BMC, Mumbai Police, CR/WR, CMO Maharashtra, DGIPR, MMRDA, PIB, or the organisation's own press release). Highest resolution, shows this exact event, >= 1080 px preferred (never < 800). Credit "📷 <Source>".
  b) Real photo of the person/place (Wikimedia Commons, author + license credited).
+    Find the file from the shell: curl en.wikipedia.org/api/rest_v1/page/summary/<Title> (lead image) + en.wikipedia.org/w/api.php?action=query&titles=File:<name>&prop=imageinfo&iiprop=url|size|extmetadata (author/license). upload.wikimedia.org often 429s: one try, then go to c)/d).
  c) Fresh representative photo for this story from Pexels/Unsplash via the browser (Pexels download: https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2000), >= 1080 px. Save it into tools/photos/news/<topic>/. Mark "Rep. image".
  d) Library: tools/photos/news/<topic>/ (INDEX.md) or tools/photos/weather/*. Mark "Rep. image".
  Never news-site/agency photos. Never a different person/event passed off as this one. No faces of accused, victims, minors. Nothing fits = skip.
