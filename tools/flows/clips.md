@@ -1,4 +1,7 @@
 # VIRAL VIDEO flow (owner rule 13): find a fresh Mumbai video worth posting, edit it, post it as a Reel straight away
+Runs HOURLY (owner, 2026-12-17). Post only STRONG stories: big Mumbai impact (city-wide problem, action by BMC/police/railway/airport,
+a big public reaction, a star with a Mumbai civic angle) AND a video that grabs attention in the first 2 s. Most hours will post nothing; that's fine.
+Max 1 Reel per run. Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
 
 1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
    Fast route: FPJ /mumbai + /viral (and Curly Tales, TV9 Marathi, eSakal) articles of the last 48 h; grep the page for embedded
@@ -19,5 +22,7 @@
 5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
    _publish (it waits for processing) -> get_ig_media permalink.
    Caption: CAPS hook + 1 emoji / 2-3 fact lines / question / "🎥 Video: @<uploader> (Instagram|X)" / "Source: <outlets>" / 5-8 hashtags ending #MumbaiNews #MyBombay.
-6. LOG: append "<date> | <slug> | <post URL> | @<uploader> | POSTED <permalink>" to posts/clips.txt. Report to the owner with permalink + uploader profile.
+6. LOG: every candidate you checked but didn't post -> "<date> | <slug> | <post URL> | @<uploader> | SKIPPED <reason>" so later runs don't redo it.
+   Append "<date> | <slug> | <post URL> | @<uploader> | POSTED <permalink>" to posts/clips.txt. Report to the owner (SendUserMessage + PushNotification) with permalink, uploader profile and news date.
+   Nothing posted -> no message, no notification (hourly runs must stay quiet).
    If the creator or Instagram asks for removal, tell the owner at once.
