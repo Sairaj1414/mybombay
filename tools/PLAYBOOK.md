@@ -26,6 +26,7 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 16. Music (owner, 2026-12-17): never post a Reel without music. reel.py/recap.py always add a track from tools/music/ (original, made by tools/music.py, so
     no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), calm (soft). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
+    Owner, 2026-12-17 20:22 IST: "Focus on reels more than cards" -> spend real effort on 3c for every story (embedded reel/X links, official accounts, original uploaders) and run flows/clips.md whenever a news run has spare time; a card is the fallback, not the default.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
