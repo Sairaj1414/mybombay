@@ -28,6 +28,7 @@ SETUP
  c) Fresh representative photo for this story from Pexels/Unsplash via the browser (Pexels download: https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2000), >= 1080 px. Save it into tools/photos/news/<topic>/. Mark "Rep. image".
  d) Library: tools/photos/news/<topic>/ (INDEX.md) or tools/photos/weather/*. Mark "Rep. image".
  POLITICS (owner, 2026-12-17): use a photo of the leader/party in the story (b: Commons; Indian govt PIB/ministry photos are GODL-India, credit "File photo"), never the generic mic photo. Fetch via the thumburl (thumb.wikimedia.org, iiurlwidth=1600 in the imageinfo call): it works when upload.wikimedia.org 429s.
+ Save every leader/party photo you use into tools/photos/news/politics/<name>.jpg and add a line (person, author, license) to tools/photos/news/INDEX.md, so the next politics story still has a photo when Wikimedia 429s.
  Never news-site/agency photos. Never a different person/event passed off as this one. No faces of accused, victims, minors. Nothing fits = skip.
 
 3c. VIDEO FIRST (owner rule 14): for every story that passes steps 1-2, BEFORE the photo/card, look for a video of THIS event:
