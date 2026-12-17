@@ -4,7 +4,7 @@ Usage: python3 recap.py out.mp4 "16 Dec" card1.jpg card2.jpg ...   (2-9 cards, m
 """
 import subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
-from reel import W, H, M, TOP, BOTTOM, RIGHT, F, hook_png
+from reel import W, H, M, TOP, BOTTOM, RIGHT, F, hook_png, MUSIC
 
 SEC, FADE = 4.0, 0.4
 CW = RIGHT - M  # card width inside the safe zone
@@ -36,7 +36,7 @@ def render(out, date, cards):
         ins += ["-loop", "1", "-t", str(SEC), "-i", f"{tmp}/{i}.png"]
     n = len(cards)
     hook_png(f"{tmp}/h.png", f"Mumbai in {round(n * (SEC - FADE) + FADE)} seconds")
-    ins += ["-i", f"{tmp}/h.png", "-f", "lavfi", "-t", "60", "-i", "anullsrc=r=44100:cl=stereo"]
+    ins += ["-i", f"{tmp}/h.png", "-stream_loop", "-1", "-i", f"{MUSIC}/upbeat.m4a"]  # owner: every Reel has music
     for i in range(n):
         chain += f"[{i}:v]fps=30,format=yuv420p,setsar=1[c{i}];"
     last = "c0"
@@ -44,8 +44,8 @@ def render(out, date, cards):
         chain += f"[{last}][c{i}]xfade=transition=fade:duration={FADE}:offset={i * (SEC - FADE)}[x{i}];"
         last = f"x{i}"
     total = n * (SEC - FADE) + FADE
-    chain += f"[{last}][{n}:v]overlay=0:0:enable='lt(t,2)',fade=t=out:st={total - 0.6}:d=0.6[o]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", chain, "-map", "[o]", "-map", f"{n + 1}:a",
+    chain += f"[{last}][{n}:v]overlay=0:0:enable='lt(t,2)',fade=t=out:st={total - 0.6}:d=0.6[o];[{n + 1}:a]volume=0.7,afade=t=out:st={total - 1}:d=1[a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", chain, "-map", "[o]", "-map", "[a]",
                     "-t", str(total), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
 

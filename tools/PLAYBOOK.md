@@ -23,6 +23,8 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
     Credit the creator in the caption only, not on the video. Flow: tools/flows/clips.md.
 15. Politics (owner, 2026-12-17): also post big Maharashtra and India political stories (posts AND Reels), not only Mumbai ones,
     e.g. Vidhan Bhavan/Parliament action, CM/PM decisions, major protests by leaders. Same freshness, 2-outlet and sensitive (neutral) checks. TAG: POLITICS.
+16. Music (owner, 2026-12-17): never post a Reel without music. reel.py/recap.py always add a track from tools/music/ (original, made by tools/music.py, so
+    no copyright claims): --music news (default; serious/politics), upbeat (fun/viral), calm (soft). Never use copyrighted songs. Real sound in the clip stays, music goes under it.
 14. Video first (owner, 2026-12-17): for a good/worthy news story, first look for a usable video of it; if one passes the checks, post it as a Reel instead of an image card. No video -> normal news card. Steps: flows/news.md 3c.
 
 ## Known limits

@@ -98,7 +98,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f.write(f"Dialogue: 0,{t(a)},{t(b)},S,,0,0,0,,{text}\n")
 
 
-def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False):
+MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")  # tools/music.py makes these
+
+
+def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news"):
     probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
     dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
     end = min(dur, length)
@@ -123,11 +126,15 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
         inputs += ["-i", f"{tmp}/h.png"]
         v += f";[{last}][2:v]overlay=0:0:enable='lt(t,2.5)'[v2]"; last = "v2"
     v += f";[{last}]fade=t=out:st={end - 0.7}:d=0.7[o]"
+    # owner: every Reel has music; under real sound it stays low so speech is heard
+    track = f"{MUSIC}/{music}.m4a"; assert os.path.exists(track), f"no music track {track}: run tools/music.py"
+    mi = len([x for x in inputs if x == "-i"])
+    inputs += ["-stream_loop", "-1", "-t", str(end), "-i", track]
     if has_audio:
-        v += f";[0:a]afade=t=out:st={end - 1}:d=1[a]"; amap = "[a]"
-    else:  # silent clip: add a silent track so Instagram treats it as a normal video
-        inputs += ["-f", "lavfi", "-t", str(end), "-i", "anullsrc=r=44100:cl=stereo"]
-        amap = f"{len([x for x in inputs if x == '-i']) - 1}:a"
+        v += f";[{mi}:a]volume=0.35[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[mx]"
+    else:
+        v += f";[{mi}:a]volume=0.7,atrim=0:{end}[mx]"
+    v += f";[mx]afade=t=out:st={end - 1}:d=1[a]"; amap = "[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", v, "-map", "[o]", "-map", amap,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
@@ -139,5 +146,6 @@ if __name__ == "__main__":
     p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=30)
     p.add_argument("--subs", action="store_true")
+    p.add_argument("--music", default="news", choices=["news", "upbeat", "calm"])
     a = p.parse_args()
-    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs)
+    render(a.out, a.src, a.tag, a.lines.split("|"), a.sub, a.hook, a.start, a.len, a.subs, a.music)
