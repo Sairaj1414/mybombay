@@ -1,6 +1,8 @@
 # WEATHER flow (daily morning): one Mumbai weather card
 
-1. Weather: weather_fetch for Mumbai (lat 19.076, lon 72.8777); fallback WebSearch "Mumbai weather today".
+1. Weather: weather_fetch for Mumbai (lat 19.076, lon 72.8777); fallback WebSearch "Mumbai weather today",
+   then web-fetch IMD Santacruz (city.imd.gov.in/citywx/citywxnew.php?id=43003: high/low/condition/5-day)
+   + Met Office weather.metoffice.gov.uk/forecast/te7g9mhy4?new-design=true (rain %, "Max gust" mph). Skip meteoblue (stale copy).
    Today's high, low, condition, rain chance, max gust + next 5 days (condition, high). °F->°C, mph->km/h (x1.609), whole numbers.
 2. data.json:
    {"date": "Thu, 17 Dec", "cond": "Mostly Cloudy", "high": 30, "low": 20, "rain": 10, "wind": 37,
