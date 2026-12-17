@@ -1,20 +1,19 @@
-# CLIPS TEST flow (owner, 2026-12-17): TEST ONLY, run by hand. Not part of the news flow until the owner approves it.
+# VIRAL VIDEO flow (owner rule 13): find a fresh Mumbai video worth posting, edit it, post it as a Reel straight away
 
-Goal: for a story the page already posted, find a fresh video of that event shot by an ordinary person,
-and get the uploader's permission before using it. The owner sends the permission messages himself from @mybombay.in.
-
-1. PENDING: if posts/clips.txt has ASKED lines, check the page inbox ONCE (instagram_list_all_conversations) for replies
-   from those handles. Clear "yes" -> mark "YES <reply time>"; "no" -> NO; asked > 24 h ago, no reply -> DROPPED.
-2. FIND: pick a story from today's posts (posts/news-log.txt). WebSearch for a video of THIS event on Instagram/X/YouTube
-   posted by an ordinary person. Never news channels, news sites, ANI/PTI/Reuters, or clips with a channel logo/watermark.
-   Save the link only; do not download.
-3. ASK: append "<date> | <story slug> | <clip URL> | @<uploader> | ASKED" to posts/clips.txt and send the owner
-   (SendUserMessage) the clip link + this message to send from @mybombay.in:
-   "Hi! Can @mybombay.in share your video of <story> on our page with full credit to you? Reply YES to allow 🙏"
-4. USE: only after a real YES in the inbox (or the owner confirms it). Credit "🎥 @<uploader>" in the caption.
-   No reply / no -> never use it. Building and posting the Reel from a YES clip is not automated yet: report it to the owner.
-5. After each test, add a dated lesson to PLAYBOOK.md (what worked, what didn't).
-
-ROUTE B (no permission needed): free stock video from Pexels/Pixabay that fits the story (e.g. city in smog for an AQI story).
-Not the real event -> caption "🎥 Rep. video: <creator> / Pexels". Get the mp4 link from the page (inside the Canva button's file-url=).
-Needs videos.pexels.com / cdn.pixabay.com allowed in the network settings (blocked on 2026-12-17).
+1. FIND: video posted within the last 48 h (check the post's own timestamp: yt-dlp -O "%(timestamp)s"), about Mumbai, with real news value / viral potential.
+   Fast route: FPJ /mumbai + /viral (and Curly Tales, TV9 Marathi, eSakal) articles of the last 48 h; grep the page for embedded
+   instagram.com/reel/ or x.com/.../status/ links. Never posts with a news-site/channel/agency logo (FPJ, ANI, IANS, PTI...) and never reposts:
+   trace the ORIGINAL uploader (other outlets' embeds usually show it).
+2. CHECK (skip if any fails):
+   - Look at 4 frames: it really is Mumbai and really is this event (a "Mumbai highway" clip was Beijing).
+   - Story confirmed by 2 outlets; every line on the video/caption is in both. One-outlet details are left out.
+   - Sensitive checks from flows/news.md. No shaming ordinary private people (metro hair-combing, drunk fights), no stunts that invite copying.
+   - Not already on the page (one instagram_get_ig_user_media call) or in posts/clips.txt.
+3. DOWNLOAD: yt-dlp -o src.mp4 <post URL> (Instagram/X work without login; YouTube is blocked as a bot).
+4. EDIT: python3 tools/reel.py posts/<date>-reel-<slug>.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" "Yellow line"
+   No creator handle on the video (owner). Read 3 frames of the result: text big, nothing cut/overlapping.
+5. POST: commit + push the mp4, raw URL 200. instagram_post_ig_user_media media_type REELS, video_url, share_to_feed true, caption ->
+   _publish (it waits for processing) -> get_ig_media permalink.
+   Caption: CAPS hook + 1 emoji / 2-3 fact lines / question / "🎥 Video: @<uploader> (Instagram|X)" / "Source: <outlets>" / 5-8 hashtags ending #MumbaiNews #MyBombay.
+6. LOG: append "<date> | <slug> | <post URL> | @<uploader> | POSTED <permalink>" to posts/clips.txt. Report to the owner with permalink + uploader profile.
+   If the creator or Instagram asks for removal, tell the owner at once.

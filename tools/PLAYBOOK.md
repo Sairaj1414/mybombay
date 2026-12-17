@@ -1,7 +1,7 @@
 # mybombay.in PLAYBOOK
 
 Read this file fully at the start of EVERY run, follow it, and update the Lessons section at the end (see "How to learn").
-Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing).
+Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing). tools/flows/clips.md (viral video Reels).
 
 ## Owner rules (never change these; only the owner can)
 1. Never put the owner's name in any post, caption, file or commit message.
@@ -18,6 +18,8 @@ Flows: tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tool
 11. Captions in English.
 12. Bollywood (owner, 2026-12-17): only stories with a Mumbai angle. Photo = the star's own most recent Instagram post if it relates to that news;
     otherwise a high-quality photo of THAT person. Always the person's photo, never a place or stock photo.
+13. Viral videos (owner, 2026-12-17): a fresh Mumbai video worth posting is edited and posted as a Reel straight away, without waiting for permission.
+    Credit the creator in the caption only, not on the video. Flow: tools/flows/clips.md.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
