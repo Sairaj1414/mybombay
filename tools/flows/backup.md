@@ -15,7 +15,7 @@ WHEN (check posts/news-log.txt, lines tagged BACKUP)
   Commons/encyclopedia page, government/heritage sites, Britannica, newspaper archives). Dates/numbers must match in both.
 - MUMBAI TIPS: one task, 3 short steps, from the official source only (Indian Railways/UTS, CR/WR, BEST,
   MMRDA/MMMOCL, BMC, Mumbai airport). Must still be true today: check the official page now; any doubt -> pick another tip.
-- Official pages that read OK from here (2026-12-17): reliancemumbaimetro.com/ticket-fares, mmmocl.co.in/fare_media. Used: Metro 1 WhatsApp ticket. Next idea: Line 2A/7 WhatsApp ticket or Mumbai 1 app.
+- Official pages that read OK from here (2026-12-17): reliancemumbaimetro.com/ticket-fares, mmmocl.co.in/fare_media. Used: Metro 1 WhatsApp ticket, Metro 2A/7 WhatsApp ticket. Next idea: something other than Metro ticketing (e.g. a BEST or railway how-to from an official page).
 - No politics, religion, caste or crime topics.
 
 2. PHOTO (owner rule 4/5)
