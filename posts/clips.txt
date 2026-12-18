@@ -80,3 +80,4 @@
 2026-12-18 | shah-pawar-pti | https://x.com/PTI_News/status/2133894390938771730 | @PTI_News | SKIPPED agency video
 2026-12-18 | dombivli-fire-loksatta | https://www.instagram.com/reel/DhFaTHcBLQN | Loksatta | SKIPPED full channel template; FPJ clip is cleaner
 2026-12-18 | air-india-a350-mumbai | https://x.com/CSMIA_Official/status/2133841438647672928 | @CSMIA_Official | POSTED https://www.instagram.com/reel/DhF-v7MgGAU/
+2026-12-18 | clips-run-20:11 | - | - | SKIPPED nothing posted: FxTwitter profile/timeline endpoint returned 404 for all 12 accounts (single-tweet fetch still works), web search had no fresh Mumbai clip dated today
