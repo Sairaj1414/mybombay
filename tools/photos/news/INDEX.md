@@ -28,3 +28,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - health/3873146.jpg: medicine strips; health/3683098.jpg: pills shaped as a question mark; health/236380.jpg: empty hospital ward (Pexels). Hospitals, medicines.
 - market/2553549.jpg: fresh fish catch on a sheet (Pexels 2553549). market/crawford-market-fruit.jpg, market/crawford-market-shops.jpg: inside Crawford Market, Feb 2026 (Commons File:Crawford Market in Mumbai 2.jpg and 3.jpg, Dudva, CC0)
 - phones/341523.jpg: stack of iPhones (Pexels 341523). Phone theft/gadget stories. drone/11484830.jpg, drone/20049700.jpg: flying drones (Pexels). Drone bans.
+- techfest/humanoid-robot-2025.jpg, techfest/closing-2025.jpg: humanoid robot and closing night at Techfest IIT Bombay, Dec 2025 (Commons, Om Umekar, CC BY-SA 4.0; ~850 px tall: show whole on a blurred fill, label as file photo)
