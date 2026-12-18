@@ -64,17 +64,14 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 - 2026-12-16: Instagram create call sometimes returns "Bad Gateway" -> wait 30 s and retry (max 3); check the page first so nothing posts twice.
 - 2026-12-16: raw.githubusercontent.com caches files -> always use a NEW filename for every post image.
 - 2026-12-16: WebFetch on pexels.com search pages is blocked (robots) -> search Pexels in the browser; images.pexels.com direct downloads work from the shell. Openverse (Cloudflare bot check) and Bing's "free to use" filter (junk) -> don't rely on them.
-- 2026-12-16: Fonts have no emoji glyphs -> no emoji inside card text (captions are fine).
-- 2026-12-16: Small text at the very bottom was called unreadable by the owner -> keep text big and high; use shadows on busy photos.
-- 2026-12-16: Long footer text overlapped -> news.py footer is "@mybombay.in" left + short source right (asserts if too long).
+- 2026-12-16 (merged, card text): small text at the very bottom was unreadable (owner) -> big and high, shadows on busy photos; news.py footer is "@mybombay.in" left + short source right (asserts if too long); fonts have no emoji glyphs -> no emoji inside card text (captions are fine).
 - 2026-12-16: Free licensed HD action/team photos of current cricketers are almost nonexistent -> use result.py design + stadium photos; ask owner for player photos.
 - 2026-12-16 (merged): "0 days ago" results can be old, and FPJ "Updated" can be hours/days after the event -> read the article's own timestamp AND the event date in the text, and search for an earlier report.
 - 2026-12-16: Stock photos of identifiable people must not be shown in a bad light (Pexels license) -> for "offender" stories use faceless shots (hands, feet, silhouettes) or a place photo.
 - 2026-12-16: Hourly run at 19:41 IST hit the daily limit on its first call (limit used up earlier) -> until 03:00 UTC, make only the one get-media call, then stop and report; don't search or build cards that can't be posted.
 - 2026-12-16: Unattended runs: WebFetch of a URL not seen in a WebSearch result fails (PROVENANCE_REQUIRED) -> search first so the listing URL appears, then fetch. FPJ /mumbai came back as a 13 h old cached copy; NewsNow Mumbai page was live (its clock times looked like UTC; confirm on the article).
 - 2026-12-16: Commons API returns 429 from the shell and en.wikipedia.org is blocked by the proxy -> for a real-person photo, ask the web-fetch agent for the Commons File page; else use a relevant library photo (e.g. construction/17504471 shows an L&T site).
-- 2026-12-16: Wrote a caption line not in the sources and had to re-create the container -> draft the caption only from the article facts before the create call.
-- 2026-12-16: Fresh FPJ-only stories had no 2nd outlet within the hour -> skip them (don't post single-source); they may qualify next run if another outlet picks them up with a new development.
+- 2026-12-16 (merged): draft the caption only from article facts before the create call (a made-up line forced a re-create). Fresh FPJ-only stories with no 2nd outlet -> skip, recheck next run.
 
 - 2026-12-16: 20:41 IST run found 0 qualifying stories (only follow-ups; AICWA letter on Balaji firing first reported ~17:21 IST, Scroll aquifers = single-source feature) -> NewsNow ?type=ln "Latest" list is the fastest freshness check; if nothing there is < 2 h and Mumbai-specific, skip early and post nothing.
 - 2026-12-16: Owner: photos were half hidden by the crop (tall photos in a wide slot) -> news.py/fact.py now use design.show(): whole photo on a blurred backdrop when a crop would hide >18%. In verification, check the main subject (dome, face, train) is fully visible.
