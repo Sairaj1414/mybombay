@@ -1,5 +1,5 @@
 """Fast live check: Mumbai/Maharashtra headlines newer than N hours from outlet sitemaps/RSS, newest first (IST).
-Usage: python3 fresh.py [hours=5]      A headline here is only a lead: open the article and find a 2nd outlet."""
+Usage: python3 fresh.py [hours=5] [topic regex, e.g. "choksi|चोक्सी": all India, not only Mumbai]      A headline here is only a lead: open the article and find a 2nd outlet."""
 import html, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -32,6 +32,7 @@ def parse(xml):
 if __name__ == "__main__":
     assert when("Fri, 18 Dec 2026 01:00:00 +0000") == when("2026-12-18T06:30:00+05:30")  # UTC feeds become IST
     now, hours, rows = datetime.now(IST), float((sys.argv + [5])[1]), []
+    KEY = re.compile(sys.argv[2], re.I) if len(sys.argv) > 2 else KEY
     for name, url in FEEDS.items():
         x = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0 Chrome/120", url], capture_output=True).stdout.decode(errors="ignore")
         got = list(parse(x))
