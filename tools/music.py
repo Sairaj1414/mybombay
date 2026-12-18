@@ -26,7 +26,7 @@ MOODS = {
                      hat="..x...x...x...x.", bass="..xx..xx..xx..xx", lead="3..3..2..2..1.2.", bright=8, decay=0.16),
     "festive":  dict(bpm=112, chords=[(55, "M"), (55, "M"), (48, "M"), (50, "M")], kick="x..x..x...x.x...", clap="..x..x.x..x..x.x",
                      hat="xxxxxxxxxxxxxxxx", bass="x.....x...x.....", lead="0.1.2.2.3.2.1.1.", bright=4, decay=0.14),
-    "upbeat":   dict(bpm=118, chords=[(48, "M"), (55, "M"), (57, "m"), (53, "M")], kick="x.....x.x.....x.", clap="....x.......x...",
+    "upbeat":   dict(bpm=118, chords=[(52, "M"), (59, "M"), (61, "m"), (57, "M")], kick="x.....x.x.....x.", clap="....x.......x...",
                      hat="..x...x...x...x.", bass="x..x..x...x.x...", lead="0.2.3..2.3.2.1..", bright=2, decay=0.18),
     # owner liked the feel of a news-page "viral moment" Reel: warm, melodic, no vocals, ~86 bpm in F
     "trending": dict(bpm=86, chords=[(53, "M"), (48, "M"), (50, "m"), (46, "M")], kick=FOUR, hat=EIGHTHS, lead=ARP, bright=6),
