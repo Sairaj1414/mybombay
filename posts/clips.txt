@@ -83,3 +83,4 @@
 2026-12-18 | clips-run-20:11 | - | - | SKIPPED nothing posted: FxTwitter profile/timeline endpoint returned 404 for all 12 accounts (single-tweet fetch still works), web search had no fresh Mumbai clip dated today
 2026-12-18 | bmc-hindu-expo-projects | https://x.com/mybmc/status/2133943111151964561 | @mybmc | POSTED https://www.instagram.com/reel/DhGDpr6q-MS/
 2026-12-18 | shah-whc-speech | https://x.com/ANI/status/2133938292781355517 | @ANI | SKIPPED agency video (ANI); his own post is a live-broadcast link only
+2026-12-18 | clips-run-21:11 | - | - | SKIPPED nothing posted: no new official-account video since the 20:40 BMC post (others: Kalwa electrocution = death + Mid-Day logo; Panvel demolition = Mid-Day logo; FPJ Sunburn/Bhagwat book = FPJ logo, celebrity/sensitive; WHC speaker clips = already covered); no 2nd-outlet story available (news sites blocked)
