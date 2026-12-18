@@ -30,3 +30,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - phones/341523.jpg: stack of iPhones (Pexels 341523). Phone theft/gadget stories. drone/11484830.jpg, drone/20049700.jpg: flying drones (Pexels). Drone bans.
 - techfest/humanoid-robot-2025.jpg, techfest/closing-2025.jpg: humanoid robot and closing night at Techfest IIT Bombay, Dec 2025 (Commons, Om Umekar, CC BY-SA 4.0; ~850 px tall: show whole on a blurred fill, label as file photo)
 - politics/sharad-pawar-2013.jpg: Sharad Pawar at a podium, Borlaug Global Rust Initiative workshop, 2013 (Commons, Ministry of Agriculture, GODL-India). politics/rahul-gandhi.jpg: Rahul Gandhi portrait on white (Commons File:Rahul_Gandhi.png, Himanshu Arya Khowal, CC BY 4.0)
+- airport/674783.jpg: airliner landing, seen from below (Pexels 674783). Aviation stories.
