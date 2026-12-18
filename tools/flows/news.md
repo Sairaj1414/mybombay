@@ -13,6 +13,7 @@ SETUP
 - One search per run for Mumbai sports news (Mumbai Indians, Wankhede, Mumbai Ranji team): the feeds above show it late.
 - Fastest live check (shell curl, not stored copies): mid-day.com/news-sitemap.xml (grep /mumbai + publication_date), hindustantimes.com/cities/mumbai-news (firstPublishedDate, in UTC: add 5:30), freepressjournal.in/mumbai (datePublished). Do this first; skip searches if nothing is fresh. HT: the headline sits up to ~3000 chars BEFORE each firstPublishedDate. Read article text from the shell too (JSON-LD "articleBody"); web-fetch of sitemap URLs can fail PROVENANCE_REQUIRED.
 - Read articles with python3 tools/article.py <url> ... (time, text, embedded reel/X links).
+- Official Instagram photo/carousel posts (rules, notices, schedules): yt-dlp --ignore-no-formats-error -J <post URL>, curl each entry's last thumbnail and read the slides. Facts only, don't reuse their graphics.
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
 - Instagram/X (owner rule 18): check the big sources in flows/sources.md and search "Mumbai news today" / "Maharashtra news today" with x.com / instagram in the query. A post by a big source counts as confirmed (no 2nd outlet needed); its video goes to 3c.
