@@ -2,12 +2,13 @@
 optional big hook line for the first seconds and optional English subtitles of the speech.
 All text stays in the Instagram Reels safe zone. No creator handle on the video (owner: credit in caption only).
 Usage: python3 reel.py out.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2" [--sub "Yellow line"]
-                       [--hook "Big first line?"] [--start 0] [--len 12] [--subs]
+                       --music <mood> [--hook "Big first line?"] [--start 0] [--len 12] [--subs]
 --subs: speech -> English subtitles (Whisper large-v3, ~3 GB download on first use, ~1.5 min per 30 s).
         The subtitle text is printed and saved next to out.mp4 as .srt.txt: read it, and drop --subs if it looks wrong.
 """
 import argparse, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
+from music import MOODS, pick
 
 W, H, M = 1080, 1920, 60
 # Instagram Reels safe zone: no text in the top 250 px (Reels header, camera), the bottom 420 px
@@ -98,9 +99,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f.write(f"Dialogue: 0,{t(a)},{t(b)},S,,0,0,0,,{text}\n")
 
 
-MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")  # tools/music.py makes these
-
-
 def tts(text, path, voice="en-IN-PrabhatNeural"):
     """Neural voiceover (Microsoft Edge TTS, Indian English male). Needs pip install edge-tts."""
     import asyncio, certifi
@@ -139,7 +137,7 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
         v += f";[{last}][2:v]overlay=0:0:enable='lt(t,2.5)'[v2]"; last = "v2"
     v += f";[{last}]fade=t=out:st={end - 0.7}:d=0.7[o]"
     # owner: every Reel has music; under real sound it stays low so speech is heard
-    track = f"{MUSIC}/{music}.m4a"; assert os.path.exists(track), f"no music track {track}: run tools/music.py"
+    track = pick(music, out); print("music:", os.path.basename(track))
     mi = len([x for x in inputs if x == "-i"])
     inputs += ["-stream_loop", "-1", "-t", str(end), "-i", track]
     # voiceover on top: real sound and music duck under it
@@ -169,7 +167,7 @@ if __name__ == "__main__":
     p.add_argument("--sub", default=""); p.add_argument("--hook", default="")
     p.add_argument("--start", type=float, default=0); p.add_argument("--len", type=float, default=12)
     p.add_argument("--subs", action="store_true")
-    p.add_argument("--music", default="news", choices=["news", "upbeat", "trending"])
+    p.add_argument("--music", required=True, choices=list(MOODS), help="mood of THIS story (owner: never one track for all)")
     p.add_argument("--audio", default="mix", choices=["mix", "natural", "music"], help="natural: real sound only; music: replace real sound")
     p.add_argument("--fill", type=float, help="wide clip: zoom to a 4:5 crop; 0 = left edge, 0.5 = centre, 1 = right edge")
     p.add_argument("--voice", default="", help="voiceover script (facts only, from the 2 outlets)")

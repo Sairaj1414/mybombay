@@ -5,7 +5,8 @@ Usage: python3 recap.py out.mp4 "16 Dec" card1.jpg card2.jpg ...   (2-9 cards, m
 """
 import subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
-from reel import W, H, M, TOP, BOTTOM, RIGHT, F, hook_png, MUSIC
+from reel import W, H, M, TOP, BOTTOM, RIGHT, F, hook_png
+from music import pick
 
 SEC, FADE = 4.0, 0.4
 CW = RIGHT - M  # card width inside the safe zone
@@ -37,7 +38,7 @@ def render(out, date, cards, title="MUMBAI TODAY", hook=None, music="upbeat"):
         ins += ["-loop", "1", "-t", str(SEC), "-i", f"{tmp}/{i}.png"]
     n = len(cards)
     hook_png(f"{tmp}/h.png", hook or f"Mumbai in {round(n * (SEC - FADE) + FADE)} seconds")
-    ins += ["-i", f"{tmp}/h.png", "-stream_loop", "-1", "-i", f"{MUSIC}/{music}.m4a"]  # owner: every Reel has music
+    ins += ["-i", f"{tmp}/h.png", "-stream_loop", "-1", "-i", pick(music, out)]  # owner: every Reel has music
     for i in range(n):
         chain += f"[{i}:v]fps=30,format=yuv420p,setsar=1[c{i}];"
     last = "c0"

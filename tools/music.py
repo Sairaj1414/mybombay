@@ -1,19 +1,45 @@
 """Original background music for Reels (made here, so no copyright claims and no credit needed).
-Usage: python3 music.py   -> writes tools/music/{news,upbeat,calm}.m4a (60 s, loopable)
+Owner, 2026-12-18: music must fit the news, not the same track on every Reel -> one mood per kind of story, 3 versions each.
+Usage: python3 music.py   -> writes tools/music/<mood>-{1,2,3}.m4a (~30 s, whole bars, loopable)
 """
-import os, subprocess, tempfile, wave
+import glob, os, subprocess, tempfile, wave
 import numpy as np
 
 SR = 44100
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")
 NOTE = lambda n: 440 * 2 ** ((n - 69) / 12)  # MIDI -> Hz
-# mood: bpm, chords (MIDI roots, minor/major), drums on?, pad brightness
+ARP, EIGHTHS, FOUR = "0.1.2.3.2.1.0.2.", "x.x.x.x.x.x.x.x.", "x...x...x...x..."
+# mood: bpm, chords (MIDI root, minor/major), 16-step patterns per bar (kick, clap, hat, bass x = hit; lead 0-3 = chord note),
+#       pad brightness, lead decay in s
 MOODS = {
-    "news":   (104, [(57, "m"), (53, "M"), (48, "M"), (55, "M")], True, 4),   # Am F C G, steady pulse
-    "upbeat": (118, [(48, "M"), (55, "M"), (57, "m"), (53, "M")], True, 5),   # C G Am F
-    "calm":   (80,  [(50, "m"), (46, "M"), (53, "M"), (48, "M")], False, 3),  # Dm Bb F C
+    "news":     dict(bpm=104, chords=[(57, "m"), (53, "M"), (48, "M"), (55, "M")], kick=FOUR, hat=EIGHTHS, bright=4),
+    "politics": dict(bpm=92, chords=[(50, "m"), (50, "m"), (46, "M"), (45, "M")], kick="x.....x.x.......", clap="....x.......x...",
+                     hat="..x...x...x...x.", bass="x.xxx.x.x.xxx.x.", lead="0...0.1.0...2.1.", bright=5, decay=0.10),
+    "alert":    dict(bpm=126, chords=[(52, "m"), (52, "m"), (48, "M"), (50, "M")], kick=FOUR, clap="....x.......x...",
+                     hat="x.xxx.xxx.xxx.xx", bass="xxxxxxxxxxxxxxxx", lead="3..3..3.....2...", bright=3, decay=0.07),
+    "crime":    dict(bpm=84, chords=[(45, "m"), (45, "m"), (46, "M"), (45, "m")], kick="x.........x.....", clap="........x.......",
+                     hat="..x...x...x..xx.", bass="x..x..x.x..x..x.", lead="0.....1.......0.", bright=3, decay=0.25),
+    "sad":      dict(bpm=72, chords=[(57, "m"), (53, "M"), (48, "M"), (52, "m")], bass="x.......x.......", lead="0.1.2.3.2...1...", bright=2, decay=0.45),
+    "sports":   dict(bpm=140, chords=[(52, "m"), (48, "M"), (55, "M"), (50, "M")], kick="x..x..x.x..x..x.", clap="....x.......x.xx",
+                     hat=EIGHTHS, bass="x..x..x.x..x..x.", lead="0.0.2.0.3.0.2.1.", bright=7, decay=0.09),
+    "party":    dict(bpm=128, chords=[(53, "m"), (49, "M"), (56, "M"), (51, "M")], kick=FOUR, clap="....x.......x...",
+                     hat="..x...x...x...x.", bass="..xx..xx..xx..xx", lead="3..3..2..2..1.2.", bright=8, decay=0.16),
+    "festive":  dict(bpm=112, chords=[(55, "M"), (55, "M"), (48, "M"), (50, "M")], kick="x..x..x...x.x...", clap="..x..x.x..x..x.x",
+                     hat="xxxxxxxxxxxxxxxx", bass="x.....x...x.....", lead="0.1.2.2.3.2.1.1.", bright=4, decay=0.14),
+    "upbeat":   dict(bpm=118, chords=[(48, "M"), (55, "M"), (57, "m"), (53, "M")], kick="x.....x.x.....x.", clap="....x.......x...",
+                     hat="..x...x...x...x.", bass="x..x..x...x.x...", lead="0.2.3..2.3.2.1..", bright=2, decay=0.18),
     # owner liked the feel of a news-page "viral moment" Reel: warm, melodic, no vocals, ~86 bpm in F
-    "trending": (86, [(53, "M"), (48, "M"), (50, "m"), (46, "M")], True, 6),  # F C Dm Bb
+    "trending": dict(bpm=86, chords=[(53, "M"), (48, "M"), (50, "m"), (46, "M")], kick=FOUR, hat=EIGHTHS, lead=ARP, bright=6),
 }
+
+
+def pick(mood, out):
+    """Track for this Reel: the mood's 3 versions take turns (by number of videos in the folder), so neighbours differ."""
+    folder, name = os.path.split(os.path.abspath(out))
+    others = [f for f in glob.glob(f"{folder}/*.mp4") if os.path.basename(f) != name]  # a re-render keeps its track
+    track = f"{DIR}/{mood}-{len(others) % 3 + 1}.m4a"
+    assert os.path.exists(track), f"no music track {track}: run tools/music.py"
+    return track
 
 
 def tone(f, n, harm):
@@ -27,41 +53,49 @@ def env(n, a=0.01, r=0.3):
     return e
 
 
-def track(bpm, chords, drums, bright, secs=60):
-    beat = int(SR * 60 / bpm); bar = beat * 4
-    out = np.zeros(int(SR * secs) + bar)
-    rng = np.random.default_rng(7)
-    for b in range(len(out) // bar):
-        root, q = chords[b % len(chords)]
-        s = b * bar
-        for iv in (0, 3 if q == "m" else 4, 7, 12):  # pad chord
-            out[s:s + bar] += 0.06 * tone(NOTE(root + iv), bar, bright) * env(bar, 0.3, 0.4)
-        for i in range(8):  # bass eighths
-            n = beat // 2; p = s + i * n
-            out[p:p + n] += 0.18 * tone(NOTE(root - 12), n, 3) * env(n, 0.005, 0.1)
-        if bright >= 6:  # melodic pluck arpeggio on top (gives the "trending" track its hook)
-            for i, iv in enumerate((12, 16 if q == "M" else 15, 19, 24, 19, 16 if q == "M" else 15, 12, 19)):
-                n = beat // 2; p = s + i * n
-                out[p:p + n] += 0.07 * tone(NOTE(root + iv), n, 2) * np.exp(-np.arange(n) / (0.12 * SR))
-        if drums:
-            for i in range(4):
-                p = s + i * beat; n = int(0.25 * SR)
-                f = 50 + 70 * np.exp(-np.arange(n) / (0.03 * SR))  # kick: falling sine
-                out[p:p + n] += 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-np.arange(n) / (0.08 * SR))
-                for h in (0, beat // 2):  # hats
-                    m = int(0.04 * SR); q2 = p + h
-                    out[q2:q2 + m] += 0.05 * rng.standard_normal(m) * np.exp(-np.arange(m) / (0.01 * SR))
-    out = out[:int(SR * secs)]
+def track(bpm, chords, kick="", clap="", hat="", bass=EIGHTHS, lead="", bright=4, decay=0.12, version=1, secs=30):
+    step = int(SR * 15 / bpm); bar = step * 16
+    key = (0, 3, -2)[version - 1]                      # versions: other key, other chord order, shifted melody
+    chords = chords[version - 1:] + chords[:version - 1]
+    lead = lead[4 * (version - 1):] + lead[:4 * (version - 1)]
+    bars = round(SR * secs / bar / 4) * 4              # whole chord cycles, so the loop has no jump
+    out = np.zeros((bars + 1) * bar); rng = np.random.default_rng(version)
+
+    def hit(pos, x):
+        out[pos:pos + len(x)] += x
+
+    for b in range(bars):
+        root, q = chords[b % 4]; root += key; s = b * bar; third = 3 if q == "m" else 4
+        for iv in (0, third, 7, 12):  # pad chord
+            hit(s, 0.06 * tone(NOTE(root + iv), bar, bright) * env(bar, 0.3, 0.4))
+        for i in range(16):
+            p = s + i * step; on = lambda pat: pat[i:i + 1] == "x"
+            if on(bass):
+                n = step * 2 if bass[(i + 1) % 16] == "." else step
+                hit(p, 0.18 * tone(NOTE(root - 12), n, 3) * env(n, 0.005, 0.1))
+            if lead[i:i + 1].isdigit():
+                n = int(5 * decay * SR)
+                hit(p, (0.07 if kick else 0.16) * tone(NOTE(root + (12, 12 + third, 19, 24)[int(lead[i])]), n, 2) * np.exp(-np.arange(n) / (decay * SR)) * env(n, 0.003, 0.02))
+            if on(kick):  # falling sine
+                n = int(0.25 * SR); f = 50 + 70 * np.exp(-np.arange(n) / (0.03 * SR))
+                hit(p, 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-np.arange(n) / (0.08 * SR)))
+            if on(clap):
+                n = int(0.15 * SR); hit(p, 0.14 * np.diff(rng.standard_normal(n + 1)) * np.exp(-np.arange(n) / (0.035 * SR)))
+            if on(hat):
+                n = int(0.04 * SR); hit(p, 0.05 * rng.standard_normal(n) * np.exp(-np.arange(n) / (0.01 * SR)))
+    out[:bar] += out[bars * bar:]; out = out[:bars * bar]  # note tails wrap to the start
     return out / np.abs(out).max() * 0.8
 
 
 if __name__ == "__main__":
-    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music"); os.makedirs(d, exist_ok=True)
+    os.makedirs(DIR, exist_ok=True)
     for name, args in MOODS.items():
-        x = track(*args); assert np.abs(x).max() <= 0.81 and len(x) == SR * 60
-        w = os.path.join(tempfile.mkdtemp(), "t.wav")
-        with wave.open(w, "wb") as f:
-            f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-ac", "2", "-c:a", "aac", "-b:a", "128k",
-                        f"{d}/{name}.m4a"], check=True)
-        print("wrote", f"{d}/{name}.m4a")
+        assert all(len(v) == 16 for k, v in args.items() if k in ("kick", "clap", "hat", "bass", "lead")), name
+        for v in (1, 2, 3):
+            x = track(**args, version=v); assert np.abs(x).max() <= 0.81 and 20 < len(x) / SR < 40
+            w = os.path.join(tempfile.mkdtemp(), "t.wav")
+            with wave.open(w, "wb") as f:
+                f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype("<i2").tobytes())
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-ac", "2",
+                            "-c:a", "aac", "-b:a", "96k", f"{DIR}/{name}-{v}.m4a"], check=True)
+    print("wrote", len(MOODS) * 3, "tracks to", DIR)
