@@ -1,4 +1,5 @@
 # post_after (IST) | mp4 | caption file | log line for posts/clips.txt   (owner rule 17: night Reels wait for the morning slot)
 # CLAIMED by the 07:41 news run on 18 Dec (other runs: do not post these): fish vendors Reel (posts/2026-12-18-reel-crawford-fish-vendors.mp4, ~08:03), flamingos (~08:15), WR blocks (08:40). Keep 10 min after your own posts.
+# CLAIMED by the morning run on 18 Dec: MORNING REEL (posts/2026-12-18-morning.mp4) at ~08:27 IST; other runs keep 10 min either side.
 2026-12-18 08:05 | posts/2026-12-17-reel-flamingos-back-early.mp4 | posts/queue/2026-12-18-flamingos.txt | flamingos-back-early | https://www.instagram.com/reel/DhDlbyOBFE-/ | @middayindia | big source (rule 18), Mid-Day reel 17 Dec 21:45 IST, trending music
 2026-12-18 08:40 | posts/2026-12-18-reel-wr-bandra-blocks-v2.mp4 | posts/queue/2026-12-18-wr-blocks.txt | wr-bandra-blocks-reel | video: Western Railway X post 2043981561763381268 (filmed by @starryeyes2054), owner chose this version (owner: Mumbai-impact stories as Reels) | Western Railway via Mid-Day + Prahaar | news track; card version posted 17 Dec 21:58 (owner asked for the Reel too)
