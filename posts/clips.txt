@@ -81,3 +81,5 @@
 2026-12-18 | dombivli-fire-loksatta | https://www.instagram.com/reel/DhFaTHcBLQN | Loksatta | SKIPPED full channel template; FPJ clip is cleaner
 2026-12-18 | air-india-a350-mumbai | https://x.com/CSMIA_Official/status/2133841438647672928 | @CSMIA_Official | POSTED https://www.instagram.com/reel/DhF-v7MgGAU/
 2026-12-18 | clips-run-20:11 | - | - | SKIPPED nothing posted: FxTwitter profile/timeline endpoint returned 404 for all 12 accounts (single-tweet fetch still works), web search had no fresh Mumbai clip dated today
+2026-12-18 | bmc-hindu-expo-projects | https://x.com/mybmc/status/2133943111151964561 | @mybmc | POSTED https://www.instagram.com/reel/DhGDpr6q-MS/
+2026-12-18 | shah-whc-speech | https://x.com/ANI/status/2133938292781355517 | @ANI | SKIPPED agency video (ANI); his own post is a live-broadcast link only
