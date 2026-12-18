@@ -27,3 +27,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - traffic/38485963.jpg: inside a Mumbai public bus, nearly empty (Pexels). BEST/bus stories
 - health/3873146.jpg: medicine strips; health/3683098.jpg: pills shaped as a question mark; health/236380.jpg: empty hospital ward (Pexels). Hospitals, medicines.
 - market/2553549.jpg: fresh fish catch on a sheet (Pexels 2553549). market/crawford-market-fruit.jpg, market/crawford-market-shops.jpg: inside Crawford Market, Feb 2026 (Commons File:Crawford Market in Mumbai 2.jpg and 3.jpg, Dudva, CC0)
+- phones/341523.jpg: stack of iPhones (Pexels 341523). Phone theft/gadget stories. drone/11484830.jpg, drone/20049700.jpg: flying drones (Pexels). Drone bans.
