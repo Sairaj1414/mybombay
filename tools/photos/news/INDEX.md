@@ -33,3 +33,5 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - airport/674783.jpg: airliner landing, seen from below (Pexels 674783). Aviation stories.
 - ../weather/cold/1368382.jpg: bonfire at dusk (Pexels 1368382); ../weather/cold/mahabaleshwar-sunrise.jpg: sunrise at Wilson Point, Mahabaleshwar (Commons File:Willison Point Sunrise 2.jpg, Rangan Datta Wiki, CC BY-SA 4.0). Cold wave, winter.
 - concert/1190298.jpg, concert/1105666.jpg, concert/2747449.jpg: festival crowd and stage lights, silhouettes (Pexels). Concerts, music festivals.
+- politics/amit-shah-2022.jpg: Amit Shah standing, Katra 2022 (Commons, Ministry of Home Affairs via PIB, GODL-India)
+- concert/1644616.jpg band on stage, concert/995301.jpg drums, concert/2111015.jpg DJ mixer (Pexels). Live music venues, gigs.
