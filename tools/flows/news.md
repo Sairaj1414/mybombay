@@ -8,6 +8,7 @@ SETUP
 
 1. FIND FRESH STORIES
 - WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today" (put outlet names in the query, e.g. "freepressjournal mid-day"; allowed_domains with mode extended gets PROXY_REJECTED; plain queries return Wikipedia junk). Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
+- START HERE: python3 tools/fresh.py 5 (TOI, Mid-Day, FPJ, IE, HT, Loksatta, Prahaar, TV9: all live, IST times; TOI city stories land 02:30-05:30 IST). For the 2nd outlet search the topic in Marathi.
 - Fastest live check (shell curl, not stored copies): mid-day.com/news-sitemap.xml (grep /mumbai + publication_date), hindustantimes.com/cities/mumbai-news (firstPublishedDate, in UTC: add 5:30), freepressjournal.in/mumbai (datePublished). Do this first; skip searches if nothing is fresh. HT: the headline sits up to ~3000 chars BEFORE each firstPublishedDate. Read article text from the shell too (JSON-LD "articleBody"); web-fetch of sitemap URLs can fail PROVENANCE_REQUIRED.
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
@@ -40,7 +41,7 @@ SETUP
  Found -> make a Reel with tools/reel.py using the story's TAG (not "VIRAL VIDEO") and post it as REELS (clips.md step 5; caption credits "🎥 Video: @<uploader>").
  Log it in posts/news-log.txt ("REEL") AND posts/clips.txt; it counts toward the clips daily limit.
  No video clip but REAL photos of this exact event from an official source (3a) -> photo Reel: ffmpeg slow zoom on each photo (2-3 photos, ~3 s each,
- e.g. ffmpeg -i p.jpg (no -loop: zoompan d=90 makes the 3 s) -vf "scale=2160:-2,zoompan=z='min(zoom+0.0012,1.15)':d=90:s=1080x1920:fps=30", -pix_fmt yuv420p), concat, then reel.py with --voice (facts from the 2 outlets).
+ bash tools/slides.sh src.mp4 "p1.jpg|0.5" "p2.jpg|0" ...: keeps the photo above the text), then reel.py with --voice (facts from the 2 outlets).
  No video and no real event photo -> photo Reel anyway from real place photos or the library (rule 17, owner 2026-12-18: Mumbai-impact stories are always Reels; music by mood). Image card (step 4) only if the owner asks.
 
 4. CARD (from tools/)
