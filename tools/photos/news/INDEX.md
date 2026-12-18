@@ -25,3 +25,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - politics/rahul-narwekar.jpg: Rahul Narwekar, Speaker (en-wiki File:Rahul_Narwekar.jpeg, Ruzbeh Raja, CC BY-SA 4.0)
 - water/12271457.jpg, water/34295406.jpg: dripping taps (Pexels). Water cuts. roads/37684210.jpg: aerial of Bandra-Worli Sea Link with skyline (Pexels)
 - traffic/38485963.jpg: inside a Mumbai public bus, nearly empty (Pexels). BEST/bus stories
+- health/3873146.jpg: medicine strips; health/3683098.jpg: pills shaped as a question mark; health/236380.jpg: empty hospital ward (Pexels). Hospitals, medicines.
