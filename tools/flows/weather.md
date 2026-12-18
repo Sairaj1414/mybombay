@@ -1,8 +1,11 @@
 # WEATHER flow (daily morning): one Mumbai weather card
 
-1. Weather: weather_fetch for Mumbai (lat 19.076, lon 72.8777); fallback WebSearch "Mumbai weather today",
-   then web-fetch IMD Santacruz (city.imd.gov.in/citywx/citywxnew.php?id=43003: high/low/condition/5-day)
-   + Met Office weather.metoffice.gov.uk/forecast/te7g9mhy4?new-design=true (rain %, "Max gust" mph). Skip meteoblue (stale copy).
+1. Weather, both with curl from the shell (web-fetch returns stale copies):
+   - IMD Santacruz https://city.imd.gov.in/citywx/citywxnew.php?id=43003 -> high, low, condition, next 5 days (strip the HTML tags).
+     Check "Dated" is today or yesterday (before ~08:30 IST it is yesterday's bulletin; use today's row of its forecast table).
+   - https://api.open-meteo.com/v1/forecast?latitude=19.076&longitude=72.8777&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=Asia/Kolkata&forecast_days=7
+     -> rain % and max gust (already km/h). Temperatures differ -> IMD wins.
+   Fallback if one is down: weather_fetch tool, or WebSearch + web-fetch of the Met Office page (mph).
    Today's high, low, condition, rain chance, max gust + next 5 days (condition, high). °F->°C, mph->km/h (x1.609), whole numbers.
 2. data.json:
    {"date": "Thu, 17 Dec", "cond": "Mostly Cloudy", "high": 30, "low": 20, "rain": 10, "wind": 37,
