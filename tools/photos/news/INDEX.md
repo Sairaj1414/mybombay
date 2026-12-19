@@ -40,3 +40,4 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - court/5668473.jpg gavel, court/8112193.jpg Lady Justice statue (Pexels). Court orders. bank/pnb-malbazar.jpg, bank/pnb-rabindra-sarobar.jpg: PNB branches in West Bengal, 2023 (Commons, শরদিন্দু ভট্টাচার্য্য / Sharadindu Bhattacharya, CC BY-SA 4.0). Bank stories.
 - court/bombay-high-court-2016.jpg: real Bombay High Court building, Fort (Commons File:Mumbai 03-2016 40 Bombay High Court.jpg, A.Savin, Free Art License). Use it for Bombay HC stories.
 - metro/kandarpada-line2a-2022.jpg: Kandarpada station, Metro Line 2A, at night (Commons File:Kandarpada, Metro Station 03.jpg, Pratishkhedekar, CC BY-SA 4.0).
+politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo: Maharashtra CMO (official X post 2134182680992403673)
