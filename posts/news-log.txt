@@ -93,3 +93,4 @@
 2026-12-19 | check-13:23 | CHECK 4 reels today (11:17, 12:17, 12:47, 13:17 IST) all match the page, no duplicates, no owner-rule breaks seen; 13:00 hour has 1 reel, 13:41 run posts the 2nd; all four also posted to Story
 2026-12-19 | news-run-13:41 | POSTED Amit Shah on Article 370 at WHC (WHC official X post 12:48 IST, own event clip, attributed, neutral) | story: yes | 2026-12-19-reel-shah-article-370-whc.mp4
 2026-12-19 | clips-run-14:11 | SKIPPED nothing posted: only new official videos were FPJ-branded (FPJ logo, 144 s panel + 550 s interview, not usable); no new MumbaiPolice/BMC/WR/CR/CSMIA/leader video (most lookups 404); search had nothing dated 19 Dec; news sites blocked
+2026-12-19 | news-run-14:41 | POSTED 70th All India Police Duty Meet K9 drone visuals Thakurli (Western Railway official X post 14:32 IST, real video, low res, hour-14 must-post) | story: pending | 2026-12-19-reel-police-duty-meet-k9-mumbai.mp4
