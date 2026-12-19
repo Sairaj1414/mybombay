@@ -90,3 +90,4 @@
 2026-12-19 | clips-run-09:11 | - | - | SKIPPED nothing posted: only new videos were reposts on the WHC account (fan account clip of Shankar Mahadevan at WHC inaugural = not an original uploader and event already covered; India Today Shah clip = news logo, contested claim); MumbaiPolice/mybmc/WR/CR lookups 404 (unchecked)
 2026-12-19 | clips-run-10:11 | - | - | SKIPPED nothing posted: no new official-account video since 08:34 (only the WHC fan repost already skipped); MumbaiPolice/mybmc/WR/CR/CSMIA lookups 404 (unchecked)
 2026-12-19 | clips | https://x.com/WHCongress/status/2134178011398439413 | Fadnavis WHC takedown
+2026-12-19 | clips | https://x.com/MumbaiPolice/status/2134187242717614570 | CPR Girgaum
