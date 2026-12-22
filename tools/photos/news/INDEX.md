@@ -41,3 +41,5 @@ Pick the folder that matches the story's place or subject. Rotate: use the photo
 - court/bombay-high-court-2016.jpg: real Bombay High Court building, Fort (Commons File:Mumbai 03-2016 40 Bombay High Court.jpg, A.Savin, Free Art License). Use it for Bombay HC stories.
 - metro/kandarpada-line2a-2022.jpg: Kandarpada station, Metro Line 2A, at night (Commons File:Kandarpada, Metro Station 03.jpg, Pratishkhedekar, CC BY-SA 4.0).
 politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo: Maharashtra CMO (official X post 2134182680992403673)
+- water/bhatsa-reservoir-aerial.jpg: aerial of Bhatsa reservoir and dam, 2019 (Sumita Roy Dutta, CC BY-SA 4.0, Wikimedia Commons); water/bhatsa-dam.jpg: Bhatsa Dam, 2018 (Feroze Ahmad 2, CC BY-SA 4.0, Wikimedia Commons). Real Mumbai supply lake, "File photo"
+- politics/ashwini-bhide.jpg: BMC Commissioner Ashwini Bhide, 2019 (Spmairale, CC0, Wikimedia Commons)
