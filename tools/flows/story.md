@@ -15,6 +15,7 @@ EDITING STYLE: choose by the footage (frames of 10 niche Reels compared 22 Dec 2
       monkey 67K, bike-taxi 367K, chemist 222K, snake 40K. Use tools/reel.py with --audio natural, NO --hook box (it hides the action), no AI voice, no zooms/shake. Start on the action, not before it.
       Reaction + event together (split screen, person above, clip below) also works: comedian 375K, fish market 63K.
    B) No single clip, but a strong fact -> tools/story.py. The most heavily edited flop (AC trains: split screens, effects, bus b-roll) got 4K, so editing cannot rescue a story where nothing happens.
+BRANDING (owner 2026-12-22: "see how we add logo and add like that not randomly"): every Reel uses reel.overlay(): yellow MY BOMBAY tag top left, red category tag, white 2-line headline, yellow line. Never the round profile logo, never a new layout.
 HOOK: frame 0 already shows the subject doing the thing. Headline on screen by 0-1 s and says the whole story: WHO + DID WHAT + WHERE ("Monkey gets into Waghbil flat, raids kitchen"), not a teaser or a label
    ("Mumbai weather update", "But who will pay?" both flopped). Best hook types: caught on camera / banned or fined / cheated / clash / "you will now have to...". Big readable text: 2 lines, not a paragraph.
    WEAK first frames: haze, buildings, buses, logo, podium, a phone screen, a title card.
