@@ -56,3 +56,4 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - people/kunal-kamra.jpg: Kunal Kamra on stage with mic, 2018 (Garvmalik1, CC BY-SA 4.0, Wikimedia Commons, file "Kunal Kamra Final-8.jpg")
 - police/mumbai-police-commissioner-office-2008.jpg: Office of the Commissioner of Police, Mumbai (Nicholas (Nichalp), CC BY-SA 3.0, Commons, 2008)
 - places/lower-parel-station-sign-2013.jpg: Lower Parel station sign (Superfast1111, CC BY-SA 3.0, Commons, 2013)
+- sports/1263349.jpg, 30444459.jpg, 30191394.jpg, 39105714.jpg: competitive swimming in a pool (Pexels). Swimming/sports Rep. images; never present them as a named athlete.
