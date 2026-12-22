@@ -13,7 +13,7 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
   [all kept ids], metric [reach,likes,comments,saved,shares]. Score = likes + 2*comments + 3*(saved+shares); reach breaks ties.
   Insights missing for a post -> rank it by judgement. Never put a death/tragedy story after a light one that's
   directly next to it in a joking way. Max 9 stories (carousel limit is 10 items incl. cover).
-- Fewer than 2 stories -> post nothing, report why, stop.
+- Fewer than 2 stories -> post nothing, report why, stop. Since rule 17 the page posts almost only Reels, so most days end here: still append a SKIPPED night line to posts/news-log.txt so the owner can see it ran.
 
 2. SLIDES
 - For each kept post, use the exact card that was posted: posts/<date>-*.jpg (the log line's file if listed,
