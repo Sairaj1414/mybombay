@@ -14,6 +14,7 @@ SETUP
 - START HERE: python3 tools/fresh.py 5 (TOI, Mid-Day, FPJ, IE, HT, Loksatta, Prahaar, TV9: all live, IST times; TOI city stories land 02:30-05:30 IST). For the 2nd outlet search the topic in Marathi.
 - One search per run for Mumbai sports news (Mumbai Indians, Wankhede, Mumbai Ranji team): the feeds above show it late.
 - Fastest live check (shell curl, not stored copies): mid-day.com/news-sitemap.xml (grep /mumbai + publication_date), hindustantimes.com/cities/mumbai-news (firstPublishedDate, in UTC: add 5:30), freepressjournal.in/mumbai (datePublished). Do this first; skip searches if nothing is fresh. HT: the headline sits up to ~3000 chars BEFORE each firstPublishedDate. Read article text from the shell too (JSON-LD "articleBody"); web-fetch of sitemap URLs can fail PROVENANCE_REQUIRED.
+- Stock market stories: wait for the 15:30 IST close and use closing figures from 2 outlets; intraday 'lakh crore lost' numbers often halve by the close.
 - Read articles with python3 tools/article.py <url> ... (time, text, embedded reel/X links).
 - Official Instagram photo/carousel posts (rules, notices, schedules): yt-dlp --ignore-no-formats-error -J <post URL>, curl each entry's last thumbnail and read the slides. Facts only, don't reuse their graphics.
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
