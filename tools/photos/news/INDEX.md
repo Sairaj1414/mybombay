@@ -52,3 +52,4 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - traffic/autorickshaw-delhi-ganguly.jpg (Biswarup Ganguly, CC BY 3.0) and autorickshaw-delhi-apel.jpg (Warren Apel, CC BY-SA 2.5): Delhi autos, only as Rep. images
 - govt/lok-sabha-chamber-pib.jpg: Lok Sabha chamber, new Parliament building (Commons, Ministry of Parliamentary Affairs / PIB, GODL-India, 2023); farm/onions-colin.jpg: mixed onions (Commons, Colin, CC BY-SA 3.0); farm/onion-field-germany.jpg: onion field near Ismaning, Germany (Commons, Rainer Haessner, GFDL/CC BY-SA 3.0) - label Rep. image, not Maharashtra
 | police/2611-*-2008.jpg | 26/11 aftermath Dec 2008: Taj, Taj dome, CST bullet mark, Nariman House | Nicholas (Nichalp), CC BY-SA 3.0, Wikimedia Commons |
+| politics/ujjwal-nikam-2014.jpg | Ujjwal Nikam | Rtdtwo, CC BY-SA 4.0, Wikimedia Commons |
