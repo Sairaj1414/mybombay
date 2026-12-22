@@ -3,6 +3,7 @@ MOST Reels use the story style (owner rule 20): choose and check the story here,
 
 SETUP
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).
+- Fresh containers lack tools: `pip install -q --break-system-packages yt-dlp edge-tts` before the first download or story.py.
 - Queue first: posts/queue.txt holds Reels prepared at night. Any line with post_after (IST) in the past and not marked POSTED -> post it now (clips.md step 5, caption from its file), mark the line "POSTED <permalink>", log it, then go on.
 - Other runs overlap (clips :11, morning): `git fetch` again before building and before posting; skip anything marked CLAIMED in posts/queue.txt by another run, and push your own '# CLAIMED by <run>: <item> ~HH:MM' line first.
 - Read posts/news-log.txt (one line per handled story: date | headline | source URL | article time | photo source).

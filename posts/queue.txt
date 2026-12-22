@@ -13,4 +13,4 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # DONE: 12:41 news run posted Balaji shooter (12:45), Kopardi HC (13:08), HC CCMP story (13:30); keep 10+ min gap after 13:30
 # DONE: owner live request posted Mumbai water stock reel (12:57), keep 10+ min gap after it
 # DONE: owner live request posted the water cut STORY reel at 13:18, keep 10+ min gap after it
-# CLAIMED by 13:41 news run: BMC 500 sq ft homes water/sewerage dues ~13:58, stock market crash (Dalal Street) ~14:12
+# DONE: 13:41 news run posted BMC 500 sq ft dues STORY (13:47); market crash claim dropped (no Mumbai outlet, intraday); keep 10+ min gap after 13:47
