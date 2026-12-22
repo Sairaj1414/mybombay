@@ -53,3 +53,6 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - govt/lok-sabha-chamber-pib.jpg: Lok Sabha chamber, new Parliament building (Commons, Ministry of Parliamentary Affairs / PIB, GODL-India, 2023); farm/onions-colin.jpg: mixed onions (Commons, Colin, CC BY-SA 3.0); farm/onion-field-germany.jpg: onion field near Ismaning, Germany (Commons, Rainer Haessner, GFDL/CC BY-SA 3.0) - label Rep. image, not Maharashtra
 | police/2611-*-2008.jpg | 26/11 aftermath Dec 2008: Taj, Taj dome, CST bullet mark, Nariman House | Nicholas (Nichalp), CC BY-SA 3.0, Wikimedia Commons |
 | politics/ujjwal-nikam-2014.jpg | Ujjwal Nikam | Rtdtwo, CC BY-SA 4.0, Wikimedia Commons |
+- people/kunal-kamra.jpg: Kunal Kamra on stage with mic, 2018 (Garvmalik1, CC BY-SA 4.0, Wikimedia Commons, file "Kunal Kamra Final-8.jpg")
+- police/mumbai-police-commissioner-office-2008.jpg: Office of the Commissioner of Police, Mumbai (Nicholas (Nichalp), CC BY-SA 3.0, Commons, 2008)
+- places/lower-parel-station-sign-2013.jpg: Lower Parel station sign (Superfast1111, CC BY-SA 3.0, Commons, 2013)
