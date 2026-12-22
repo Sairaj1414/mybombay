@@ -8,6 +8,16 @@ PICK LIKE THE BIG PAGES (public Reel views of Aamchi Mumbai, Free Press Journal,
    So score each story 0-2 on: affects the viewer's money/commute/home; something visible happens on video; people will disagree or send it to a friend. Post 4+ first. 0-1 = skip unless it is a safety or travel alert.
    LOOK: the real clip fills the frame from second 0; ONE headline of 6-10 plain words that already tells the story (who did what, where), with 1-2 words highlighted; it stays on screen. Quote people's real words. Name the exact area (Malad West, Ghatkopar).
    CARE: the 290K tunnel clip was later fact-checked. Viral is not verified: our checks stay. Copy ideas, never their clips, captions or audio.
+HOT TOPIC FIRST (owner 2026-12-22): run python3 tools/hot.py and see what 3+ outlets carry in tools/fresh.py. Hot topic + Mumbai angle + real clip = best story. A hot topic with only stock/still photos stays weak
+   (our fake-RailOne and fish-market photo Reels got ~150-170 views on topics that were hot elsewhere).
+EDITING STYLE: choose by the footage (frames of 10 niche Reels compared 22 Dec 2026):
+   A) REAL CLIP of the moment exists (CCTV, phone video, clash, animal, protest, person speaking) -> LEAVE IT RAW. Winners had almost no cuts, their own sound, and ONE headline fixed from the first second:
+      monkey 67K, bike-taxi 367K, chemist 222K, snake 40K. Use tools/reel.py with --audio natural, NO --hook box (it hides the action), no AI voice, no zooms/shake. Start on the action, not before it.
+      Reaction + event together (split screen, person above, clip below) also works: comedian 375K, fish market 63K.
+   B) No single clip, but a strong fact -> tools/story.py. The most heavily edited flop (AC trains: split screens, effects, bus b-roll) got 4K, so editing cannot rescue a story where nothing happens.
+HOOK: frame 0 already shows the subject doing the thing. Headline on screen by 0-1 s and says the whole story: WHO + DID WHAT + WHERE ("Monkey gets into Waghbil flat, raids kitchen"), not a teaser or a label
+   ("Mumbai weather update", "But who will pay?" both flopped). Best hook types: caught on camera / banned or fined / cheated / clash / "you will now have to...". Big readable text: 2 lines, not a paragraph.
+   WEAK first frames: haze, buildings, buses, logo, podium, a phone screen, a title card.
 0. BALANCE (rule 21): python3 tools/mix.py -> pick from the topics it lists as missing or low before anything else.
 1. FOOTAGE FIRST: python3 tools/xvideos.py "<English|Marathi keywords>" -> download, make a frame grid, note the best seconds. Older official footage of the same
    subject (same pipeline, station, road) is fine if the caption says "File video". Then real place/person photos (Wikimedia). No stock for story Reels.
