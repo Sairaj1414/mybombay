@@ -1,6 +1,7 @@
 """STORY REEL (owner's standard style, playbook rule 20): voiceover + a new real shot every ~1 s + big pop-up words + word-by-word captions.
 Usage: python3 tools/story.py spec.json out.mp4        Example spec: tools/story-example.json
-spec: {"tag": "CIVIC", "music": "alert", "beats": [beat, ...]}      4-6 beats, 12-20 s in total
+spec: {"tag": "CIVIC", "music": "alert", "calm": false, "beats": [beat, ...]}      4-6 beats, 12-20 s in total
+"calm": true for deaths, accidents, crimes with victims: same captions and voice, but slow shots, no punch-in, flash, shake or thumps
 beat: "say":   one spoken sentence (numbers in words or digits; facts only)
       "shots": ["clip.mp4@12.5", "photo.jpg@0.6", ...]  video @ start second, photo @ crop position 0-1; one per ~1 s of speech
       "cards": [["", "250y:1 IN 3|84w:LITRES"], ["leaked", "190r:LEAKED"]]  [word that triggers it ("" = start of the beat), lines "size+colour:TEXT"]
@@ -67,7 +68,7 @@ def card(text):
 
 
 def build(spec, out):
-    beats = spec["beats"]; assert spec["music"] in MOODS, f"music must be one of {list(MOODS)}"
+    beats = spec["beats"]; calm = spec.get("calm", False); assert spec["music"] in MOODS, f"music must be one of {list(MOODS)}"
     tmp = tempfile.mkdtemp()
     words, st = speak([b["say"] for b in beats], tmp)
     T = words[-1][1] + .35; nxt = st[1:] + [T]
@@ -77,7 +78,7 @@ def build(spec, out):
                             "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", f"{tmp}/base.mp4"], stdin=subprocess.PIPE)
     n = 0; xs = np.arange(W); fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     for b, a, e in zip(beats, st, nxt):
-        assert (e - a) / len(b["shots"]) <= 2.2, f"add shots: {b['say']!r} holds each shot {(e - a) / len(b['shots']):.1f} s"
+        assert (e - a) / len(b["shots"]) <= (3.6 if calm else 2.2), f"add shots: {b['say']!r} holds each shot {(e - a) / len(b['shots']):.1f} s"
         for i, s in enumerate(b["shots"]):
             src, x = s.rsplit("@", 1); end = round((a + (e - a) * (i + 1) / len(b["shots"])) * 30); cnt = end - n
             if src.lower().endswith((".jpg", ".jpeg", ".png")):
@@ -89,15 +90,15 @@ def build(spec, out):
                 frames = list(np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)); assert frames, f"no video at {s}"
                 frames += [frames[-1]] * (cnt - len(frames))
             for k, f in enumerate(frames):
-                t = n / 30; q = 14 * max(0, 1 - (t - a) * 30 / 9)
-                z = 1 + .0025 * k + .22 * max(0, 1 - k / 6) ** 2 + q * .003
+                t = n / 30; q = 0 if calm else 14 * max(0, 1 - (t - a) * 30 / 9)
+                z = 1 + .0025 * k + (0 if calm else .22 * max(0, 1 - k / 6) ** 2) + q * .003
                 f = cv2.warpAffine(f, np.float32([[z, 0, W / 2 * (1 - z) + q * np.sin(n * 2.9)], [0, z, H / 2 * (1 - z) + q * np.cos(n * 3.7)]]), (W, H), borderMode=cv2.BORDER_REFLECT)
                 if "level" in b:
                     u = min(1, (t - a) / .9); lv = b["level"][0] + (b["level"][1] - b["level"][0]) * u * u * (3 - 2 * u)
                     y = (H * (1 - lv) + 16 * np.sin(xs / 95 + t * 6) + 9 * np.sin(xs / 41 - t * 8)).astype(np.float32)
                     f = np.where((np.arange(H)[:, None] > y[None])[..., None], cv2.addWeighted(f, .42, np.full_like(f, (205, 120, 15)), .58, 0), f)
                     cv2.polylines(f, [np.stack([xs, y], 1).astype(np.int32)], False, (255, 240, 200), 9, cv2.LINE_AA)
-                if k < 3 and n >= 3:
+                if k < 3 and n >= 3 and not calm:
                     f = cv2.addWeighted(f, 1, np.full_like(f, 255), (.35, .2, .08)[k], 0)
                 enc.stdin.write(f.tobytes()); n += 1
     enc.stdin.close(); assert enc.wait() == 0
@@ -116,7 +117,7 @@ def build(spec, out):
         at = [a if not w else next((x[0] for x in words if a - .01 <= x[0] < e and norm(x[2]) == norm(w)), None) for w, _ in b["cards"]]
         assert None not in at, f"card word not spoken in: {b['say']!r}"
         for (_, text), c0, c1 in zip(b["cards"], at, at[1:] + [e]):
-            say(c0, c1 - .02, "B", POP + card(text))
+            say(c0, c1 - .02, "B", (r"{\fad(250,0)}" if calm else POP) + card(text))
     groups = []
     for w in words:  # captions: up to 3 words, never across two beats
         if not groups or len(groups[-1]) == 3 or any(abs(w[0] - s) < .01 for s in st[1:]):
@@ -132,9 +133,11 @@ def build(spec, out):
         f"Style: B,Inter Black,128,{style},9,4,5,{M},{W - RIGHT},0,1\nStyle: C,Inter ExtraBold,72,{style},7,2,2,{M},{W - RIGHT},470,1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev))
     # voice + ducked music + a whoosh before and a thump on every beat
+    # calm: neither
     ms = lambda t: int(max(0, t) * 1000)
     fx = [f"anoisesrc=d=0.45:c=pink:a=0.5,bandpass=f=1400:w=1400,afade=t=in:d=0.25,afade=t=out:st=0.25:d=0.2,adelay={ms(t - .25)}:all=1" for t in st[1:]]
     fx += [f"sine=f=52:d=0.5,volume=1.2,afade=t=out:d=0.5,adelay={ms(t)}:all=1" for t in st]
+    fx = [] if calm else fx
     fc = f"[0:v][1:v]overlay,subtitles={tmp}/s.ass[v];[2:a]volume=1.7,asplit[vo][k];[3:a]volume=0.42[m0];[m0][k]sidechaincompress=threshold=0.05:ratio=5:release=250[m];"
     fc += "".join(f"{x}[x{i}];" for i, x in enumerate(fx)) + "[vo][m]" + "".join(f"[x{i}]" for i in range(len(fx)))
     fc += f"amix=inputs={len(fx) + 2}:duration=longest:normalize=0,atrim=0:{T},loudnorm=I=-15:TP=-1.5[a]"

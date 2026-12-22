@@ -51,7 +51,13 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 20. STORY style is the standard (owner, 2026-12-22: "from now we need most of reels like these so people can engage"; "use original dont use stock", "use video where possible"):
     MOST Reels are made with tools/story.py following tools/flows/story.md: shocking true hook, real official footage, a new shot every ~1 s, voiceover, word-by-word captions,
     a question at the end, 12-20 s (this length wins over rule 17 for story Reels). Plain slow-zoom photo Reels were called dull: only when a story matters and no real footage or photo exists,
-    and for the sensitive stories listed in story.md. Real visuals before stock, always.
+    (sensitive stories use the same tool with "calm": true). Every news item is edited, never posted raw. Real visuals before stock, always.
+
+21. Balanced page (owner, 2026-12-22: "we also need to do balance news on page"):
+    a) TOPICS: no topic over about 30% of a day's Reels, never 2 in a row on the same topic. Aim daily for CIVIC/TRANSPORT (what changes Mumbaikars' day), plus at least one each of
+       SPORTS, CITY LIFE (food, events, culture, people), GOOD NEWS and BUSINESS when a real story passes the checks. POLITICS + CRIME together at most ~40%. Run tools/mix.py before choosing.
+    b) SIDES: politics covers ruling and opposition alike. In a dispute give both sides (or say no reply was found). No party, leader or organisation gets 2 Reels in a row;
+       party promos and event speeches are not news. Never invent or stretch a story to fill a topic: a strong story beats the mix.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
