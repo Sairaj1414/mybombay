@@ -45,3 +45,5 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - politics/ashwini-bhide.jpg: BMC Commissioner Ashwini Bhide, 2019 (Spmairale, CC0, Wikimedia Commons)
 - airport/csmia-t1-aerial.jpg: aerial of CSMIA Terminal 1, 2018 (Commons File:Aerial view of Croma Terminal 1B CSI Mumbai and hotel Sahara star P 20181005 161528 1.jpg, Sumita Roy Dutta, CC BY-SA 4.0); airport/nmia-96252.jpg: Navi Mumbai airport arrivals hall (Commons File:Navi Mumbai Airport (96252).jpg, CC0); airport/csmia-t2-landside.jpg: CSMIA T2 landside (Commons, Anonymous8010, CC BY-SA 4.0)
 - market/bse-building.jpg: BSE building, Dalal Street (Commons File:BSE building at Dalal Street.JPG, BSEINDIA, CC BY-SA 3.0); market/dalal-street-sign.jpg: Dalal Street sign (Commons, Homieg340, CC BY-SA 4.0). Stock market stories.
+- govt/mantralaya-mumbai.jpg: Mantralaya, Mumbai (Pinakpani, CC BY-SA 4.0, Wikimedia Commons, file "Mantralay of Mumbai, Administrative Headquarters 03.jpg")
+- school/40378008.jpg: school children in uniform (Pexels 40378008); school/40582306.jpg: students in uniform (Pexels 40582306); school/18687845.jpg: desk with documents and stamps (Pexels 18687845)
