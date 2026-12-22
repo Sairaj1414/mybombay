@@ -44,7 +44,7 @@ SETUP
 
 3c. VIDEO FIRST (owner rule 14): for every story that passes steps 1-2, BEFORE the photo/card, look for a video of THIS event:
  the organisation's own post (BMC, Mumbai Police, CR/WR, MMRDA, airport...) or an ordinary person's original post, found via the articles' embedded
- instagram.com/reel/ or x.com/.../status/ links (grep the page) or the official accounts. Same rules as flows/clips.md steps 1-4: original uploader
+ instagram.com/reel/ or x.com/.../status/ links (grep the page) or the official accounts. X post from an embed: curl -A "Mozilla/5.0" api.fxtwitter.com/<handle>/status/<id> gives time + media URLs. Same rules as flows/clips.md steps 1-4: original uploader
  only, never a news-site/channel/agency logo, look at 4 frames (really this event), every line in 2 outlets, sensitive checks.
  Found -> make a Reel with tools/reel.py using the story's TAG (not "VIRAL VIDEO") and post it as REELS (clips.md step 5; caption credits "🎥 Video: @<uploader>").
  Log it in posts/news-log.txt ("REEL") AND posts/clips.txt; it counts toward the clips daily limit.
