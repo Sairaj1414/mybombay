@@ -47,3 +47,6 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - market/bse-building.jpg: BSE building, Dalal Street (Commons File:BSE building at Dalal Street.JPG, BSEINDIA, CC BY-SA 3.0); market/dalal-street-sign.jpg: Dalal Street sign (Commons, Homieg340, CC BY-SA 4.0). Stock market stories.
 - govt/mantralaya-mumbai.jpg: Mantralaya, Mumbai (Pinakpani, CC BY-SA 4.0, Wikimedia Commons, file "Mantralay of Mumbai, Administrative Headquarters 03.jpg")
 - school/40378008.jpg: school children in uniform (Pexels 40378008); school/40582306.jpg: students in uniform (Pexels 40582306); school/18687845.jpg: desk with documents and stamps (Pexels 18687845)
+- farm/plough-vidarbha-kasambe.jpg: farmer ploughing with bullocks, Vidarbha (Commons, Dr. Raju Kasambe, CC BY-SA 4.0); farm/sugarcane-tractors-mh.jpg: cane tractors at a Maharashtra sugar mill, MH plate (Commons, Shakher59, CC BY-SA 3.0)
+- politics/pratap-sarnaik-2025.jpg: Maharashtra Transport Minister Pratap Sarnaik, Feb 2025 (Commons, own work by Pratap Sarnaik, CC0)
+- traffic/autorickshaw-delhi-ganguly.jpg (Biswarup Ganguly, CC BY 3.0) and autorickshaw-delhi-apel.jpg (Warren Apel, CC BY-SA 2.5): Delhi autos, only as Rep. images
