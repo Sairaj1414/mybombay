@@ -1,0 +1,8 @@
+{"tag": "CIVIC", "music": "alert", "beats": [
+ {"say": "One in three litres of Mumbai's water is leaked, stolen, or never metered!", "shots": ["bmc.mp4@47.9", "bmc.mp4@28", "bmc.mp4@10", "bmc.mp4@40.2", "bmc.mp4@4.2"], "cards": [["", "250y:1 IN 3|84w:LITRES OF WATER"], ["leaked", "190r:LEAKED"], ["stolen", "190r:STOLEN"], ["never", "150r:NEVER|150r:METERED"]]},
+ {"say": "And you already have a ten percent water cut.", "shots": ["bmc.mp4@20.2", "bmc.mp4@44.3", "bmc.mp4@12.1"], "cards": [["", "76w:YOU ALREADY HAVE|250y:10%|110w:WATER CUT"]]},
+ {"say": "Last December, our lakes were 81 percent full.", "shots": ["tools/photos/news/water/bhatsa-reservoir-aerial.jpg@0.6", "tools/photos/news/water/bhatsa-reservoir-aerial.jpg@0.95"], "cards": [["", "66w:LAST DECEMBER|290w:81%"]], "level": [0, 0.81]},
+ {"say": "Today? Just two thirds.", "shots": ["tools/photos/news/water/bhatsa-reservoir-aerial.jpg@0.12", "tools/photos/news/water/bhatsa-reservoir-aerial.jpg@0.35"], "cards": [["", "66w:LAKES TODAY|290y:~67%"]], "level": [0.81, 0.67]},
+ {"say": "If the state doesn't give reserve water, your cut gets bigger.", "shots": ["bmc.mp4@24.2", "bmc.mp4@50.2", "bmc.mp4@36.3"], "cards": [["", "84w:NO RESERVE WATER|84w:FROM THE STATE?"], ["your", "170r:BIGGER|170r:CUT"]]},
+ {"say": "So what comes first? Fixing leaks, or cutting supply?", "shots": ["bmc.mp4@2.6", "bmc.mp4@34.2", "bmc.mp4@16.2"], "cards": [["", "120w:WHAT COMES|120y:FIRST?"], ["fixing", "140y:FIX LEAKS"], ["or", "130y:FIX LEAKS|80w:OR|130r:CUT SUPPLY|60w:COMMENT BELOW"]]}
+]}

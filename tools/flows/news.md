@@ -1,4 +1,5 @@
 # NEWS flow (hourly): up to 4 fresh Mumbai news cards: first one as soon as it is ready, then the rest about 15 min apart
+MOST Reels use the story style (owner rule 20): choose and check the story here, then make it with tools/flows/story.md instead of slides.sh/reel.py.
 
 SETUP
 - Current time in Asia/Kolkata first (current_time tool, or `TZ=Asia/Kolkata date`).

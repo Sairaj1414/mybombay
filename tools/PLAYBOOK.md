@@ -1,7 +1,7 @@
 # mybombay.in PLAYBOOK
 
 Read this file fully at the start of EVERY run, follow it, and update the Lessons section at the end (see "How to learn").
-Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing). tools/flows/clips.md (viral video Reels).
+Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing). tools/flows/clips.md (viral video Reels). tools/flows/story.md = HOW TO MAKE MOST REELS (rule 20), read it every run.
 
 ## Owner rules (never change these; only the owner can)
 1. Never put the owner's name in any post, caption, file or commit message.
@@ -47,6 +47,11 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     a) post a queued/ready item in the first 5 min; b) live lists first (shell curl of Mid-Day sitemap, FPJ, HT; big sources), WebSearch only if those give nothing;
     c) the first strong item goes out within ~15 min of the run start: 7-10 s, hook + 2 lines, no --subs/--voice unless the clip is useless without them;
     d) research the next item only after the first one is posted. Never skip the checks (real event, big source or 2 outlets, sensitive, no duplicate): a wrong post is slower than a late one.
+
+20. STORY style is the standard (owner, 2026-12-22: "from now we need most of reels like these so people can engage"; "use original dont use stock", "use video where possible"):
+    MOST Reels are made with tools/story.py following tools/flows/story.md: shocking true hook, real official footage, a new shot every ~1 s, voiceover, word-by-word captions,
+    a question at the end, 12-20 s (this length wins over rule 17 for story Reels). Plain slow-zoom photo Reels were called dull: only when a story matters and no real footage or photo exists,
+    and for the sensitive stories listed in story.md. Real visuals before stock, always.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
@@ -108,3 +113,4 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 - 2026-12-18: 12:11 IST clips run: 2 Reels (MMRDA fine photo Reel; World Hindu Congress, organiser's own X video). An X live-video link never finished in yt-dlp (2-min timeout), but the .part file played fine -> wrap it in `timeout 60` and use the .part, or --download-sections "*0:00-0:40". The hook box covers the face on --fill talking-head clips -> first crop to 4:5 and pad it to the TOP of a 1080x1920 frame, then run reel.py without --fill; add loudnorm when the speech is quiet (was -40 dB). --hook takes no "|" (it wraps by itself).
 - 2026-12-18: 20:05 IST (owner session): news sites were blocked by the session proxy, but api.fxtwitter.com/2/profile/<handle>/statuses lists an account's latest posts with video links (video.twimg.com downloads work) -> scan official accounts this way for real footage; found the CSMIA A350 clip in one pass. Cut sponsor end cards (Adani) and use --fill 0 when the source's own label sits top-left.
 - 2026-12-22: 13:11 IST clips run: nothing posted. api.fxtwitter.com/2/profile/<handle>/statuses now returns 404/500 for every official handle -> can't scan X that way; FPJ listing pages carry no embeds (open article pages), 61 FPJ+Mid-Day articles had no Mumbai embed. Last post was 3 min before the run (gap rule).
+- 2026-12-22: api.fxtwitter.com returned 404 to plain curl on every run ("official timelines 404") -> it needs -A "Mozilla/5.0"; tools/xvideos.py does this and lists official videos by keyword. Use it before saying no footage exists.
