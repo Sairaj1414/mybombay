@@ -58,3 +58,5 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - places/lower-parel-station-sign-2013.jpg: Lower Parel station sign (Superfast1111, CC BY-SA 3.0, Commons, 2013)
 - sports/1263349.jpg, 30444459.jpg, 30191394.jpg, 39105714.jpg: competitive swimming in a pool (Pexels). Swimming/sports Rep. images; never present them as a named athlete.
 - places/vashi-navi-mumbai-2020.jpg: Vashi, Navi Mumbai skyline from a plaza (This Now, CC BY-SA 4.0, Wikimedia Commons, 2020)
+- people/mc-stan-2023.jpg: MC Stan, Commons File:MC_Stan_in_2023.jpg, Bollywood Hungama, CC BY 3.0 (only 273x256, show whole on blurred fill)
+- people/salman-khan-2024.jpg: Salman Khan, Commons File:Salman_Khan_snapped_at_the_Angry_Young_Men_trailer_launch.jpg, Bollywood Hungama, CC BY 3.0 (506x542)
