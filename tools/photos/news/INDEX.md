@@ -69,3 +69,6 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - civic/bmc-hq-2020.jpg: BMC headquarters, CSMT, 2020 (Commons File:BMC_1.jpg, Rangan Datta Wiki, CC BY-SA 4.0); civic/bmc-hq-tower-2019.jpg: BMC HQ tower front, 2019 (Commons File:Municipal_Corporation_of_Greater_Mumbai_01.jpg, Sailko, CC BY 3.0). BMC stories.
 - water/mithi-river-2008.jpg: Mithi River with mangroves, 2008 (Commons File:River_Mithi_3.jpg, Nichalp, CC BY-SA 3.0). Looks clean: not for pollution stories.
 food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaurant interiors, no people (Pexels license), Rep. image
+- train/15536055.jpg: CR purple local passing old buildings, side view with open doors (Pexels, Rep.)
+- train/28940601.jpg, train/29044909.jpg: local rakes in a yard under overhead wires (Pexels, Rep.)
+- train/41056808.jpg: yellow CSMT-Kalyan local at a platform, front view (Pexels, Rep.)
