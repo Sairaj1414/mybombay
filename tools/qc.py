@@ -1,0 +1,18 @@
+"""Editing QC gate (owner rule 23): python3 tools/qc.py reel.mp4 -> prints metrics and FAIL lines. Run before every post."""
+import re, subprocess, sys
+f = sys.argv[1]
+run = lambda *a: subprocess.run(a, capture_output=True, text=True).stderr
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+cuts = len(re.findall(r"lavfi.scd.time", run("ffmpeg", "-i", f, "-vf", "scdet=t=8,metadata=print", "-an", "-f", "null", "-")))
+lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", run("ffmpeg", "-i", f, "-af", "ebur128", "-vn", "-f", "null", "-"))
+lufs = float(lufs[-1]) if lufs else -99  # last match = the summary
+# frame 0 brightness: a near-black first frame loses the scroll
+b = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-frames:v", "1", "-vf", "scale=1:1,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout[0]
+print(f"duration {dur:.1f}s | cuts {cuts} ({cuts/dur:.2f}/s) | loudness {lufs:.1f} LUFS | frame0 brightness {b}/255")
+fail = []
+if not 9 <= dur <= 20: fail.append("length must be 9-20 s")
+if cuts / dur < 0.5: fail.append("too static: need a new shot about every 1-2 s (>= 0.5 cuts/s)")
+if not -18 <= lufs <= -11: fail.append("loudness off: aim -16 to -13 LUFS")
+if b < 35: fail.append("first frame too dark")
+print("\n".join("FAIL " + x for x in fail) or "QC OK")
+sys.exit(1 if fail else 0)

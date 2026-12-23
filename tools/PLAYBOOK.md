@@ -71,6 +71,15 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     f) MEASURE: each night run pulls views + shares for the day's Reels (instagram_get_ig_media_insights, ig_media_ids bulk, metric ["views","shares","ig_reels_avg_watch_time"]) and appends one line "GROWTH <date>: n Reels, top, median, shares, followers" to posts/growth.txt. Next day's choices copy what won.
     OWNER TO DO BY HAND (the API cannot): bio line "Mumbai in 30 seconds, daily 9 pm | Follow", pin the 3 best Reels, post 3-4 Stories a day (re-share Reels with a poll sticker).
 
+23. EDITING QUALITY (owner, 2026-12-23: "increase quality of editing"). Audit of the 23 Dec Reels: tech is fine (3 cuts/s, -15 LUFS) but the visuals are weak: dark stock rooms/kitchens (TORII), static photos with a blue wash, 16-19 s long
+    (winners held ~10 s of a 16 s Reel), the same voice and card style every time. Standards for every Reel, enforced by python3 tools/qc.py <mp4> before posting (must print QC OK) plus a look at the frame grid:
+    a) Subject on screen from frame 0: the real person's face / the real place / the real clip. A dark or generic stock shot as frame 0 = rebuild. Stock only as 1-2 s cut-aways, never the whole Reel.
+    b) 10-14 s (16 max for numbers/levels). Cut any beat that does not add a new fact. Hook card in the first 0.5 s, big number or name, max 3 words per card.
+    c) Photos always move (slow punch-in or pan, direction alternates); no 2 consecutive shots from the same source.
+    d) Sound: music ducked under the voice (voice clearly on top), a short hit/whoosh on number reveals and the final question; loudness -16 to -13 LUFS (qc.py).
+    e) Voice and music vary run to run (rule 16); the last 1.5 s shows the question plus "Follow for <series>" on screen.
+    f) After posting, note in posts/growth.txt which editing change was tried, so it can be compared with views.
+
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
