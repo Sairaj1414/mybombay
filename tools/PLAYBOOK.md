@@ -61,6 +61,16 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     b) SIDES: politics covers ruling and opposition alike. In a dispute give both sides (or say no reply was found). No party, leader or organisation gets 2 Reels in a row;
        party promos and event speeches are not news. Never invent or stretch a story to fill a topic: a strong story beats the mix.
 
+22. GROWTH MODE (owner, 2026-12-23 "we need to grow aggressive"; data: 33 Reels measured, 5 got 1,000-2,400 views, ~25 got 90-230; 65 followers vs ~9,300 weekly reach). This OVERRIDES the "2 per hour" part of rule 17 and the topic quotas of rule 21 (all checks, sensitive rules and 2-outlet/big-source rules stay):
+    a) VOLUME: 4-6 Reels a day, not 22. A run posts nothing rather than a weak story. Never post a story scoring under 4 on the story.md score.
+    b) PEOPLE FIRST: every top Reel was a named person/brand + clash or reveal (Nikam, MC Stan, Zepto, Balaji, Kamra). Prefer: celebrity/creator/leader vs someone, brand called out, "this hits YOU" money/commute/food, a visible moment on video.
+       Plain notices (water cuts, HC orders, BMC circulars on stock photos) get ~130 views: max 1 a day, and only if it directly hits the viewer.
+    c) HOOK + HOLD: first 1 s shows the person or the moment; the whole Reel 10-15 s so avg watch is ~70%+ (winners held 9.5-10.6 s); say "send this to someone who..." in the voiceover, not only in the caption.
+    d) FOLLOW: every Reel ends with a spoken line "Follow for tomorrow's <series>" (daily series "Mumbai in 30 seconds", same opening card). Never post a duplicate: check the page's last 40 captions for the subject before posting (MC Stan went out twice).
+    e) FOOTAGE BY ASKING: for a good story with no clip, DM/comment to the original uploader or invite them as a Collab on the Reel (gets their audience); comment from the page on big Mumbai pages' fresh posts. Log each ask in posts/clips.txt.
+    f) MEASURE: each night run pulls views + shares for the day's Reels (instagram_get_ig_media_insights, ig_media_ids bulk, metric ["views","shares","ig_reels_avg_watch_time"]) and appends one line "GROWTH <date>: n Reels, top, median, shares, followers" to posts/growth.txt. Next day's choices copy what won.
+    OWNER TO DO BY HAND (the API cannot): bio line "Mumbai in 30 seconds, daily 9 pm | Follow", pin the 3 best Reels, post 3-4 Stories a day (re-share Reels with a poll sticker).
+
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.

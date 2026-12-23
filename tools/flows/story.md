@@ -5,6 +5,7 @@ PICK LIKE THE BIG PAGES (public Reel views of Aamchi Mumbai, Free Press Journal,
    WINS: "this happens to ME" (bike-taxi crackdown 367K, chemist overcharging complaint 222K); a visible moment on video (coral snake 40K, monkey in a flat 67K, tunnel firecrackers 290K, office-firing CCTV 61K);
          people clash or are called out (comedian vs dancers 375K FPJ / 1.7M Brut, Hayabusa influencer 67K); a live local dispute with a face talking (Mahim Mela 114K, 2,401 sends); new things to see in the city (drones 134K).
    FLOPS on the same pages: AQI/fog (4-10K), leader or panel soundbites (5-10K), plain policy (AC trains 4K), interviews (1K), an accident with no strong clip (5K).
+   GROWTH MODE (rule 22): add +2 when a named person/brand is in a clash or reveal; -2 for a plain notice on stock photos. Post only 4+.
    So score each story 0-2 on: affects the viewer's money/commute/home; something visible happens on video; people will disagree or send it to a friend. Post 4+ first. 0-1 = skip unless it is a safety or travel alert.
    LOOK: the real clip fills the frame from second 0; ONE headline of 6-10 plain words that already tells the story (who did what, where), with 1-2 words highlighted; it stays on screen. Quote people's real words. Name the exact area (Malad West, Ghatkopar).
    CARE: the 290K tunnel clip was later fact-checked. Viral is not verified: our checks stay. Copy ideas, never their clips, captions or audio.

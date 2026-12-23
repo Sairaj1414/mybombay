@@ -12,6 +12,7 @@ SCORE (owner, 2026-12-17: upload by score). Score every candidate that passes th
   Action 0-1 (1 an authority responded: BMC, police, railway, airport, FDA...)
   POST ONLY 7+. Highest score first. Write the score in the log line ("POSTED 8/10 <permalink>", "SKIPPED 5/10 <reason>").
   Calibration: Mumbai Airport T2 cockroach reel = 2+0+2+2+1 = 7 (posted); Nariman Point khau galli = 1+0+1+1+0 = 3 (skip).
+GROWTH MODE (owner rule 22, 2026-12-23): the 2-per-hour target is replaced by 4-6 strong Reels a day; post nothing rather than a weak story.
 LIMITS (owner, 2026-12-17, raised 22:30 IST by rule 17): at least 2 Reels per hour 07:00-23:00 IST (owner 2026-12-18), no daily cap except Instagram's API limit (~50 posts per 24 h: stop at 45 and tell the owner); max 4 per run, 10+ min apart.
 Quality bar stays 7+/10. Strong clip found at night (23:00-07:00 IST) -> prepare it, commit the mp4 and add it to posts/queue.txt (post_after | mp4 | caption file | log line); the first run after post_after posts it if still < 24 h old.
 Before each post, check the page's latest post time (the one get-media call, refreshed before later posts): at least 10 min since ANY post. Queue first: post any due line in posts/queue.txt (same as news.md SETUP). Fast exit: first read posts/clips.txt; skip any URL already there (POSTED, DROPPED or SKIPPED).
