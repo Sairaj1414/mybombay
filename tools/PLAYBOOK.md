@@ -79,6 +79,12 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     d) Sound: music ducked under the voice (voice clearly on top), a short hit/whoosh on number reveals and the final question; loudness -16 to -13 LUFS (qc.py).
     e) Voice and music vary run to run (rule 16); the last 1.5 s shows the question plus "Follow for <series>" on screen.
     f) After posting, note in posts/growth.txt which editing change was tried, so it can be compared with views.
+    g) ENGAGEMENT UPGRADE (owner, 2026-12-23 21:00 IST: "We need to upgrade our editing so people can engage more to our page"). Data that night, 27 Reels: comments ~0 on all,
+       avg watch 3-7 s on 15-19 s Reels, the only 1,000+ Reels (Nikam, MC Stan x2, Zepto) opened on a famous face; every place/stock opener stayed at 115-140. So:
+       - 10-15 s hard cap (story.py asserts 15, 16 with a level; qc.py fails > 16 s). 4 beats: hook, what changes for you, one number, poll.
+       - "poll": ["A", "B"] in every non-calm spec: the last beat shows COMMENT 1 = A / 2 = B (one-tap answers instead of "yes or no?"). Options are fair, 1 word each.
+       - The last shot repeats the first one (story.py does this itself) so the replay loops seamlessly.
+       - qc.py prints NOTE no face in frame 0: if a real photo of the person in the story exists, open on it. Choose the story by rule 22b first.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls

@@ -1,0 +1,1 @@
+2026-12-23 EDIT CHANGE (owner 21:00 'upgrade editing for engagement'): from now 10-15 s cap, COMMENT 1/2 poll end card, loop back to first shot, face-in-frame-0 check. Compare comments + avg watch vs 23 Dec baseline (comments ~0, watch 3-7 s, median ~135 views).

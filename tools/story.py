@@ -1,6 +1,8 @@
 """STORY REEL (owner's standard style, playbook rule 20): voiceover + a new real shot every ~1 s + big pop-up words + word-by-word captions.
 Usage: python3 tools/story.py spec.json out.mp4        Example spec: tools/story-example.json
-spec: {"tag": "CIVIC", "music": "alert", "calm": false, "beats": [beat, ...]}      4-6 beats, 12-20 s in total
+spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"], "beats": [beat, ...]}      4-5 beats, 10-15 s in total
+"poll": two 1-word options -> the last beat shows "COMMENT 1 = METRO / 2 = ROAD" (comments were ~0 with yes/no questions); not with calm
+The last shot repeats the first one so the replay loops seamlessly (rewatches add watch time); "loop": false turns it off
 "calm": true for deaths, accidents, crimes with victims: same captions and voice, but slow shots, no punch-in, flash, shake or thumps
 beat: "say":   one spoken sentence (numbers in words or digits; facts only)
       "shots": ["clip.mp4@12.5", "photo.jpg@0.6", ...]  video @ start second, photo @ crop position 0-1; one per ~1 s of speech
@@ -69,10 +71,14 @@ def card(text):
 
 def build(spec, out):
     beats = spec["beats"]; calm = spec.get("calm", False); assert spec["music"] in MOODS, f"music must be one of {list(MOODS)}"
+    if spec.get("poll") and not calm:
+        a, b = spec["poll"]; beats[-1]["cards"] = [["", f"70w:COMMENT|110y:1 = {a}|110y:2 = {b}"]]
+    if spec.get("loop", True) and beats[0]["shots"][0] != beats[-1]["shots"][-1]:
+        beats[-1]["shots"] = beats[-1]["shots"] + beats[0]["shots"][:1]
     tmp = tempfile.mkdtemp()
     words, st = speak([b["say"] for b in beats], tmp)
     T = words[-1][1] + .35; nxt = st[1:] + [T]
-    print(f"length {T:.1f} s, beats at", [round(x, 1) for x in st]); assert T <= 20, "over 20 s: shorten the script"
+    print(f"length {T:.1f} s, beats at", [round(x, 1) for x in st]); assert T <= (16 if any("level" in b for b in beats) else 15), "too long: viewers leave at 3-7 s, keep it 10-15 s (16 with a level)"
     # shots -> frames, with punch-in, flash on each cut and a shake on each beat
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
                             "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", f"{tmp}/base.mp4"], stdin=subprocess.PIPE)

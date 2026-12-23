@@ -10,9 +10,15 @@ lufs = float(lufs[-1]) if lufs else -99  # last match = the summary
 b = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-frames:v", "1", "-vf", "scale=1:1,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout[0]
 print(f"duration {dur:.1f}s | cuts {cuts} ({cuts/dur:.2f}/s) | loudness {lufs:.1f} LUFS | frame0 brightness {b}/255")
 fail = []
-if not 9 <= dur <= 20: fail.append("length must be 9-20 s")
+if not 9 <= dur <= 16.5: fail.append("length must be 9-16 s")
 if cuts / dur < 0.5: fail.append("too static: need a new shot about every 1-2 s (>= 0.5 cuts/s)")
 if not -18 <= lufs <= -11: fail.append("loudness off: aim -16 to -13 LUFS")
 if b < 35: fail.append("first frame too dark")
+# every 1,000+ view Reel opened on a face (Nikam, MC Stan, Salman); place/stock openers stayed ~130
+import cv2
+cap = cv2.VideoCapture(f); _, fr = cap.read()
+fr = cv2.resize(fr, (540, 960)); det = cv2.FaceDetectorYN.create(__file__.replace("qc.py", "models/face_yunet.onnx"), "", (540, 960), 0.8)
+faces = det.detect(fr)[1]  # YuNet (opencv_zoo, MIT); OpenCV 5 dropped the Haar files
+if faces is None or not any(w * h > 50 * 50 for _, _, w, h in faces[:, :4]): print("NOTE no face in frame 0: open on the person in the story if a real photo of them exists")
 print("\n".join("FAIL " + x for x in fail) or "QC OK")
 sys.exit(1 if fail else 0)

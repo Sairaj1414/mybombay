@@ -24,9 +24,9 @@ HOOK: frame 0 already shows the subject doing the thing. Headline on screen by 0
 1. FOOTAGE FIRST: python3 tools/xvideos.py "<English|Marathi keywords>" -> download, make a frame grid, note the best seconds. Older official footage of the same
    subject (same pipeline, station, road) is fine if the caption says "File video". Then real place/person photos (Wikimedia). No stock for story Reels.
    Never pass file footage off as today's event. No other page's watermark or news-channel graphics (an official logo such as BMC's is fine, don't crop it).
-2. SCRIPT, 4-6 short beats, 12-20 s, spoken English, talk to "you". Every line must be in the sources:
+2. SCRIPT, 4 short beats, 10-15 s (rule 23g), spoken English, talk to "you". Every line must be in the sources:
    a) HOOK: the most surprising true fact or number, never a greeting, never "Mumbai news". b) what it means for the viewer. c) the change (before -> now).
-   d) what happens next. e) a fair either/or question that people want to answer; it should lead back into the hook.
+   d) what happens next (drop it if it adds no new fact). e) a fair either/or question with 1-word options -> "poll": ["A", "B"] in the spec (story.py shows COMMENT 1 = A / 2 = B and loops the last shot back to the first).
    Never exaggerate, blame or make a possibility sound certain. Numbers that differ between outlets: "about", range in the caption.
 3. python3 tools/story.py spec.json posts/<date>-reel-<slug>.mp4 (copy tools/story-example.json; pip install edge-tts). One shot per ~1 s, strongest shot first.
    "level" only for levels/percentages. Music by story (rule 16).
