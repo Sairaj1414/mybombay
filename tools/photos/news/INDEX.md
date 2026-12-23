@@ -60,3 +60,4 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - places/vashi-navi-mumbai-2020.jpg: Vashi, Navi Mumbai skyline from a plaza (This Now, CC BY-SA 4.0, Wikimedia Commons, 2020)
 - people/mc-stan-2023.jpg: MC Stan, Commons File:MC_Stan_in_2023.jpg, Bollywood Hungama, CC BY 3.0 (only 273x256, show whole on blurred fill)
 - people/salman-khan-2024.jpg: Salman Khan, Commons File:Salman_Khan_snapped_at_the_Angry_Young_Men_trailer_launch.jpg, Bollywood Hungama, CC BY 3.0 (506x542)
+- places/mumbai-towers-chawls-2016.jpg: high-rise towers above old buildings and a local train, seen from a Mumbai railway station (Nicolas Vigier, CC0, Wikimedia Commons, 2016); places/marine-drive-skyline-2019.jpg: South Mumbai skyline across the bay from Marine Drive (Gkmand127, CC BY-SA 4.0, Wikimedia Commons, 2019). Housing/real estate stories.
