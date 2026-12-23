@@ -34,3 +34,7 @@ HOOK: frame 0 already shows the subject doing the thing. Headline on screen by 0
 6. LOG with the word STORY and the topic: "POSTED STORY <TOPIC>: ..." (topics: see tools/mix.py). EVERY story gets this edit (owner 2026-12-22: "whatever news but we need edit"). Deaths, accidents, sexual crime, victims, religion/caste: same tool with
    "calm": true, music sad/news, plain factual hook, no shock words, no question, no graphic detail.
    A clip whose own sound is the story (speech, rescue) -> reel.py --audio natural, with the strongest 2 s first.
+C) CREATIVE ANIMATED EXPLAINER (owner 2026-12-23: "we need video that is creative and has potential to connect with people and get viral"): when a story passes every check but has NO real clip,
+   make it as an animated explainer instead of a photo slideshow. Load the matching animation skill (map-route for a route/closure/commute, stick-figure or zach-d-films for a "what if / what changes for you" story,
+   graph for one big number, kurzgesagt/vox for a "why" explainer) and keep it 15-30 s with voiceover + 1-3 word captions, the yellow MY BOMBAY tag, and the question at the end.
+   Same rules as everything else: freshness, 2 outlets or a big source, every line in the sources, calm mode for sensitive stories (no cartoons about deaths, crime victims, religion). Real footage (A) still beats this.
