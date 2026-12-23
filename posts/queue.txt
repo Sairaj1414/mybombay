@@ -46,3 +46,5 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # CLAIMED by 14:11 clips run: MMRDA Poshir-Shilar dams STORY ~14:40
 # DONE: 14:11 clips run posted Chebet (14:21) + MMRDA dams (14:33) STORY reels; keep 10+ min gap after 14:33
 # CLAIMED by 15:41 news run: HC Tukaram Mundhe warning to BMC STORY ~15:58
+# DONE: 15:41 news run posted HC Mundhe-BMC STORY (15:48); keep 10+ min gap after 15:48
+# CLAIMED by 15:41 news run: Dawood Musafirkhana HC demolition STORY ~16:08
