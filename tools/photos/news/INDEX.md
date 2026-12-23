@@ -73,3 +73,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - train/15536055.jpg: CR purple local passing old buildings, side view with open doors (Pexels, Rep.)
 - train/28940601.jpg, train/29044909.jpg: local rakes in a yard under overhead wires (Pexels, Rep.)
 - train/41056808.jpg: yellow CSMT-Kalyan local at a platform, front view (Pexels, Rep.)
+- metro/ovaripada-line7.jpg: Ovaripada station, Metro Line 7 viaduct, Dahisar (Commons File:Ovaripada metro station.jpg, Rupturestriker, CC BY-SA 4.0).
+- places/mira-road-towers.jpg: tower blocks in Mira Road (Commons File:Tower blocks in Mira Road.jpg, Sanfy, CC BY-SA 4.0).
