@@ -55,3 +55,5 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # CLAIMED by 17:41 news run: Vaishnaw non-AC auto-door locals roof ventilation STORY ~18:05
 # DONE: 17:41 news run posted auto-door locals STORY (17:48); keep 10+ min gap after 17:48
 # CLAIMED by 18:41 news run: SIM box digital-arrest bust STORY ~19:05 (waiting 2nd outlet); Navi Mumbai water cut cancelled (waiting 2nd outlet)
+# READY (18:41 news run, NOT POSTED, needs a 2nd outlet): posts/2026-12-23-reel-sim-box-digital-arrest.mp4 + .txt caption | CRIME | Mid-Day 18:12 only (Mumbai Police press note 23 Dec) | post once FPJ/HT/TOI/Loksatta/Mumbai Police confirm; stale after ~23:10 IST
+# READY (18:41 news run, NOT POSTED, needs a 2nd outlet): posts/2026-12-23-reel-navi-mumbai-water-cut-cancelled.mp4 + .txt caption | CIVIC | Loksatta 18:26 only | post once FPJ/Mid-Day/NMMC/Lokmat confirm, BEFORE 24 Dec 10:00 IST (useless after)
