@@ -62,9 +62,9 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
        party promos and event speeches are not news. Never invent or stretch a story to fill a topic: a strong story beats the mix.
 
 22. GROWTH MODE (owner, 2026-12-23 "we need to grow aggressive"; data: 33 Reels measured, 5 got 1,000-2,400 views, ~25 got 90-230; 65 followers vs ~9,300 weekly reach). This OVERRIDES the "2 per hour" part of rule 17 and the topic quotas of rule 21 (all checks, sensitive rules and 2-outlet/big-source rules stay):
-    a) VOLUME: 4-6 Reels a day, not 22. A run posts nothing rather than a weak story. Never post a story scoring under 4 on the story.md score.
+    a) VOLUME (owner 2026-12-23: "we need volume so chances of going viral increase"): NO daily cap. Post EVERY story that scores 4+ on the story.md score (10-15 a day is fine), and at least 1 Reel an hour 08:00-23:00 if anything scores 3+. 10+ min gaps stay. Below 3: post nothing. Measure (f) decides next week whether volume or quality is the bottleneck.
     b) PEOPLE FIRST: every top Reel was a named person/brand + clash or reveal (Nikam, MC Stan, Zepto, Balaji, Kamra). Prefer: celebrity/creator/leader vs someone, brand called out, "this hits YOU" money/commute/food, a visible moment on video.
-       Plain notices (water cuts, HC orders, BMC circulars on stock photos) get ~130 views: max 1 a day, and only if it directly hits the viewer.
+       Plain notices (water cuts, HC orders, BMC circulars on stock photos) get ~130 views: max 3 a day, and only if it directly hits the viewer.
     c) HOOK + HOLD: first 1 s shows the person or the moment; the whole Reel 10-15 s so avg watch is ~70%+ (winners held 9.5-10.6 s); say "send this to someone who..." in the voiceover, not only in the caption.
     d) FOLLOW: every Reel ends with a spoken line "Follow for tomorrow's <series>" (daily series "Mumbai in 30 seconds", same opening card). Never post a duplicate: check the page's last 40 captions for the subject before posting (MC Stan went out twice).
     e) FOOTAGE BY ASKING: for a good story with no clip, DM/comment to the original uploader or invite them as a Collab on the Reel (gets their audience); comment from the page on big Mumbai pages' fresh posts. Log each ask in posts/clips.txt.
