@@ -65,3 +65,4 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - places/mahim-dargah-gate-2008.jpg, places/mahim-dargah-gate-close-2008.jpg: Mahim Dargah (Makhdoom Ali Mahimi) gate, 2008 (Commons, Nichalp, CC BY-SA 3.0) - label 'File photo'
 - fair/11407025.jpg (lit Indian mela giant wheel), fair/3287170.jpg, fair/2840896.jpg, fair/977759.jpg: ferris wheels at night (Pexels) - Rep. image
 - garbage/3174347.jpg, garbage/3174348.jpg: landfill seen from above (Pexels) - Rep. image
+- sports/chebet-2022.jpg: Beatrice Chebet, World Champs Oregon 2022 (Commons, Erik van Leeuwen, GFDL 1.2+). sports/tmm2024-elite.jpg, tmm2024-amateur.jpg, tmm2023-worli.jpg: Tata Mumbai Marathon 2023/24 (Commons, CC). Mumbai Marathon / athletics news
