@@ -64,3 +64,4 @@ politics photos: cmo-kumbhlok-1/2/4.jpg | CM Fadnavis at Kumbhlok stall | Photo:
 - places/palm-beach-road-belapur.jpg: Palm Beach Road, Belapur, Navi Mumbai, 2012 (Commons File:Palm Beach Road, Belapur, Navi Mumbai.jpg, Rohini, CC BY-SA 3.0); places/palm-beach-road-nerul.jpg: Palm Beach Road, Nerul (Commons, Raman Patel, CC BY 3.0); places/nmmc-hq.jpg: NMMC headquarters, Belapur, 2014 (Commons File:Navi Mumbai Municipality Corporation.jpeg, KartikMistry, CC BY-SA 3.0)
 - places/mahim-dargah-gate-2008.jpg, places/mahim-dargah-gate-close-2008.jpg: Mahim Dargah (Makhdoom Ali Mahimi) gate, 2008 (Commons, Nichalp, CC BY-SA 3.0) - label 'File photo'
 - fair/11407025.jpg (lit Indian mela giant wheel), fair/3287170.jpg, fair/2840896.jpg, fair/977759.jpg: ferris wheels at night (Pexels) - Rep. image
+- garbage/3174347.jpg, garbage/3174348.jpg: landfill seen from above (Pexels) - Rep. image
