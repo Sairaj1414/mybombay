@@ -58,3 +58,4 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # READY (18:41 news run, NOT POSTED, needs a 2nd outlet): posts/2026-12-23-reel-sim-box-digital-arrest.mp4 + .txt caption | CRIME | Mid-Day 18:12 only (Mumbai Police press note 23 Dec) | post once FPJ/HT/TOI/Loksatta/Mumbai Police confirm; stale after ~23:10 IST
 # READY (18:41 news run, NOT POSTED, needs a 2nd outlet): posts/2026-12-23-reel-navi-mumbai-water-cut-cancelled.mp4 + .txt caption | CIVIC | Loksatta 18:26 only | post once FPJ/Mid-Day/NMMC/Lokmat confirm, BEFORE 24 Dec 10:00 IST (useless after)
 # 19:41 news run: both READY Reels above still single-source at 20:15 IST, not posted; next run recheck first
+# CLAIMED by 20:41 news run (23 Dec): SIM box digital-arrest STORY now (Loksatta 19:40 = 2nd outlet), Metro 9 phase 2 ~21:05
