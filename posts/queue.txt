@@ -51,3 +51,4 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # DONE: 15:41 news run posted HC Mundhe (15:48) + Dawood Musafirkhana (16:05) STORY reels; keep 10+ min gap after 16:05
 # CLAIMED by 16:41 news run: TORII reopens after FDA STORY ~16:58
 # DONE: 16:41 news run posted TORII STORY (~16:47); keep 10+ min gap after 16:47
+# DONE: 16:41 news run posted TORII (16:47) + M-East water cut (17:10) STORY reels; keep 10+ min gap after 17:10
