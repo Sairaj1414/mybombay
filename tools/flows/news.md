@@ -11,7 +11,7 @@ SETUP
 
 1. FIND FRESH STORIES
 - WebSearch mode "extended": "Mumbai news today", "Mumbai BMC today", "Mumbai police today", "Mumbai local train today", "Mumbai traffic today" (put outlet names in the query, e.g. "freepressjournal mid-day"; allowed_domains with mode extended gets PROXY_REJECTED; plain queries return Wikipedia junk). Also WebFetch newsnow.com/us/World/Asia/India/Mumbai (live, best fresh list), freepressjournal.in/mumbai and mid-day.com/mumbai-news (search for them first so the fetch is allowed; FPJ may be a stale cache).
-- START HERE: python3 tools/fresh.py 5 (TOI, Mid-Day, FPJ, IE, HT, Loksatta, Prahaar, TV9: all live, IST times; TOI city stories land 02:30-05:30 IST). For the 2nd outlet search the topic in Marathi.
+- START HERE: python3 tools/hot.py (national/state stories trending in Mumbai) + python3 tools/fresh.py 5 (TOI, Mid-Day, FPJ, IE, HT, Loksatta, Prahaar, TV9: all live, IST times; TOI city stories land 02:30-05:30 IST). For the 2nd outlet search the topic in Marathi.
 - Morning print items (Loksatta URLs with -print-news-, HT 07:4x, Mid-Day 08:xx): first `python3 tools/fresh.py 48 "<marathi|english keyword>"` to find an earlier report; most are yesterday's news.
 - Breaking item on one outlet only: WebSearch it in Marathi once; Lokmat live blog (curl, strip tags, grep) and News18 Marathi often carry it first.
 - One search per run for Mumbai sports news (Mumbai Indians, Wankhede, Mumbai Ranji team): the feeds above show it late.
