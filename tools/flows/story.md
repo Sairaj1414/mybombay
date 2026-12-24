@@ -30,7 +30,7 @@ HOOK: frame 0 already shows the subject doing the thing. Headline on screen by 0
    Never exaggerate, blame or make a possibility sound certain. Numbers that differ between outlets: "about", range in the caption.
 3. python3 tools/story.py spec.json posts/<date>-reel-<slug>.mp4 (copy tools/story-example.json; pip install edge-tts). One shot per ~1 s, strongest shot first.
    "level" only for levels/percentages. Music by story (rule 16).
-4. CHECK: python3 tools/qc.py <mp4> must print QC OK (rule 23), then the .check.jpg grid: text readable, no face covered, shots match the words. Delete it before committing.
+4. CHECK: python3 tools/qc.py <mp4> (add --clip for a style A raw event clip) must print QC OK (rule 23), then the .check.jpg grid: text readable, no face covered, shots match the words. Delete it before committing.
 5. CAPTION: hook fact in CAPS, the question on line 2, 2-4 facts, "Send this to someone who ...", 🎥/📷 credits with "File" where true, Source, hashtags.
 6. LOG with the word STORY and the topic: "POSTED STORY <TOPIC>: ..." (topics: see tools/mix.py). EVERY story gets this edit (owner 2026-12-22: "whatever news but we need edit"). Deaths, accidents, sexual crime, victims, religion/caste: same tool with
    "calm": true, music sad/news, plain factual hook, no shock words, no question, no graphic detail.
