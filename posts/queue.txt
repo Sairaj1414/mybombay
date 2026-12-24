@@ -81,3 +81,4 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # 12:41 news run (24 Dec): nothing posted, claim released. Single-source leads: Kharegaon toll back from Feb (IE 11:54 only for the Feb date; story itself Loksatta 23 Dec + ConstructionWorld May 2026), Sachin at Siddhivinayak (FPJ 12:35 only, small-account photo)
 # 13:41 news run (24 Dec): nothing posted. Leads for next runs: Mumbai vs Hyderabad Vijay Hazare result (today, SPORTS missing-ish); Loksatta 26-29 Dec light rain forecast (WEATHER missing, needs IMD/2nd outlet)
 # CLAIMED by 14:11 clips run (24 Dec): fake Amit Shah PS BJP MLAs extortion STORY ~14:35
+# DONE: 14:11 clips run posted fake Amit Shah PS STORY (14:2x IST); keep 10+ min gap
