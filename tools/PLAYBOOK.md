@@ -86,6 +86,9 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
        - The last shot repeats the first one (story.py does this itself) so the replay loops seamlessly.
        - qc.py prints NOTE no face in frame 0: if a real photo of the person in the story exists, open on it. Choose the story by rule 22b first.
 
+24. MORE VIDEO CLIPS (owner, 2026-12-24 17:0x IST: "Use morely video clips"): prefer stories that have a real video clip (official/original uploader, style A) over photo stories;
+    spend the search effort on footage first (article embeds, official X posts via api.fxtwitter.com/<handle>/status/<id>, outlets' embedded reels). Photo-only Reels only when the story is strong and no clip exists.
+
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
