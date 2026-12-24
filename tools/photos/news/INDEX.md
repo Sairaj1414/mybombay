@@ -83,3 +83,6 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - politics/shiv-sena-ubt-flag.png: Shiv Sena (UBT) flag (456legend, CC BY-SA 4.0, Wikimedia Commons, file "SS(UBT)_flag.png")
 - politics/ameet-satam.png: Ameet Satam, Mumbai BJP chief (Nidhishetty20, CC BY-SA 4.0, Wikimedia Commons, file "Ameet-satam.png", 600 px)
 - politics/mns-flag.jpg: MNS flag (PD-textlogo, Wikimedia Commons, file "Maharashtra_Navnirman_Sena_Official_Flag.jpg")
+- best/Mumbai_BEST_Mini_Feeder_Bus_2020.jpg: BEST mini feeder bus on a Mumbai road (Karthikndr, CC BY-SA 4.0, Wikimedia Commons). BEST/bus stories
+- best/BEST_double_decker_bus_at_CST.jpg: BEST double-decker at CST (Srikar Kashyap, CC BY-SA 3.0, Wikimedia Commons). BEST/bus stories
+- phones/12935064.jpg, phones/12935051.jpg: hands scanning a QR code to pay at a counter, no faces (Pexels). UPI/digital payment stories
