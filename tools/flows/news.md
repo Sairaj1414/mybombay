@@ -18,6 +18,7 @@ SETUP
 - Fastest live check (shell curl, not stored copies): mid-day.com/news-sitemap.xml (grep /mumbai + publication_date), hindustantimes.com/cities/mumbai-news (firstPublishedDate, in UTC: add 5:30), freepressjournal.in/mumbai (datePublished). Do this first; skip searches if nothing is fresh. HT: the headline sits up to ~3000 chars BEFORE each firstPublishedDate. Read article text from the shell too (JSON-LD "articleBody"); web-fetch of sitemap URLs can fail PROVENANCE_REQUIRED.
 - Stock market stories: wait for the 15:30 IST close and use closing figures from 2 outlets; intraday 'lakh crore lost' numbers often halve by the close.
 - Read articles with python3 tools/article.py <url> ... (time, text, embedded reel/X links).
+- TOI page empty from the shell: curl -A "Mozilla/5.0 (Linux; Android 10)" the same URL with articleshow -> amp_articleshow and read "articleBody".
 - Official Instagram photo/carousel posts (rules, notices, schedules): yt-dlp --ignore-no-formats-error -J <post URL>, curl each entry's last thumbnail and read the slides. Facts only, don't reuse their graphics.
 - Open each article; keep it only if its published/updated time is within the last 2 hours IST. No time shown = skip.
 - Nothing < 2 h qualifies -> one GOOD story (big Mumbai impact: court/BMC/railway/airport action affecting many people; not filler) up to 5 h old is allowed (owner rule 2 exception). Log "5 h window". Try this before the backup flow.
