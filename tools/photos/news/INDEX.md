@@ -81,3 +81,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - phones/7821764.jpg, phones/7821763.jpg: laptop showing a phishing-style email, no faces (Pexels). Data leaks, scam emails.
 - bollywood/sunny-leone-2022-1/2/3.jpg: Sunny Leone at Ginna press meet, 8 Sep 2022, Verghese TK, CC BY-SA 4.0 (Commons)
 - politics/shiv-sena-ubt-flag.png: Shiv Sena (UBT) flag (456legend, CC BY-SA 4.0, Wikimedia Commons, file "SS(UBT)_flag.png")
+- politics/ameet-satam.png: Ameet Satam, Mumbai BJP chief (Nidhishetty20, CC BY-SA 4.0, Wikimedia Commons, file "Ameet-satam.png", 600 px)
+- politics/mns-flag.jpg: MNS flag (PD-textlogo, Wikimedia Commons, file "Maharashtra_Navnirman_Sena_Official_Flag.jpg")
