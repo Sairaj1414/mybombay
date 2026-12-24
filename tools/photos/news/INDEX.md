@@ -80,3 +80,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - shopping/ikea-hyderabad.jpg: IKEA Hyderabad store at dusk (Nikhil B, Wikimedia Commons, CC BY 3.0). IKEA India stories.
 - phones/7821764.jpg, phones/7821763.jpg: laptop showing a phishing-style email, no faces (Pexels). Data leaks, scam emails.
 - bollywood/sunny-leone-2022-1/2/3.jpg: Sunny Leone at Ginna press meet, 8 Sep 2022, Verghese TK, CC BY-SA 4.0 (Commons)
+- politics/shiv-sena-ubt-flag.png: Shiv Sena (UBT) flag (456legend, CC BY-SA 4.0, Wikimedia Commons, file "SS(UBT)_flag.png")
