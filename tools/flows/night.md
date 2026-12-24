@@ -14,7 +14,7 @@ so the 2-hour freshness rule does not apply to it. No new stories, no new facts.
   Insights missing for a post -> rank it by judgement. Never put a death/tragedy story after a light one that's
   directly next to it in a joking way. Max 9 stories (carousel limit is 10 items incl. cover).
 - MEASURE first (PLAYBOOK rule 22f), even when the summary is skipped: the get-media call above already lists today's Reels -> one bulk insights call (views, shares, ig_reels_avg_watch_time) + get_user_info followers -> one GROWTH line in posts/growth.txt.
-- Fewer than 2 stories -> post nothing, report why, stop. Since rule 17 the page posts almost only Reels, so most days end here: still append a SKIPPED night line to posts/news-log.txt so the owner can see it ran.
+- Fewer than 2 stories -> post nothing, report why, stop. (Reels under ~1 h old show 0 views in insights: leave them out of the GROWTH top/median.) Since rule 17 the page posts almost only Reels, so most days end here: still append a SKIPPED night line to posts/news-log.txt so the owner can see it ran.
 
 2. SLIDES
 - For each kept post, use the exact card that was posted: posts/<date>-*.jpg (the log line's file if listed,
