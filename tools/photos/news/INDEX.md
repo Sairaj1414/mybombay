@@ -75,3 +75,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - train/41056808.jpg: yellow CSMT-Kalyan local at a platform, front view (Pexels, Rep.)
 - metro/ovaripada-line7.jpg: Ovaripada station, Metro Line 7 viaduct, Dahisar (Commons File:Ovaripada metro station.jpg, Rupturestriker, CC BY-SA 4.0).
 - places/mira-road-towers.jpg: tower blocks in Mira Road (Commons File:Tower blocks in Mira Road.jpg, Sanfy, CC BY-SA 4.0).
+- airport/air-india-787-8-vt-anj.jpg: Air India 787-8 on approach, Heathrow 2014 (Commons File:VT-ANJ_Boeing_788_Air_India_(13886637492).jpg, Aeroprints.com, CC BY-SA 3.0); airport/air-india-meal-787.jpg: Air India economy meal tray (Commons 29-APR-2023 AI154, Simply Aviation, CC BY-SA 4.0). File:Air_India_B789.jpg (Sanil Nath, CC BY 4.0) has his name watermarked bottom-left: not used.
+- politics/donald-trump-2025.jpg: Donald Trump official presidential portrait 2025 (White House, PD-USGov-POTUS)
