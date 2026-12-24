@@ -68,4 +68,4 @@ POSTED https://www.instagram.com/reel/DhEtinnhLaR/ | 2026-12-18 08:40 | posts/20
 # DONE: 07:41 news run posted Trump/Air India 787-9 STORY (07:49); keep 10+ min gap
 # DONE: morning run posted MORNING REEL (07:58 IST); keep 10+ min gap
 # DONE: 08:11 clips run posted Balaji accused shot STORY; keep 10+ min gap
-# CLAIMED by 08:41 news run (24 Dec): SRK 'King' first show Gaiety Galaxy fan clip REEL ~08:58
+# DONE: 08:41 news run posted King first-show REEL (08:48); keep 10+ min gap
