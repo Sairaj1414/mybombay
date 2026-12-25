@@ -86,3 +86,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - best/Mumbai_BEST_Mini_Feeder_Bus_2020.jpg: BEST mini feeder bus on a Mumbai road (Karthikndr, CC BY-SA 4.0, Wikimedia Commons). BEST/bus stories
 - best/BEST_double_decker_bus_at_CST.jpg: BEST double-decker at CST (Srikar Kashyap, CC BY-SA 3.0, Wikimedia Commons). BEST/bus stories
 - phones/12935064.jpg, phones/12935051.jpg: hands scanning a QR code to pay at a counter, no faces (Pexels). UPI/digital payment stories
+- metro/line1-rake-andheri.jpg: Metro Line 1 rake at Andheri (Commons File:Mumbai_Line_1_metro_rake.jpg, Aswin Krishna Poyil, CC BY-SA 4.0).
+- metro/line1-inside.jpg: Metro Line 1 rake interior (Commons File:Mumbai_Metro_Inside.jpg, Trinidade, CC BY-SA 4.0).
