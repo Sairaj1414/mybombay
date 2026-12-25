@@ -88,3 +88,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - phones/12935064.jpg, phones/12935051.jpg: hands scanning a QR code to pay at a counter, no faces (Pexels). UPI/digital payment stories
 - metro/line1-rake-andheri.jpg: Metro Line 1 rake at Andheri (Commons File:Mumbai_Line_1_metro_rake.jpg, Aswin Krishna Poyil, CC BY-SA 4.0).
 - metro/line1-inside.jpg: Metro Line 1 rake interior (Commons File:Mumbai_Metro_Inside.jpg, Trinidade, CC BY-SA 4.0).
+- cricket/20652481.jpg (bat+stumps), 30401064.jpg (hand holding ball), 37246066.jpg (ball on grass), 5519470.jpg (ball, dark): Pexels, Rep. images for cricket stories; no faces, never presented as a named player.
