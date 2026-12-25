@@ -89,6 +89,8 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 24. MORE VIDEO CLIPS (owner, 2026-12-24 17:0x IST: "Use morely video clips"): prefer stories that have a real video clip (official/original uploader, style A) over photo stories;
     spend the search effort on footage first (article embeds, official X posts via api.fxtwitter.com/<handle>/status/<id>, outlets' embedded reels). Photo-only Reels only when the story is strong and no clip exists.
 
+25. RAW CLIPS MORE (owner, 2026-12-25: "Try to use raw video clips more"): when a real clip of the event exists, make it story.md style A (raw, own sound, one fixed headline, reel.py --audio natural, no AI voice or effects) rather than a story.py edit. Spend search effort on clips first (rule 24); a clip with a passing check outranks a photo story of the same score.
+
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.
