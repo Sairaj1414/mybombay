@@ -154,11 +154,11 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
         inputs += ["-i", f"{tmp}/v.mp3"]
         ins.append(f"[{mi + 1}:a]adelay=300:all=1,volume=1.6[vo]"); labels += "[vo]"
     n = labels.count("[")
-    v += ";" + ";".join(ins) + f";{labels}amix=inputs={n}:duration=longest:normalize=0,atrim=0:{end},alimiter=limit=0.9[mx]"
+    v += ";" + ";".join(ins) + f";{labels}amix=inputs={n}:duration=longest:normalize=0,atrim=0:{end},loudnorm=I=-15:TP=-1.5[mx]"
     v += f";[mx]afade=t=out:st={end - 1}:d=1[a]"; amap = "[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", v, "-map", "[o]", "-map", amap,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
+                    "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
 
 
 if __name__ == "__main__":

@@ -91,6 +91,19 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 
 25. RAW CLIPS MORE (owner, 2026-12-25: "Try to use raw video clips more"): when a real clip of the event exists, make it story.md style A (raw, own sound, one fixed headline, reel.py --audio natural, no AI voice or effects) rather than a story.py edit. Spend search effort on clips first (rule 24); a clip with a passing check outranks a photo story of the same score.
 
+26. ONE STRONG REEL EVERY 2 HOURS (owner, 2026-12-26: "just one reel for every 2 hr just for this week with best news that is shareable"; "strongest and if possible with real voice, 20 to 30 sec video no problem"; "prioritize original voice most of the time").
+    Valid 26 Dec 2026 to 1 Jan 2027 IST, then this rule ends. While valid it OVERRIDES the volume parts of rules 17 and 22a, the speed order of rule 19, the 2-5 h limit of rule 2 and the 10-15 s length of rule 23:
+    a) ONE Reel per run, nothing else: no cards, carousels, weather or morning posts. Compare at least 5 candidates and post only the best one.
+    b) FRESHNESS: first report less than 12 h old and not already on the page (a real new development in a covered story is fine, say what is new).
+    c) ORIGINAL VOICE FIRST, aim for most Reels of the day: a clip where the real person or event is heard in its own sound. Spend most of the search time on this. tools/xvideos.py has been returning nothing since 24 Dec, so go
+       through the articles: grep every candidate's page (all outlets that carry it) for embedded instagram.com/reel and x.com/.../status links, then yt-dlp by URL. Best uploaders: the person's own account, police/BMC/railway/CMO, eyewitnesses.
+       An original-voice clip beats a voiceover story of equal or 1 point higher score. Make it with reel.py --audio natural, 20-30 s, strongest sentence in the first 2 s, --subs if not English (read them; wrong line -> rerun without).
+       Quote in context: never cut a sentence so it changes what the person meant.
+    d) Only when no usable clip exists: story.py with its AI voiceover, 20-30 s only if every beat adds a new fact, otherwise shorter. Never clone or imitate a real person's voice, never present AI voice as theirs.
+    e) PICK by: would someone send this to a friend? Named person in a clash or reveal > something visible on video > hits the viewer's money, commute or food. Score 4+ only (story.md).
+    f) All fact, 2-outlet/big-source, sensitive, licence, watermark and duplicate checks stay. Nothing passes -> post nothing; never stretch a story to fill a slot. Attack/protest details (stones, coconuts...) must match in both outlets.
+    g) END with one reason to share or follow that fits the story. In every log line write VOICE=original or VOICE=ai. The last run of the day writes the GROWTH line (rule 22f) with both groups' views.
+
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
   (create, publish, permalink, duplicate check). On "tier_daily_limit_reached": stop at once, report once, no retries.

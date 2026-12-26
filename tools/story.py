@@ -1,6 +1,6 @@
 """STORY REEL (owner's standard style, playbook rule 20): voiceover + a new real shot every ~1 s + big pop-up words + word-by-word captions.
 Usage: python3 tools/story.py spec.json out.mp4        Example spec: tools/story-example.json
-spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"], "beats": [beat, ...]}      4-5 beats, 10-15 s in total
+spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"], "beats": [beat, ...]}      beats and length: playbook rules 23 and 26, 30 s cap
 "poll": two 1-word options -> the last beat shows "COMMENT 1 = METRO / 2 = ROAD" (comments were ~0 with yes/no questions); not with calm
 The last shot repeats the first one so the replay loops seamlessly (rewatches add watch time); "loop": false turns it off
 "calm": true for deaths, accidents, crimes with victims: same captions and voice, but slow shots, no punch-in, flash, shake or thumps
@@ -31,7 +31,7 @@ def speak(says, tmp):
     """One take for a natural flow, long pauses closed. Returns words (start, end, text) and the start time of each beat."""
     words = []
     async def go():
-        c = edge_tts.Communicate(" ".join(says), "en-IN-NeerjaExpressiveNeural", rate="+20%", boundary="WordBoundary")
+        c = edge_tts.Communicate(" ".join(says), "en-IN-NeerjaExpressiveNeural", rate="+6%", boundary="WordBoundary")
         with open(f"{tmp}/v.mp3", "wb") as f:
             async for x in c.stream():
                 if x["type"] == "audio":
@@ -78,7 +78,7 @@ def build(spec, out):
     tmp = tempfile.mkdtemp()
     words, st = speak([b["say"] for b in beats], tmp)
     T = words[-1][1] + .35; nxt = st[1:] + [T]
-    print(f"length {T:.1f} s, beats at", [round(x, 1) for x in st]); assert T <= (16 if any("level" in b for b in beats) else 15), "too long: viewers leave at 3-7 s, keep it 10-15 s (16 with a level)"
+    print(f"length {T:.1f} s, beats at", [round(x, 1) for x in st]); assert T <= 30, "too long: 30 s is the cap (length to aim for: playbook rules 23 and 26)"
     # shots -> frames, with punch-in, flash on each cut and a shake on each beat
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
                             "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", f"{tmp}/base.mp4"], stdin=subprocess.PIPE)

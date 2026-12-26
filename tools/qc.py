@@ -11,7 +11,7 @@ lufs = float(lufs[-1]) if lufs else -99  # last match = the summary
 b = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-frames:v", "1", "-vf", "scale=1:1,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout[0]
 print(f"duration {dur:.1f}s | cuts {cuts} ({cuts/dur:.2f}/s) | loudness {lufs:.1f} LUFS | frame0 brightness {b}/255")
 fail = []
-if not 9 <= dur <= 16.5: fail.append("length must be 9-16 s")
+if not 9 <= dur <= 30.5: fail.append("length must be 9-30 s")
 if cuts / dur < 0.5 and not raw: fail.append("too static: need a new shot about every 1-2 s (>= 0.5 cuts/s)")
 if not -18 <= lufs <= -11: fail.append("loudness off: aim -16 to -13 LUFS")
 if b < 35: fail.append("first frame too dark")
