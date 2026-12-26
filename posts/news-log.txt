@@ -325,3 +325,10 @@
 2026-12-26 | SKIPPED 4 Court calls arrest of 5 MNS workers illegal (FPJ 12:11) = Lokmat/mahaenews 25 Dec 19:00, >12 h VOICE=none
 2026-12-26 | SKIPPED 5 Bhayandar rat on idli batter (Loksatta 10:57 still only outlet, clip not found again) VOICE=none
 2026-12-26 | SKIPPED 3 Mumbai Police firecracker/lantern orders (TV9 11:47, FPJ 25 Dec 23:22) yearly notice; 3 WR Kavach 4.0 Mumbai Central-Virar (FPJ 11:21 corporate item); 3 digital arrest Rs 8.2 lakh Vile Parle (FPJ only) VOICE=none
+2026-12-26 | POSTED STORY ENTERTAINMENT: SRK's King to be recut 2 days after release, director Siddharth Anand removes 'a certain sequence' after legal notice (5) VOICE=ai, 29.7 s https://www.instagram.com/reel/DhaG3x4TbTb/ | FPJ 14:46 + TOI 14:55 + IE 15:14 + Sacnilk 14:35 | fan clip @vlp1994 (24 Dec, Gaiety Galaxy) + Commons SRK/Siddharth Anand + film-cut.html scenes | posts/2026-12-26-reel-srk-king-recut.mp4
+2026-12-26 | SKIPPED 5 Fake housemaid held, society thefts, Kandivali (Mid-Day 07:34 only, EN + Marathi search found no 2nd outlet) VOICE=none
+2026-12-26 | SKIPPED 4 Elphinstone Bridge 74 stones replica (IE 07:00; FPJ 13:38 quotes IE = rewrite, not a 2nd source) VOICE=none
+2026-12-26 | SKIPPED 4 MNS Avinash Jadhav 'have three children first' jibe at BJP (Loksatta 15:28, TV9 13:18) abusive speech + threats, MNS-BJP already 4+ Reels, no own clip VOICE=none
+2026-12-26 | SKIPPED 3 Aaditya Thackeray on CISF housing move (Mid-Day 13:34, own X post is photos only) VOICE=none
+2026-12-26 | SKIPPED 3 BMC manhole cages Rs 2 crore (IE 08:00 only, a tender step) VOICE=none
+2026-12-26 | SKIPPED Woman's complaint about IndiGo boarding at Mumbai airport (Mid-Day 08:24 only, sensitive, event 19 Dec) VOICE=none
