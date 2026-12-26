@@ -90,3 +90,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - metro/line1-inside.jpg: Metro Line 1 rake interior (Commons File:Mumbai_Metro_Inside.jpg, Trinidade, CC BY-SA 4.0).
 - cricket/20652481.jpg (bat+stumps), 30401064.jpg (hand holding ball), 37246066.jpg (ball on grass), 5519470.jpg (ball, dark): Pexels, Rep. images for cricket stories; no faces, never presented as a named player.
 - places/shivaji-park-statue.jpg: Chhatrapati Shivaji Maharaj statue, Shivaji Park, Dadar (Commons File:Shivaji's_statue,_Shivaji_Park,_Mumbai_02.jpg, Pratishkhedekar, CC BY-SA 4.0, 1920 px)
+- bollywood/shah-rukh-khan-2018.jpg: Shah Rukh Khan, Commons File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg, Bollywood Hungama, CC BY 3.0 (369x529, place on extended backdrop)
+- bollywood/siddharth-anand-2022.jpg: director Siddharth Anand on set, Commons File:Sid_Anand_on_set.jpg, SanchiB16, CC BY 4.0 (1066x1600)

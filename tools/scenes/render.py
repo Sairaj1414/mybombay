@@ -1,11 +1,12 @@
 """Render the code-drawn scenes to /tmp/w/<scene>.mp4 (mkdir -p /tmp/w): python3 tools/scenes/render.py [scene ...]"""
 import subprocess,sys
 from concurrent.futures import ProcessPoolExecutor
-D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3)
+D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2)
+PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut')
 def f(n):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page(viewport=dict(width=1080,height=1920));g.goto('file:///home/claude/mybombay/tools/scenes/bribe-trap.html')
+        b=p.chromium.launch();g=b.new_page(viewport=dict(width=1080,height=1920));g.goto(f'file:///home/claude/mybombay/tools/scenes/{PAGE.get(n,"bribe-trap")}.html')
         x=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-r','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',f'/tmp/w/{n}.mp4'],stdin=subprocess.PIPE)
         for i in range(int(D[n]*30)):
             g.evaluate(f'go("{n}",{i/30})');x.stdin.write(g.screenshot(type='jpeg',quality=94))
