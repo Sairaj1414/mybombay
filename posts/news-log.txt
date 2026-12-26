@@ -339,3 +339,9 @@
 2026-12-26 | SKIPPED 3 34,281 police homes redevelopment (Loksatta 17:29 only, not opened, no clip) VOICE=none
 2026-12-26 | SKIPPED 3 HC allows Cidco to fell 1,139 mangroves, Kharghar-Belapur road (TOI 15:46, not opened, no clip) VOICE=none
 2026-12-26 | SKIPPED 3 Uddhav corporators' meeting at Matoshree (TV9 14:37, Loksatta 17:12) split talk, no own clip VOICE=none
+2026-12-26 | POSTED REEL POLITICS: Anupam Kher's mother on the Youth Congress protest (his video, 25 Dec 20:39), new today: Mumbai Congress garlands the protesters (X 16:59) (5) VOICE=original, 29.3 s https://www.instagram.com/reel/DhalnlhyPyB/ | IANS 09:11 + HT 24 Dec + Pioneer/PTI 25 Dec + OdishaTV 19:18 | both sides shown | posts/2026-12-26-reel-kher-mother-congress.mp4
+2026-12-26 | SKIPPED 4 BMC cuts illegal water lines at 6 car-wash centres, Ambujwadi Malad (Mid-Day 18:33, Prahaar 17:32, @mybmc X 2136797068480201177 17:41 with 4 real event photos) = next best, ready for story.py VOICE=none
+2026-12-26 | SKIPPED 4 Dadar Raja Shivaji Vidyalaya statue moved / Modi screen row (Loksatta 18:39, TV9, Navakal) first reported Saamana 23 Dec, outlets differ on when it was moved, inflammatory VOICE=none
+2026-12-26 | SKIPPED 4 Genelia Deshmukh clarifies feminism remark (IE 18:20, IANS 18:53) no Mumbai angle (rule 12), statement is a text Story, no clip VOICE=none
+2026-12-26 | SKIPPED 3 Thane Kapurbawdi mall site clash (Loksatta 17:38, FPJ 19:01) outlets differ on the cause, no clip VOICE=none
+2026-12-26 | SKIPPED 3 Bhayandar West crematorium 5-6 h waits (FPJ 18:09 only, deaths) VOICE=none
