@@ -319,3 +319,9 @@
 2026-12-26 | SKIPPED 4 Japani Ajoba, Dahisar, 68 (Mid-Day 08:15; first profiled 14 Dec, no reel URL reachable) VOICE=none
 2026-12-26 | SKIPPED 4 BEST driver hit with fire extinguisher, Goregaon (FPJ 23:42 only, event 22 Dec, no clip) VOICE=none
 2026-12-26 | SKIPPED Raj Thackeray Shivaji Park walk (Mid-Day 10:59) = already posted 25 Dec VOICE=none
+2026-12-26 | POSTED STORY CRIME: Dombivli Tilak Nagar constable + API held in ACB bribe trap, Rs 2 lakh demand -> Rs 25,000 (4) VOICE=ai, 29.0 s https://www.instagram.com/reel/DhZ6ARiBtHj/ | https://www.mid-day.com/mumbai/mumbai-crime-news/article/dombivli-cop-assistant-police-inspector-arrested-for-allegedly-demanding-rs-2-lakh-bribe-23665635 https://www.loksatta.com/thane/dombivli-tilak-nagar-police-acb-bribe-trap-ssb-93-6348081/ https://pudhari.news/maharashtra/mumbai/dombivli-tilak-nagar-police-constable-bribery-case-two-lakh-rupees-acb-action-sb97 | 12:24 / 12:12 / 11:25 | code-drawn illustrations | posts/2026-12-26-reel-dombivli-cop-bribe.mp4
+2026-12-26 | SKIPPED 5 MLA Santosh Bangar 'money comes from here and there' (Pudhari 05:58, TV9 09:55; Nanded event) only footage found is TV9's own YouTube, channel logo; quote also needs his 'not looting' context VOICE=none
+2026-12-26 | SKIPPED 5 Ganesh Naik: builders pay officials for water, Navi Mumbai (HT 07:43) = Loksatta 25 Dec 08:41, >12 h VOICE=none
+2026-12-26 | SKIPPED 4 Court calls arrest of 5 MNS workers illegal (FPJ 12:11) = Lokmat/mahaenews 25 Dec 19:00, >12 h VOICE=none
+2026-12-26 | SKIPPED 5 Bhayandar rat on idli batter (Loksatta 10:57 still only outlet, clip not found again) VOICE=none
+2026-12-26 | SKIPPED 3 Mumbai Police firecracker/lantern orders (TV9 11:47, FPJ 25 Dec 23:22) yearly notice; 3 WR Kavach 4.0 Mumbai Central-Virar (FPJ 11:21 corporate item); 3 digital arrest Rs 8.2 lakh Vile Parle (FPJ only) VOICE=none
