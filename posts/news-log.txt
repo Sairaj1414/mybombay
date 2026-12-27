@@ -370,3 +370,9 @@
 2026-12-27 | SKIPPED 3 Crawford Market shopkeepers oppose fish sellers' relocation (HT 07:32 only) no clip VOICE=none
 2026-12-27 | SKIPPED 3 Prithviraj Chavan answers Anupam Kher (Loksatta 10:44) only an ANI clip, POLITICS again VOICE=none
 2026-12-27 | SKIPPED 3 Pune Kalyani Nagar pub firing (TV9 06:59) accused is a minor, violence VOICE=none
+2026-12-27 | POSTED CLIP SPORTS: Crowd stops Virat Kohli's car on Karnataka trip, kids inside; his own video and written words (5) VOICE=original, 18.6 s https://www.instagram.com/reel/DhcegsctnPD/ | Kohli X 12:02, FPJ 12:16, IE 12:43 | posts/2026-12-27-reel-kohli-car-mobbed.mp4
+2026-12-27 | SKIPPED 4 Actor Sankarshan Karhade visits 101-year-old fan in Pune (Loksatta 13:07) own clip exists, Marathi speech could not be transcribed reliably for subtitles VOICE=original
+2026-12-27 | SKIPPED 4 12 public holidays of 2027 fall on Sat/Sun (Loksatta 13:18 only) needs a 2nd source for the dates VOICE=none
+2026-12-27 | SKIPPED 3 Genelia Deshmukh answers 'not a feminist' trolling, Arpita Khan backs her (TV9 10:17, Mid-Day 13:14) text posts only, no clip VOICE=none
+2026-12-27 | SKIPPED 3 SUV crash, Lokhandwala Back Road (FPJ 12:56 only) injured woman, cause unknown, clip from a residents' group not opened VOICE=none
+2026-12-27 | SKIPPED 2 Khar East stabbing, 1 dead (HT 07:46, Loksatta 12:59) violence, not shareable VOICE=none

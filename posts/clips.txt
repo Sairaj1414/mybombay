@@ -202,3 +202,5 @@
 2026-12-27 | bom-heist-satpute | https://x.com/fpjindia/status/2134587607694856368 | @fpjindia | SKIPPED FPJ logo and caption burned in; story POSTED with VOICE=ai https://www.instagram.com/reel/DhcQUT3O5fc/
 2026-12-27 | kings-circle-truck | https://x.com/fpjindia/status/2135291312471695618 | @fpjindia | SKIPPED 4 FPJ logo and caption burned in, no clean version found VOICE=original
 2026-12-27 | salman-galaxy-police-2 | https://x.com/ANI/status/2137012369373163600 | @ANI | SKIPPED agency clip, not opened, Salman 61 already posted VOICE=original
+2026-12-27 | kohli-car-mobbed | https://x.com/imVkohli/status/2137074143153836140 | @imVkohli | POSTED 5 VOICE=original https://www.instagram.com/reel/DhcegsctnPD/
+2026-12-27 | karhade-101-aaji | https://www.instagram.com/reel/DhcIxLno4UA | @sankarshankarhade | SKIPPED 4 good news, clean own clip, but Whisper turbo gave nonsense for the Marathi (no safe subtitles) VOICE=original
