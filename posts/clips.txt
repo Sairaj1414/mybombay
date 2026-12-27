@@ -194,3 +194,7 @@
 2026-12-26 | captain-smit-pm-call | https://x.com/PIB_India/status/2105914487161368777 | @PIB_India (2 Oct 2026, file video) | POSTED 5 VOICE=original https://www.instagram.com/reel/Dhazq5Nh_Bc/
 2026-12-26 | captain-smit-varsha | https://x.com/PTI_News/status/2136832611045790075 | @PTI_News | SKIPPED PTI logo burned in, no audible speech (also ANI 2136830812226253243)
 2026-12-26 | jayant-patil-congress | https://x.com/Jayant_R_Patil/status/2136785186264371274 | @Jayant_R_Patil | SKIPPED 4 VOICE=original second Congress Reel in a row; best part 5:30-6:58 of the 10:34 broadcast
+2026-12-27 | salman-61 | https://x.com/BeingSalmanKhan/status/2035357092954144977 + https://www.instagram.com/reel/DH3ReFHI7r_ | @BeingSalmanKhan (Eid 2026 and Eid 2025, file video) | POSTED 5 VOICE=ai https://www.instagram.com/reel/Dhb3gx6z6ye/ (own sound is a film song, replaced)
+2026-12-27 | salman-galaxy-1am-crowd | https://x.com/Being_Nehu12/status/2136904495137431575 | @Being_Nehu12 (Delhi) | SKIPPED good Hindi eyewitness narration, but a repost by a fan account, original uploader not found VOICE=original
+2026-12-27 | salman-galaxy-police | https://x.com/ANI/status/2136919142909493442 | @ANI | SKIPPED ANI logo burned in VOICE=original
+2026-12-27 | vishal-dadlani-idol | https://www.instagram.com/p/DhZwXK4uulk | Vishal Dadlani | SKIPPED 3 text post, no video VOICE=none
