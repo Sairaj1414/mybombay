@@ -357,3 +357,10 @@
 2026-12-27 | SKIPPED 3 Rare Baikal Teal at Virar wetland (FPJ 02:45 only) VOICE=none
 2026-12-27 | SKIPPED 3 Actress Sujata Mehta marries at 67 (Loksatta 20:48, TV9 20:14) wedding was 23 Dec, relationship story, no clip VOICE=none
 2026-12-27 | SKIPPED 3 Toll possible on Versova-Bhayandar coastal road (FPJ 22:44 only) a study, not a decision VOICE=none
+2026-12-27 | POSTED STORY POLITICS: CM Fadnavis pulls up Nandurbar police chief in public over helipad crowd (4) VOICE=ai, 24.7 s https://www.instagram.com/reel/DhcCuN6AQ-0/ | TV9 26 Dec 23:45 + PTI Bhasha via IBC24 00:29 | posts/2026-12-27-reel-cm-helipad-queue.mp4
+2026-12-27 | SKIPPED 5 Ponzi accused caught by police decoy investors, Govandi (UNI 26 Dec 19:24, Mid-Day 19:40, FPJ 21:29, HT 07:39, TOI 08:16) first report over 12 h old VOICE=none
+2026-12-27 | SKIPPED 4 Dadar school Shivaji statue moved, PM Modi screen (TV9 26 Dec 13:51, Mid-Day 07:31) first report over 12 h old, nothing new VOICE=none
+2026-12-27 | SKIPPED 4 Rs 1.79 cr taken from dead man's PPF (TOI 08:25; case was in FPJ earlier) no 2nd outlet for the arrests VOICE=none
+2026-12-27 | SKIPPED 4 VN Desai Hospital in-patient services shut 3 months from 2 Jan (HT 07:43 only) only clip is from Nov 2025 VOICE=none
+2026-12-27 | SKIPPED 3 Virar man stands still 90 minutes (TV9 09:20 only) cause unknown, possibly ill, private person VOICE=none
+2026-12-27 | SKIPPED 3 Congress chief Sapkal asks CM about having three children (TV9 09:35, X text 26 Dec 21:45) text post, religion-population row VOICE=none

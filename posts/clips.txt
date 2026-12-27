@@ -198,3 +198,4 @@
 2026-12-27 | salman-galaxy-1am-crowd | https://x.com/Being_Nehu12/status/2136904495137431575 | @Being_Nehu12 (Delhi) | SKIPPED good Hindi eyewitness narration, but a repost by a fan account, original uploader not found VOICE=original
 2026-12-27 | salman-galaxy-police | https://x.com/ANI/status/2136919142909493442 | @ANI | SKIPPED ANI logo burned in VOICE=original
 2026-12-27 | vishal-dadlani-idol | https://www.instagram.com/p/DhZwXK4uulk | Vishal Dadlani | SKIPPED 3 text post, no video VOICE=none
+2026-12-27 | reel-run-09:31 (rule 26) | - | - | POSTED 4 VOICE=ai https://www.instagram.com/reel/DhcCuN6AQ-0/; no original-voice clip: xvideos.py all handles dead, embeds of ~1,000 fresh article URLs scanned, only agency-logo or non-Mumbai clips; none of the helipad moment found
