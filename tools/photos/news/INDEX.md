@@ -92,3 +92,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - places/shivaji-park-statue.jpg: Chhatrapati Shivaji Maharaj statue, Shivaji Park, Dadar (Commons File:Shivaji's_statue,_Shivaji_Park,_Mumbai_02.jpg, Pratishkhedekar, CC BY-SA 4.0, 1920 px)
 - bollywood/shah-rukh-khan-2018.jpg: Shah Rukh Khan, Commons File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg, Bollywood Hungama, CC BY 3.0 (369x529, place on extended backdrop)
 - bollywood/siddharth-anand-2022.jpg: director Siddharth Anand on set, Commons File:Sid_Anand_on_set.jpg, SanchiB16, CC BY 4.0 (1066x1600)
+- cricket/vaibhav-sooryavanshi.jpg: Vaibhav Sooryavanshi, May 2025, Prime Minister's Office / PIB, GODL-India (Commons: Vaibhav_Suryavanshi_meets_PM_Modi.jpg, cropped, enlarged from 331 px: use it small, in a frame).

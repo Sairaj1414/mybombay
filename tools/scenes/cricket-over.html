@@ -1,0 +1,29 @@
+<body style="margin:0;background:#000"><svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" font-family="Inter" font-weight=900></svg><script>
+// cricket over told ball by ball, seen from above: b0 empty field, bN = ball N of BALLS (left-hander at the top end); face (photo card), bat (bat meets ball), balls (who faced how many)
+const E=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},R=i=>{let x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)};
+const FACE='../photos/news/cricket/vaibhav-sooryavanshi.jpg',CX=540,CY=620;
+// [angle in degrees (0 = right, 90 = down), kind]: edit per over
+const BALLS=[null,[0,'miss'],[0,'wide'],[232,'6'],[222,'6'],[196,'4'],[140,'dot'],[205,'4'],[180,'6'],[82,'4']];
+const night=t=>`<defs><radialGradient id=g cx=.5 cy=.3><stop offset=0 stop-color="#1d4a86"/><stop offset=1 stop-color="#060d1e"/></radialGradient></defs><rect width=1080 height=1920 fill="url(#g)"/>${[130,950].map((x,k)=>`<path d="M${x} 330L${540+(k?-1:1)*(120+40*Math.sin(t*2+k))} 1500L${540+(k?-1:1)*(480+40*Math.sin(t*2+k))} 1500Z" fill="#cfe6ff" opacity=.09 />`).join('')}`;
+const red=(x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><circle r=${r} fill="#d3202c"/><circle cx=${-r*.3} cy=${-r*.3} r=${r*.45} fill="#ff6a5e" opacity=.6 /><path d="M${-r*.25} ${-r*.95}Q${r*.35} 0 ${-r*.25} ${r*.95}" stroke="#fff" stroke-width=${r*.1} fill="none" stroke-dasharray="${r*.14} ${r*.1}"/></g>`;
+const field=`<rect width=1080 height=1920 fill="#0a1428"/>${[...Array(420)].map((_,i)=>{let a=i*2.4,d=505+R(i)*330;return `<circle cx=${CX+Math.cos(a)*d} cy=${CY+Math.sin(a)*d} r=7 fill="${['#2f7fe0','#ff9a3c','#f2f2f2','#25508f'][i%4]}" opacity=.75 />`}).join('')}<circle cx=${CX} cy=${CY} r=480 fill="#2f8f3e"/>${[0,1,2,3].map(i=>`<circle cx=${CX} cy=${CY} r=${420-i*110} fill="${i%2?'#2f8f3e':'#379c48'}"/>`).join('')}<circle cx=${CX} cy=${CY} r=440 fill="none" stroke="#fff" stroke-width=9 /><circle cx=${CX} cy=${CY} r=225 fill="none" stroke="#fff" stroke-width=4 stroke-dasharray="14 14" opacity=.6 /><rect x=${CX-34} y=${CY-125} width=68 height=250 fill="#d9bd84"/><path d="M${CX-30} ${CY-98}h60M${CX-30} ${CY+98}h60" stroke="#fff" stroke-width=5 />`;
+const man=(x,y,c)=>`<circle cx=${x+5} cy=${y+7} r=19 fill="#0005"/><circle cx=${x} cy=${y} r=19 fill="${c}"/><circle cx=${x} cy=${y} r=9 fill="#5a3a22"/>`;
+const men=[[205,300],[150,190],[150,290],[205,140],[405,170],[410,120],[405,60],[400,20],[205,45]].map(([d,a])=>man(CX+Math.cos(a/57.3)*d,CY+Math.sin(a/57.3)*d,'#e8c12c')).join('')+man(CX,CY+128,'#e8c12c')+man(CX+14,CY-96,'#2f7fe0')+man(CX+52,CY+100,'#2f7fe0');
+function ball(n,t){let o=field+men,b=BALLS[n];if(!b)return o;let[a,k]=b,bx=CX,by=CY+110,hx=CX,hy=CY-96;
+ let p=Math.min(1,t/.22);if(k=='wide')hx=CX-52;if(p<1)return o+red(bx+(hx-bx)*p,by+(hy-by)*p,15);
+ if(k=='miss'||k=='wide'){let q=E((t-.22)/.3);return o+red(hx,hy-150*q,15)}
+ let q=E((t-.22)/.5),L={6:560,4:455,dot:215}[k],r=a/57.3,ex=CX+Math.cos(r)*L,ey=CY+Math.sin(r)*L,x=hx+(ex-hx)*q,y=hy+(ey-hy)*q,h=k=='6'?Math.sin(q*3.14):0,c=k=='6'?'#ffd600':k=='4'?'#fff':'#bbb';
+ let mx=(hx+x)/2,my=(hy+y)/2-h*0-(k=='6'?150*q:0);
+ o+=`<path d="M${hx} ${hy}Q${mx} ${my} ${x} ${y}" fill="none" stroke="${c}" stroke-width=13 stroke-linecap=round ${k=='4'?'stroke-dasharray="4 26"':''}/>`+red(x,y,16+34*h,t*900);
+ if(q>=1&&k!='dot'){let z=(t-.72)*5;o+=[...Array(12)].map((_,i)=>`<circle cx=${x+Math.cos(i*.52)*z*45} cy=${y+Math.sin(i*.52)*z*45} r=${Math.max(0,15-z*3)} fill="${c}"/>`).join('')}
+ return o}
+const S={
+face(t){let g=6*Math.sin(t*2.2);return night(t)+`<g transform="translate(540 ${688+g}) rotate(${-2+Math.sin(t*1.6)}) scale(${.93+.02*t})"><rect x=-282 y=-352 width=564 height=724 fill="#0007"/><rect x=-290 y=-364 width=580 height=728 fill="#ffd600"/><image href="${FACE}" x=-272 y=-346 width=544 height=692 preserveAspectRatio="xMidYMid slice"/><rect x=62 y=296 width=210 height=50 fill="#000b"/><text x=167 y=331 text-anchor=middle fill="#fff" font-size=28 font-weight=700>FILE PHOTO</text></g>`},
+bat(t){let p=E((t-.1)/.28),u=Math.max(0,t-.38),an=-75+p*110+u*18,z=u*3.2,bx=t<.38?1100-(1100-640)*(t/.38):640-u*260,by=t<.38?420+300*(t/.38):720-u*330;
+ return night(t)+`<g transform="translate(330 420) rotate(${-an})"><rect x=-19 y=-170 width=38 height=210 rx=18 fill="#1b2330"/><path d="M-60 40Q0 10 60 40V560Q0 640 -60 560Z" fill="#e6c48b"/><path d="M0 40V600" stroke="#c39a58" stroke-width=10 /><rect x=-60 y=150 width=120 height=60 fill="#2f7fe0"/></g>`+(u>0?[...Array(14)].map((_,i)=>`<path d="M${640+Math.cos(i*.45)*(60+z*120)} ${720+Math.sin(i*.45)*(60+z*120)}L${640+Math.cos(i*.45)*(110+z*170)} ${720+Math.sin(i*.45)*(110+z*170)}" stroke="#ffd600" stroke-width=${Math.max(0,16-z*5)} stroke-linecap=round />`).join(''):'')+red(bx,by,38+u*230,t*500)},
+balls(t){let b=[...Array(14)].map((_,i)=>{let p=E((t-.05-i*.045)/.16);return p?`<g transform="translate(${200+i%7*113} ${505+(i/7|0)*110}) scale(${p})">${red(0,0,44)}</g>`:''}).join('');
+ return night(t)+`<rect x=110 y=345 width=860 height=335 rx=28 fill="#fff1"/><text x=145 y=415 fill="#ffd600" font-size=50>SOORYAVANSHI: 14 BALLS</text>${b}<rect x=110 y=715 width=860 height=205 rx=28 fill="#fff1"/><text x=145 y=785 fill="#fff" font-size=50>ABHISHEK: 0 BALLS</text>${[...Array(7)].map((_,i)=>`<circle cx=${200+i*113} cy=855 r=38 fill="none" stroke="#fff" stroke-width=5 stroke-dasharray="12 10" opacity=.5 />`).join('')}`}};
+for(let i=0;i<BALLS.length;i++)S['b'+i]=t=>ball(i,t);
+const V={face2:['face','150 235 780 1387'],b02:['b0','240 330 600 1067']};
+function go(n,t){let vb='0 0 1080 1920';if(V[n])[n,vb]=V[n];s.setAttribute('viewBox',vb);s.innerHTML=S[n](t)}
+</script>
