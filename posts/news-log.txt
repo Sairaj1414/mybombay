@@ -389,3 +389,9 @@
 2026-12-27 | SKIPPED 3 Jarange to decide on Mumbai march (Loksatta 16:31, Mid-Day 16:30) decision not announced yet VOICE=none
 2026-12-27 | SKIPPED 2 Kushal Badrike's year-end video (TV9 16:31) own clip, 172 likes, 94 s of jokes, no news VOICE=original
 2026-12-27 | SKIPPED 3 Ameet Satam warns MNS over abuse of women corporators (Loksatta 17:10, TV9 16:24) text post only, follow-up VOICE=none
+2026-12-27 | POSTED STORY SPORTS: Vaibhav Sooryavanshi, 15, takes 33 off one over v Sri Lanka in Pune, out for 66 off 25 (6) VOICE=ai, 29.2 s https://www.instagram.com/reel/DhdHdgHMKEf/ | FPJ 19:27, Outlook India live, ESPNcricinfo, Cricbuzz | posts/2026-12-27-reel-sooryavanshi-33-over.mp4
+2026-12-27 | SKIPPED 5 2027 long weekends, 1 leave = 6 days off (IE 14:06, Loksatta 14:53) held for 21:31, the live cricket story was bigger tonight VOICE=none
+2026-12-27 | SKIPPED 4 Woman on banker engine at Igatpuri, 'no seat' claim false (TV9 17:49, FPJ 18:15) copies an unsafe act, original uploader of the clip not traced VOICE=original
+2026-12-27 | SKIPPED 4 Shah Rukh Khan shares Suhana's King training video (FPJ 18:56) film promotion, post link not found, clip not opened VOICE=original
+2026-12-27 | SKIPPED 3 Jarange: 'if we come to Mumbai we won't leave' (Mid-Day 16:30, FPJ 18:11) decision not announced, only an IANS clip VOICE=none
+2026-12-27 | SKIPPED 3 Shinde: Ladki Bahin will not be closed (TV9 19:13 only) rally speech, no clean clip found VOICE=none
