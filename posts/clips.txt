@@ -204,3 +204,6 @@
 2026-12-27 | salman-galaxy-police-2 | https://x.com/ANI/status/2137012369373163600 | @ANI | SKIPPED agency clip, not opened, Salman 61 already posted VOICE=original
 2026-12-27 | kohli-car-mobbed | https://x.com/imVkohli/status/2137074143153836140 | @imVkohli | POSTED 5 VOICE=original https://www.instagram.com/reel/DhcegsctnPD/
 2026-12-27 | karhade-101-aaji | https://www.instagram.com/reel/DhcIxLno4UA | @sankarshankarhade | SKIPPED 4 good news, clean own clip, but Whisper turbo gave nonsense for the Marathi (no safe subtitles) VOICE=original
+2026-12-27 | karhade-101-aaji | https://www.instagram.com/reel/DhcIxLno4UA | @sankarshankarhade | POSTED 5 VOICE=original https://www.instagram.com/reel/Dhc6NaYBUNb/
+2026-12-27 | igatpuri-leopard | https://x.com/fpjindia/status/2137148411220803838 | @fpjindia | SKIPPED 5 FPJ logo and caption burned in, original uploader not found VOICE=original
+2026-12-27 | badrike-2026-recap | https://www.instagram.com/reel/DhcrHqAqWqB | @badrikekushal | SKIPPED 2 no news value VOICE=original
