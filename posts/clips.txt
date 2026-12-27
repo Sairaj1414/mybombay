@@ -208,3 +208,7 @@
 2026-12-27 | igatpuri-leopard | https://x.com/fpjindia/status/2137148411220803838 | @fpjindia | SKIPPED 5 FPJ logo and caption burned in, original uploader not found VOICE=original
 2026-12-27 | badrike-2026-recap | https://www.instagram.com/reel/DhcrHqAqWqB | @badrikekushal | SKIPPED 2 no news value VOICE=original
 2026-12-27 | sooryavanshi-33-over | https://x.com/BCCI/status/2137185861175504968 | @BCCI | SKIPPED clip only, BCCI match footage is not allowed (rule 5); story POSTED 6 VOICE=ai https://www.instagram.com/reel/DhdHdgHMKEf/
+2026-12-27 | salman-2023-balcony | https://www.instagram.com/reel/DhbAQFbBX9f | @beingnasirahmed (posted 27 Dec 00:06, footage of 27 Dec 2023) + https://x.com/BeingSalmanKhan/status/2035357092954144977 (Eid 2026) | POSTED 6 VOICE=original https://www.instagram.com/reel/DhdVLy8BP7o/
+2026-12-27 | salman-evening-wave | https://www.instagram.com/reel/DhdFGw4z81R | @viralbhayani | SKIPPED clip only, logo and caption burned in VOICE=original
+2026-12-27 | salman-evening-wave-2 | https://www.instagram.com/reel/DhdFHkygwZQ | @manav.manglani | SKIPPED clip only, watermark VOICE=original
+2026-12-27 | salman-cake | https://www.instagram.com/reel/DhcndiVIFso | @deepakyadav___ | SKIPPED clip only, watermark VOICE=original

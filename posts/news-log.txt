@@ -395,3 +395,10 @@
 2026-12-27 | SKIPPED 4 Shah Rukh Khan shares Suhana's King training video (FPJ 18:56) film promotion, post link not found, clip not opened VOICE=original
 2026-12-27 | SKIPPED 3 Jarange: 'if we come to Mumbai we won't leave' (Mid-Day 16:30, FPJ 18:11) decision not announced, only an IANS clip VOICE=none
 2026-12-27 | SKIPPED 3 Shinde: Ladki Bahin will not be closed (TV9 19:13 only) rally speech, no clean clip found VOICE=none
+2026-12-27 | POSTED CLIP CITY LIFE: Fact check, viral Salman Khan 'birthday wave' clip is from 27 Dec 2023; he did wave this evening from behind glass (6) VOICE=original, 20.8 s https://www.instagram.com/reel/DhdVLy8BP7o/ | FPJ 20:27, Amar Ujala 20:04, Times Now Hindi 19:39; 2023: India TV, Bollywood Bubble; glass: FPJ 7 Jan 2025 | posts/2026-12-27-reel-salman-2023-clip-check.mp4
+2026-12-27 | SKIPPED 5 Manoj Jarange ends fast, 3-month deadline, warns of jamming Mumbai (TV9 19:32, Loksatta 20:06, Mid-Day/PTI 20:51) caste quota story, only an IANS clip, no free photo VOICE=none
+2026-12-27 | SKIPPED 5 2027 long weekends, 1 leave = 6 days off (IE 14:06, Loksatta 14:53) original-sound clip scored higher; over 12 h old by the next run VOICE=none
+2026-12-27 | SKIPPED 4 Expired food ordered online, child ill in Thane (TV9 20:41 only) single outlet, a party's claim, minor VOICE=none
+2026-12-27 | SKIPPED 3 Marathi play staged 8 times in one day (FPJ 19:46 only) event was 25 Dec, no clip VOICE=none
+2026-12-27 | SKIPPED 3 33 non-bailable warrants in Palghar lynching case (TV9 20:59 only) single outlet, religion-sensitive VOICE=none
+2026-12-27 | SKIPPED 4 India v Sri Lanka 3rd T20I result: match still on, second SPORTS Reel tonight VOICE=none
