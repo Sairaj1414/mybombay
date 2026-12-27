@@ -364,3 +364,9 @@
 2026-12-27 | SKIPPED 4 VN Desai Hospital in-patient services shut 3 months from 2 Jan (HT 07:43 only) only clip is from Nov 2025 VOICE=none
 2026-12-27 | SKIPPED 3 Virar man stands still 90 minutes (TV9 09:20 only) cause unknown, possibly ill, private person VOICE=none
 2026-12-27 | SKIPPED 3 Congress chief Sapkal asks CM about having three children (TV9 09:35, X text 26 Dec 21:45) text post, religion-population row VOICE=none
+2026-12-27 | POSTED STORY BUSINESS: First arrests (a couple) in the Rs 92.54 cr Bank of Maharashtra cyber fraud, mule accounts warning (5) VOICE=ai, 25.7 s https://www.instagram.com/reel/DhcQUT3O5fc/ | IE 10:40, Loksatta 11:23, Mid-Day/PTI 11:28, FPJ 11:37 | posts/2026-12-27-reel-bank-heist-couple.mp4
+2026-12-27 | SKIPPED 4 King's Circle height barriers, residents want them moved (HT 07:46, FPJ 11:25) clip has FPJ logo and burned caption, crash was 22 Dec VOICE=none
+2026-12-27 | SKIPPED 3 Kalyan point failure, locals 20-25 min late (TV9 09:54, Prahaar 27 Dec) no clip found, short-lived delay VOICE=none
+2026-12-27 | SKIPPED 3 Crawford Market shopkeepers oppose fish sellers' relocation (HT 07:32 only) no clip VOICE=none
+2026-12-27 | SKIPPED 3 Prithviraj Chavan answers Anupam Kher (Loksatta 10:44) only an ANI clip, POLITICS again VOICE=none
+2026-12-27 | SKIPPED 3 Pune Kalyani Nagar pub firing (TV9 06:59) accused is a minor, violence VOICE=none
