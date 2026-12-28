@@ -220,3 +220,6 @@
 2026-12-28 | mayors-forum-file | https://x.com/Dev_Fadnavis/status/2125547165179351544 | @Dev_Fadnavis (25 Nov 2026, file video) | POSTED VOICE=ai https://www.instagram.com/reel/Dhe16K8obIx/
 2026-12-28 | swiggy-bsc-physics | https://www.instagram.com/reel/DhSr4cRxfY1 | @unfilter_nishu | SKIPPED 4 clip of 22 Dec, story over 12 h old VOICE=original
 2026-12-28 | kamli-actress-train | https://www.instagram.com/reel/DgmKc48NNy9 | @therenukachaudhari | SKIPPED 4 single outlet, clip of 6 Dec, burned-in caption VOICE=original
+2026-12-28 | goregaon-leopard | https://x.com/fpjindia/status/2137454060739744054 | @fpjindia | SKIPPED as footage: FPJ logo, frame and burned caption, no clean original found (story told with drawn scenes)
+2026-12-28 | kandivali-wooden-grenade | https://x.com/hinduvision1/status/2137251741666316435 | @hinduvision1 | SKIPPED over 12 h old, original filmer unknown
+2026-12-28 | bor-mud-tigress | https://www.instagram.com/reel/Dhe9jv7tLIS | @loksattalive | SKIPPED silent, inside Loksatta's branded frame
