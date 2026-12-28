@@ -75,3 +75,4 @@
 r.mp4 | party-1.m4a
 r.mp4 | trending-2.m4a
 2026-12-28-reel-weh-cab-revolver.mp4 | crime-1.m4a
+2026-12-28-reel-gambhir-kohli-chants.mp4 | sports-3.m4a

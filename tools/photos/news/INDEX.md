@@ -94,3 +94,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - bollywood/siddharth-anand-2022.jpg: director Siddharth Anand on set, Commons File:Sid_Anand_on_set.jpg, SanchiB16, CC BY 4.0 (1066x1600)
 - cricket/vaibhav-sooryavanshi.jpg: Vaibhav Sooryavanshi, May 2025, Prime Minister's Office / PIB, GODL-India (Commons: Vaibhav_Suryavanshi_meets_PM_Modi.jpg, cropped, enlarged from 331 px: use it small, in a frame).
 - roads/weh-bandra-2008.jpg: Western Express Highway near Bandra, 2008 (Commons File:Western Express Highway 3.jpg, Nichalp, CC BY-SA 3.0)
+- cricket/gautam-gambhir-2019.jpg: Gautam Gambhir, 16 March 2019, President's Secretariat, GODL-India (Commons: Padma_Shri_Gautam_Gambhir.jpg, cropped to him alone: use it in a frame).
+- cricket/virat-kohli-2023.jpg: Virat Kohli, 9 March 2023, Prime Minister's Office, GODL-India (Commons: Virat_Kohli_during_the_India_vs_Aus_4th_Test_match..., 524x654: use it in a frame).
