@@ -403,3 +403,9 @@
 2026-12-27 | SKIPPED 3 33 non-bailable warrants in Palghar lynching case (TV9 20:59 only) single outlet, religion-sensitive VOICE=none
 2026-12-27 | SKIPPED 4 India v Sri Lanka 3rd T20I result: match still on, second SPORTS Reel tonight VOICE=none
 2026-12-28 | POSTED CLIP CITY LIFE: Sea far back at Marine Drive is low tide, not drying up (owner live request) VOICE=original, 20.6 s https://www.instagram.com/reel/DheaKsUJIFh/ | Andhra Jyothy 27 Dec 17:11, Mumbai Heritage X, Tide-Forecast | posts/2026-12-28-reel-marine-drive-low-tide.mp4
+2026-12-28 | READY 5 Biker pulled a gun on 18-year-old cab driver, WEH Goregaon; bodyguard arrested (Saam TV 27 Dec 21:32, Mid-Day 23:07, IANS 23:11, TOI 01:52) built, NOT posted: owner's Marine Drive Reel went out at 07:46 (75-min rule) VOICE=ai | posts/2026-12-28-reel-weh-cab-revolver.mp4
+2026-12-28 | SKIPPED 4 Axis Bank discloses cyber incident, services unaffected (TOI 01:08, Reuters copies 27 Dec) third bank-cyber Reel in two days, the last one got ~130 views VOICE=none
+2026-12-28 | SKIPPED 4 Rohit Sharma the only sportsperson allowed tinted car glass (Mid-Day 07:31) facts date from the winter session, single outlet VOICE=none
+2026-12-28 | SKIPPED 3 BEST conductor and driver made to pay Rs 9,800 in Ghatkopar (FPJ 00:44 only) single outlet, no clip VOICE=none
+2026-12-28 | SKIPPED 3 Mumbai-Pune-Hyderabad bullet train, 7 stops in Maharashtra (Prahaar 00:02 only) proposal, single outlet VOICE=none
+2026-12-28 | SKIPPED 3 Sara Ali Khan buys her first home (TOI 07:21) no news value for Mumbaikars, single outlet, clip not opened VOICE=none
