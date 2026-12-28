@@ -415,3 +415,10 @@
 2026-12-28 | SKIPPED 4 SRK's video of Suhana's King training (own post 27 Dec 16:01, Mid-Day 08:49) over 12 h old, film promo VOICE=original
 2026-12-28 | SKIPPED 3 Salman emotional at the glass (FPJ 08:43, TOI 04:21) already covered last night, clip only from repost accounts VOICE=none
 2026-12-28 | SKIPPED 3 Sara Ali Khan's first home (Mid-Day 09:19, TOI 07:21) no news value for Mumbaikars, Instagram Story only VOICE=none
+2026-12-28 | POSTED STORY CIVIC: BMC spent Rs 30.68 lakh on mayors' forum dinner without tender, approval sought afterwards (4) VOICE=ai, 27.0 s https://www.instagram.com/reel/Dhe16K8obIx/ | FPJ Marathi 08:29, Loksatta 10:29 | posts/2026-12-28-reel-bmc-mayors-dinner.mp4
+2026-12-28 | SKIPPED 4 Swiggy rider studying BSc Physics, own voice (HT 11:28) clip is of 22 Dec, first reports 24-27 Dec, over 12 h old VOICE=original
+2026-12-28 | SKIPPED 4 Kamli actress's 3:30 am Pune-Thane train day (Loksatta 09:58 only) single outlet, clip posted 6 Dec VOICE=original
+2026-12-28 | SKIPPED 4 Railways Amendment Bill fines, Rs 2,000 for taking linen (TOI 09:55) announced 26 Dec; introduction in Rajya Sabha not confirmed yet VOICE=none
+2026-12-28 | SKIPPED 4 Cab-driver gun, new detail: licence not registered in Mumbai (FPJ 11:05 only) over 12 h old, single outlet for the new part VOICE=ai
+2026-12-28 | SKIPPED 3 Sky lantern ban starts today (TV9 11:33) announced 26 Dec, plain notice VOICE=none
+2026-12-28 | SKIPPED 3 BMC up to 4x penalty for bad road work (FPJ 10:51 only) proposal, single outlet VOICE=none
