@@ -215,3 +215,5 @@
 2026-12-28 | marine-drive-low-tide | https://www.instagram.com/reel/DhddEcDqcTS + https://www.instagram.com/reel/DhYSEphIhp4 | @birendra_kumar_kamat (27 Dec) + @sonam_22diary (25 Dec, original) | POSTED VOICE=original https://www.instagram.com/reel/DheaKsUJIFh/
 2026-12-28 | marine-drive-low-tide-repost | https://www.instagram.com/reel/DhdcDAvABXh | repost of @sonam_22diary | SKIPPED burned-in captions VOICE=original
 2026-12-28 | weh-cab-revolver | - | Facebook uploader not traced | SKIPPED clip only: Saam TV, Mid-Day, IANS and TOI link no original, 5 searches found none; story READY with VOICE=ai
+2026-12-28 | gambhir-kohli-chants | https://x.com/itzyash07/status/2137269703634747707 | @itzyash07 | SKIPPED same 37 s clip as @AhmedGT_ a minute later, original filmer not found (told with drawn scenes instead)
+2026-12-28 | gambhir-kohli-chants-closeup | https://x.com/rushiii_12/status/2137305496197685647 | @rushiii_12 | SKIPPED close-up, original filmer not found

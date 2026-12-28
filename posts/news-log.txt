@@ -409,3 +409,9 @@
 2026-12-28 | SKIPPED 3 BEST conductor and driver made to pay Rs 9,800 in Ghatkopar (FPJ 00:44 only) single outlet, no clip VOICE=none
 2026-12-28 | SKIPPED 3 Mumbai-Pune-Hyderabad bullet train, 7 stops in Maharashtra (Prahaar 00:02 only) proposal, single outlet VOICE=none
 2026-12-28 | SKIPPED 3 Sara Ali Khan buys her first home (TOI 07:21) no news value for Mumbaikars, single outlet, clip not opened VOICE=none
+2026-12-28 | POSTED STORY SPORTS: Fans chant 'Kohli, Kohli' at Gautam Gambhir in Pune, he gestures one to come in (5) VOICE=ai, 27.1 s https://www.instagram.com/reel/Dhen7BqtlPj/ | India Today 08:03, Amar Ujala 08:46, TV9 09:02, FPJ 09:04 | posts/2026-12-28-reel-gambhir-kohli-chants.mp4
+2026-12-28 | SKIPPED 5 READY cab-driver gun Reel, Goregaon (first report 27 Dec 21:32) just over 12 h old, no new step yet (HT 07:47 only repeats it) VOICE=ai
+2026-12-28 | SKIPPED 4 Loud reels on Mumbai locals, 5,000+ cases, fine now Rs 1,000 (TOI 09:16 only) good lead, needs the case numbers in a 2nd outlet or the railways' own post VOICE=none
+2026-12-28 | SKIPPED 4 SRK's video of Suhana's King training (own post 27 Dec 16:01, Mid-Day 08:49) over 12 h old, film promo VOICE=original
+2026-12-28 | SKIPPED 3 Salman emotional at the glass (FPJ 08:43, TOI 04:21) already covered last night, clip only from repost accounts VOICE=none
+2026-12-28 | SKIPPED 3 Sara Ali Khan's first home (Mid-Day 09:19, TOI 07:21) no news value for Mumbaikars, Instagram Story only VOICE=none
