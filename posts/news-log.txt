@@ -428,3 +428,9 @@
 2026-12-28 | SKIPPED 4 Chef for Vidhan Bhavan canteen, Rs 6.77 lakh a year (IE 13:26 only) single outlet, public-spending Reel went out 2 h ago VOICE=none
 2026-12-28 | SKIPPED 3 Man caught over suspected child abduction attempt, Nalasopara (FPJ 13:31 only) child-abduction rumour risk, single outlet VOICE=none
 2026-12-28 | SKIPPED 3 Vivek Agnihotri takes a break from X (Mid-Day 13:29, FPJ 12:24) text post, no Mumbai angle VOICE=none
+2026-12-28 | POSTED STORY COURT: Bank of Baroda must pay Rs 70 lakh to 14 customers over 2017 Juinagar tunnel heist, NCDRC dismisses appeals (6) VOICE=ai, 26.0 s https://www.instagram.com/reel/DhfQhwwv3Yw/ | Bar and Bench 12:41, LawChakra 14:20, IE 15:17 | posts/2026-12-28-reel-juinagar-tunnel-ruling.mp4
+2026-12-28 | SKIPPED 5 Dadar school Shivaji statue protest, Yuva Sena workers detained (TV9 11:57, Saam 12:02, IE 14:04) sensitive, no clean original clip found VOICE=original
+2026-12-28 | SKIPPED 5 Mumbai man wins back Sion flat sold by brother after 9 years (FPJ 13:46 only) single outlet, private person's health details VOICE=none
+2026-12-28 | SKIPPED 5 Abhijeet Dipke's drought clip, labourer mother in tears (own X post 27 Dec 23:40, FPJ 14:15) clip about 16 h old, today's remarks only on an IANS clip VOICE=original
+2026-12-28 | SKIPPED 4 Sanjay Raut's Sambhaji Maharaj remark and BJP reaction (Mid-Day 14:02, Loksatta 14:29) inflammatory, his reply is text only VOICE=none
+2026-12-28 | SKIPPED 3 Five toll plazas proposed around Thane (TV9 12:12 only) single outlet, proposal VOICE=none
