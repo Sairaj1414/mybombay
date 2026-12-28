@@ -4,8 +4,9 @@ from concurrent.futures import ProcessPoolExecutor
 HEIST='vault stumps raid evidence web rickshaw offer'.split()
 OFF='hold tiles shield spin scamcall asks hangup dial'.split()
 OVER='face face2 bat balls b0 b02 b1 b2 b3 b4 b5 b6 b7 b8 b9'.split()
-D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2,swarm=3,swarm2=3,queue=3,queue2=3,**{k+v:2.6 for k in HEIST for v in ('','2')},**{k+v:2.6 for k in OFF for v in ('','2')},**{k:2.6 for k in OVER})
-PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut',**dict.fromkeys(['swarm','swarm2','queue','queue2'],'helipad'),**{k+v:'bank-heist' for k in HEIST for v in ('','2')},**{k+v:'bank-offline' for k in OFF for v in ('','2')},**dict.fromkeys(OVER,'cricket-over'))
+TIDE='out steps old moon back walker'.split()
+D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2,swarm=3,swarm2=3,queue=3,queue2=3,**{k+v:2.6 for k in HEIST for v in ('','2')},**{k+v:2.6 for k in OFF for v in ('','2')},**{k:2.6 for k in OVER},**{k+v:3 for k in TIDE for v in ('','2')})
+PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut',**dict.fromkeys(['swarm','swarm2','queue','queue2'],'helipad'),**{k+v:'bank-heist' for k in HEIST for v in ('','2')},**{k+v:'bank-offline' for k in OFF for v in ('','2')},**dict.fromkeys(OVER,'cricket-over'),**{k+v:'low-tide' for k in TIDE for v in ('','2')})
 def f(n):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
