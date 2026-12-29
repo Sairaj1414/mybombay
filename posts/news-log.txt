@@ -460,3 +460,4 @@
 2026-12-29 | SKIPPED Swiggy half portions, Rs 20,000 compensation (TV9 18:10, IE 19:30) SCORE 10+14+8+5+9+10+9=65, Delhi case, order dated 3 December VOICE=none
 2026-12-29 | SKIPPED BJP accuses MNS leader Sandeep Deshpande over SRA money (TV9 18:11 only) SCORE 20+12+0+5+5+8+6=56, single outlet, unproven allegation VOICE=none
 2026-12-29 | SKIPPED Sarnaik claims Thackeray leaders are in touch with Shinde (TV9 17:55 only) SCORE 18+8+0+12+4+8+6=56, single outlet, routine claim VOICE=none
+2026-12-29 | REEL GROUP CHAT EP2 CITY LIFE: Mumbai vs Delhi at 20°C (owner request, format test outside the rule 27 gate) | - | 20:30 | drawn characters | posts/2026-12-29-reel-group-chat-ep2.mp4 | POSTED VOICE=ai (Fish Audio Vihaan) https://www.instagram.com/reel/DhiW4N7B7wu/
