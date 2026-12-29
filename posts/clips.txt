@@ -226,3 +226,5 @@
 2026-12-28 | dipke-drought-mother | https://x.com/abhijeet_dipke/status/2137249692752961689 | @abhijeet_dipke | SKIPPED 5 clip about 16 h old, over the 12 h limit VOICE=original
 2026-12-28 | whatsapp-sim-binding | https://x.com/raghav_chadha/status/2137434942141591590 | @raghav_chadha | POSTED VOICE=original https://www.instagram.com/reel/DhffDJxhQRQ/
 2026-12-28 | virar-frozen-youth | https://www.instagram.com/reel/DhcgECLtr5z | @loksattalive | SKIPPED private person in distress, face visible
+2026-12-29 | andheri-false-alarm | https://x.com/fpjindia/status/2137775508733771842 | @fpjindia (resident's video) | SKIPPED clip only, FPJ logo, inset and headline burned in; story POSTED with drawn scenes VOICE=ai https://www.instagram.com/reel/Dhhiz4LPlTW/
+2026-12-29 | irfan-pathan-paparazzi | https://www.instagram.com/reel/Dhf8MlrONsb | @irfanpathan_official | SKIPPED 5 clean own-voice clip, but posted 28 Dec 22:06, over the 12 h limit (the missed 07:31/09:31 runs would have caught it) VOICE=original
