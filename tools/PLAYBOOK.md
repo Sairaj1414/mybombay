@@ -103,6 +103,14 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     e) PICK by: would someone send this to a friend? Named person in a clash or reveal > something visible on video > hits the viewer's money, commute or food. Score 4+ only (story.md).
     f) All fact, 2-outlet/big-source, sensitive, licence, watermark and duplicate checks stay. Nothing passes -> post nothing; never stretch a story to fill a slot. Attack/protest details (stones, coconuts...) must match in both outlets.
     g) END with one reason to share or follow that fits the story. In every log line write VOICE=original or VOICE=ai. The last run of the day writes the GROWTH line (rule 22f) with both groups' views.
+    h) VIEWS PLAN (owner, 2026-12-29: "do a thing that we can get views, plan likewise"; same day: the AI voice is bad). 38 Reels of 24-29 Dec re-measured: 7 passed 1,250 views, 1 got 508, the other 30 stayed under 350. The 7: leaders by name in a clash or
+       pulling someone up (CM warns MNS, Raj Thackeray, CM and the police chief, MNS at Satam's office), a Bollywood superstar's own news (Salman, SRK), and one plan-your-night guide (Metro One on New Year's Eve). So, for every run:
+       - PICK IN THIS ORDER: 1 a named Maharashtra leader in a clash or reveal; 2 news about a superstar (SRK, Salman class); 3 a "save this" guide for something many Mumbaikars do in the next 3 days (until 31 Dec: New Year's Eve travel, road closures, police rules).
+         Anything else only if a real clip of the moment exists. Plain bank, court, crime or sports-score stories stayed around 130: skip them, an empty slot is better.
+       - NO AI VOICE while this rule is valid: original voice first; no clip -> story.py with "voice": false (big cards + music, every fact on the cards). Log VOICE=none.
+       - FRAME 0 = the real face or the real thing in the headline. Fully drawn Reels only when nothing real exists (4 of 6 on 28 Dec were mostly drawn, none passed 230).
+       - Two sides stay fair (rules 15, 21b), all checks in f) stay. Leaders are lane 1 but not the same party twice in a row.
+       - MEASURE at 21:31: views, shares and reels_skip_rate per lane and per VOICE value; recheck Reels again after 24-48 h, winners kept growing (Metro One 340 -> 1,303, Raj 738 -> 1,615).
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
