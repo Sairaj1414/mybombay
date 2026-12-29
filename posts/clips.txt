@@ -229,3 +229,4 @@
 2026-12-29 | andheri-false-alarm | https://x.com/fpjindia/status/2137775508733771842 | @fpjindia (resident's video) | SKIPPED clip only, FPJ logo, inset and headline burned in; story POSTED with drawn scenes VOICE=ai https://www.instagram.com/reel/Dhhiz4LPlTW/
 2026-12-29 | irfan-pathan-paparazzi | https://www.instagram.com/reel/Dhf8MlrONsb | @irfanpathan_official | SKIPPED 5 clean own-voice clip, but posted 28 Dec 22:06, over the 12 h limit (the missed 07:31/09:31 runs would have caught it) VOICE=original
 2026-12-29 | srk-king-trailer-gone | https://www.instagram.com/reel/DhT3NwXttoZ | @vlp1994 | POSTED VOICE=none https://www.instagram.com/reel/DhiDSioI-Yu/ (file video)
+2026-12-29 | bike-taxi-deadline | https://twitter.com/PratapSarnaik/status/1940442887864598642 | @PratapSarnaik | POSTED VOICE=original https://www.instagram.com/reel/DhiTb3ahpMw/ (file video, 2 July 2025)
