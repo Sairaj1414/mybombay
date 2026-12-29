@@ -1,6 +1,7 @@
 # STORY REEL flow (owner rule 20): the page's standard Reel
 Why (22 Reels measured 22 Dec 2026): Instagram showed each to ~115 accounts and stopped. Average watch 4-6 s, almost no shares, video or photo alike.
 The first 2 s and a reason to share/comment decide whether it goes further.
+GATE: owner rule 27 decides what is made (python3 tools/score.py, 65+ of 100). The 0-6 score and "4+" below are only background.
 PICK LIKE THE BIG PAGES (public Reel views of Aamchi Mumbai, Free Press Journal, Mid-Day, Brut India read on 22 Dec 2026, ~65 Reels):
    WINS: "this happens to ME" (bike-taxi crackdown 367K, chemist overcharging complaint 222K); a visible moment on video (coral snake 40K, monkey in a flat 67K, tunnel firecrackers 290K, office-firing CCTV 61K);
          people clash or are called out (comedian vs dancers 375K FPJ / 1.7M Brut, Hayabusa influencer 67K); a live local dispute with a face talking (Mahim Mela 114K, 2,401 sends); new things to see in the city (drones 134K).

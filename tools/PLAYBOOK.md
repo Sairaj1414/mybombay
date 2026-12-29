@@ -91,7 +91,7 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
 
 25. RAW CLIPS MORE (owner, 2026-12-25: "Try to use raw video clips more"): when a real clip of the event exists, make it story.md style A (raw, own sound, one fixed headline, reel.py --audio natural, no AI voice or effects) rather than a story.py edit. Spend search effort on clips first (rule 24); a clip with a passing check outranks a photo story of the same score.
 
-26. ONE STRONG REEL EVERY 2 HOURS (owner, 2026-12-26: "just one reel for every 2 hr just for this week with best news that is shareable"; "strongest and if possible with real voice, 20 to 30 sec video no problem"; "prioritize original voice most of the time").
+26. (Choose stories by the 100-point gate in rule 27, not by 4+.) ONE STRONG REEL EVERY 2 HOURS (owner, 2026-12-26: "just one reel for every 2 hr just for this week with best news that is shareable"; "strongest and if possible with real voice, 20 to 30 sec video no problem"; "prioritize original voice most of the time").
     Valid 26 Dec 2026 to 1 Jan 2027 IST, then this rule ends. While valid it OVERRIDES the volume parts of rules 17 and 22a, the speed order of rule 19, the 2-5 h limit of rule 2 and the 10-15 s length of rule 23:
     a) ONE Reel per run, nothing else: no cards, carousels, weather or morning posts. Compare at least 5 candidates and post only the best one.
     b) FRESHNESS: first report less than 12 h old and not already on the page (a real new development in a covered story is fine, say what is new).
@@ -111,6 +111,15 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
        - FRAME 0 = the real face or the real thing in the headline. Fully drawn Reels only when nothing real exists (4 of 6 on 28 Dec were mostly drawn, none passed 230).
        - Two sides stay fair (rules 15, 21b), all checks in f) stay. Leaders are lane 1 but not the same party twice in a row.
        - MEASURE at 21:31: views, shares and reels_skip_rate per lane and per VOICE value; recheck Reels again after 24-48 h, winners kept growing (Metro One 340 -> 1,303, Raj 738 -> 1,615).
+
+27. TOPIC GATE OF 100 (owner, 2026-12-29: "whatever the topic we get, we'll rank it on the basis of point 1 to 100. If it's past that point, then only we'll upload"; "voice is half of the video"; "best research"). Permanent, for EVERY Reel in every flow. Replaces the 0-6 story score (post at 4+) in rules 22 and 26 and story.md, and the lanes in 26h:
+    a) SCORE each candidate BEFORE making it: python3 tools/score.py NAME CLASH DAY FRAME SEND ORIGINAL TIGHT. Only PASS (65+, with 35+ from the first four) is made; make the highest. Nothing passes -> post nothing. Never raise a score to fill a slot.
+       NAME 0-20: household name (Salman, SRK, Fadnavis) 20, known locally or a known brand 10, nobody 0. CLASH 0-20: a specific fight, U-turn, insult, crackdown or reveal; a routine party war of words 5. DAY 0-15: changes the viewer's commute, water, money, food or safety.
+       FRAME 0-15: the known face or the real moment 15, place or stock photo 5, drawn 0. SEND 0-10: you can name who sends it to whom. ORIGINAL 0-10: own or permitted footage, or our own reporting and scenes 10; someone else's clip barely changed 0-3. TIGHT 0-10: understood in 1 second.
+    b) RESEARCH before the script: open the actual articles (not only headlines), 2 independent outlets or 1 big source, the earliest report's time, and one search for a newer update or a denial. Every number, name and quote on screen must be in a source.
+    c) SCREEN: internet footage and our own animation together: licensed or original-uploader footage first, animation to explain what no camera saw. Clips opened from other people's posts did not do better (2 of 14 passed 1,000; 4 stopped under 35 views), so never post one unchanged. Never animate a real event as if it were footage.
+    d) VOICE: the person's own voice first. Never the old basic voice (edge-tts Neerja/Prabhat); until the owner picks the new voice, use "voice": false. Then: write the script with expression first, make the voice, and listen to the whole take before editing to it.
+    e) LOG the seven numbers and the total in posts/news-log.txt for posted and skipped stories ("SCORE 20+20+0+15+5+5+5=70"), so the night run can check whether high scores really get more views and shares.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls
