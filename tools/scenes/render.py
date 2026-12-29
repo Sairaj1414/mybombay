@@ -9,9 +9,10 @@ BALC='duo solo chant window jacket beckon doorway laugh dates chant2 window2 jac
 DINNER='cloche notender limit urgent stages scales cloche2 notender2 limit2 urgent2 stages2'.split()
 LEO='lwall lwall2 lclock lmap lvisits lcount ltips'.split()
 TUN='dig tshop months lockers plain nochecks dismissed payout empty key dig2 tshop2 months2 lockers2 plain2 payout2 empty2 key2'.split()
+ALARM=[k+v for k in 'fclock fbell fpeep falarm fforce fclimb ffilm fcaught fpolice flock fguard'.split() for v in ('','2')]
 TIDE='out steps old moon back walker'.split()
-D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2,swarm=3,swarm2=3,queue=3,queue2=3,**{k+v:2.6 for k in HEIST for v in ('','2')},**{k+v:2.6 for k in OFF for v in ('','2')},**{k:2.6 for k in OVER},**{k+v:3 for k in TIDE for v in ('','2')},**{k+v:2.6 for k in GUN for v in ('','2')},**dict.fromkeys(BALC+DINNER+LEO+TUN,2.6))
-PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut',**dict.fromkeys(['swarm','swarm2','queue','queue2'],'helipad'),**{k+v:'bank-heist' for k in HEIST for v in ('','2')},**{k+v:'bank-offline' for k in OFF for v in ('','2')},**dict.fromkeys(OVER,'cricket-over'),**{k+v:'low-tide' for k in TIDE for v in ('','2')},**{k+v:'highway-gun' for k in GUN for v in ('','2')},**dict.fromkeys(BALC,'balcony'),**dict.fromkeys(DINNER,'mayors-dinner'),**dict.fromkeys(LEO,'leopard'),**dict.fromkeys(TUN,'tunnel-heist'))
+D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2,swarm=3,swarm2=3,queue=3,queue2=3,**{k+v:2.6 for k in HEIST for v in ('','2')},**{k+v:2.6 for k in OFF for v in ('','2')},**{k:2.6 for k in OVER},**{k+v:3 for k in TIDE for v in ('','2')},**{k+v:2.6 for k in GUN for v in ('','2')},**dict.fromkeys(BALC+DINNER+LEO+TUN+ALARM,2.6))
+PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut',**dict.fromkeys(['swarm','swarm2','queue','queue2'],'helipad'),**{k+v:'bank-heist' for k in HEIST for v in ('','2')},**{k+v:'bank-offline' for k in OFF for v in ('','2')},**dict.fromkeys(OVER,'cricket-over'),**{k+v:'low-tide' for k in TIDE for v in ('','2')},**{k+v:'highway-gun' for k in GUN for v in ('','2')},**dict.fromkeys(BALC,'balcony'),**dict.fromkeys(DINNER,'mayors-dinner'),**dict.fromkeys(LEO,'leopard'),**dict.fromkeys(TUN,'tunnel-heist'),**dict.fromkeys(ALARM,'false-alarm'))
 def f(n):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
