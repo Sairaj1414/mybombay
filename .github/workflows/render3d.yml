@@ -1,0 +1,26 @@
+name: Render 3D
+on:
+  push:
+    branches: ["render-*"]
+permissions:
+  contents: read
+jobs:
+  r:
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - working-directory: r3d
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          npm init -y >/dev/null && npm i --silent three@0.169.0 playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          A=$(node -e "console.log(Math.floor(667*${{ matrix.i }}/16)/30)"); B=$(node -e "console.log(Math.floor(667*(${{ matrix.i }}+1)/16)/30)")
+          GL=swiftshader node render.mjs video part$(printf %02d ${{ matrix.i }}).mp4 30 $A $B
+      - uses: actions/upload-artifact@v4
+        with: {name: "p${{ matrix.i }}", path: r3d/part*.mp4}
