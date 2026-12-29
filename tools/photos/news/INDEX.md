@@ -98,3 +98,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - cricket/virat-kohli-2023.jpg: Virat Kohli, 9 March 2023, Prime Minister's Office, GODL-India (Commons: Virat_Kohli_during_the_India_vs_Aus_4th_Test_match..., 524x654: use it in a frame).
 - wildlife/leopard-jawai-tisha-01.jpg + leopard-jawai-tisha-06.jpg: Indian leopard, Jawai, Rajasthan, 2025 (Commons: Indian_leopard_by_Tisha_Mukherjee_01/06.jpg, CC BY-SA 4.0). 06 = close face. Always label FILE PHOTO.
 - wildlife/leopard-walking-jawai.jpg: leopard walking, Jawai, Rajasthan, 2026 (Commons: A_leopard_walking_across_the_granite_landscape_of_Jawai,_Rajasthan_02.jpg, Kingshuk Mondal, CC BY 4.0). Label FILE PHOTO.
+- bollywood/shah-rukh-khan-2025-award.jpg: Shah Rukh Khan receiving the National Film Award, 23 Sep 2025, Commons File:Shah_Rukh_Khan_Best_Actor_for_Jawan.jpg, Government of India, GODL-India (1280x1599; crop to the right half, SRK alone)
