@@ -475,3 +475,10 @@
 2026-12-30 | SKIPPED BMC clears encroachments outside MNS shakha in Andheri West, MNS alleges vendetta (Mid-Day 21:39 only) SCORE 12+15+0+5+5+8+8=53, Monday's event, no clip VOICE=none
 2026-12-30 | SKIPPED MNS Pune chief Sainath Babar arrested after fake notes thrown at tehsildar (IE 29 Dec 20:56, Pioneer 08:24) SCORE 12+17+0+5+5+5+8=52, first reported 29 Dec 12:49, no clean clip, disputed modesty charge VOICE=original
 2026-12-30 | SKIPPED Shinde helps 24 Maharashtra tourists stuck in Kashmir snow, 14 out (Mid-Day 08:28) SCORE 18+3+2+10+6+4+7=50, no clean clip VOICE=original
+2026-12-30 | SKIPPED Shami: 'Gauti bhai is the coach, it's about his likes and dislikes' (IE 11:35, TV9 07:46) SCORE 19+18+0+15+9+5+9=75, but Zee News posted the interview clip on X 29 Dec 16:34, over 12 h; clip belongs to Zee News VOICE=none
+2026-12-30 | SKIPPED Salman Khan covers treatment of lyricist Shailendra's son Dinesh (Loksatta 11:29) SCORE 20+15+0+15+8+5+9=72, but TV9 16:11 and IE 16:31 on 29 Dec, over 12 h; rests on one publicist's second-hand post VOICE=none
+2026-12-30 | SKIPPED Ameet Satam asks Raj Thackeray to account for a 'Rs 50,000 crore empire' (TV9 10:36, Mahaenews 11:19) SCORE 20+17+0+15+5+4+7=68, but unproven money claims, no documents seen, no MNS or builder reply found VOICE=none
+2026-12-30 | SKIPPED HK Designs gives BMWs to 7 staff, about 70 cars in all, at a Mumbai event (Loksatta 11:01, BusinessToday 08:43) SCORE 10+14+0+5+10+6+10=55, press release out 27-28 Dec, 6 v 7 BMWs differ, cars due in January, no clip found VOICE=none
+2026-12-30 | SKIPPED Sri Lanka's Liyanage gets his lost wallet back in Pune (FPJ/PTI 10:40) SCORE 5+8+0+5+9+5+9=41, no clip VOICE=none
+2026-12-30 | SKIPPED Archana Puran Singh's son buys a 3-BHK on Madh Island at 27 (TV9 08:33) SCORE 12+8+0+12+7+3+8=50, IE 29 Dec 14:39, over 12 h VOICE=original
+2026-12-30 | SKIPPED Kalyan mayor pulls up a liquor shop over traffic (Loksatta 10:37) SCORE 5+13+4+5+6+5+8=46, single outlet, Monday's event, no clip VOICE=none
