@@ -238,3 +238,5 @@
 2026-12-30 | amit-thackeray-three-kids | https://x.com/i/status/1920162135205679172 | @AmitThackerays (May 2025, file video) | POSTED VOICE=none https://www.instagram.com/reel/Dhko3ajNOPT/
 2026-12-30 | amit-thackeray-press-2025 | https://x.com/i/status/1985412953332650390 | @AmitThackerays | SKIPPED Saam TV logo and ticker burned in
 2026-12-30 | kemps-corner-cpr | https://x.com/sompura_preeti/status/2138200371990524371 | @sompura_preeti | SKIPPED 45/100, patient identifiable VOICE=original
+2026-12-30 | right-to-talk-to-human | https://x.com/raghav_chadha/status/2138210694575395163 | @raghav_chadha | POSTED VOICE=original https://www.instagram.com/reel/Dhk2MJTshjb/
+2026-12-30 | police-nye-security | https://x.com/MumbaiPolice/status/2138273720628343233 | @MumbaiPolice | SKIPPED 52/100 routine appeal
