@@ -100,3 +100,5 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - wildlife/leopard-walking-jawai.jpg: leopard walking, Jawai, Rajasthan, 2026 (Commons: A_leopard_walking_across_the_granite_landscape_of_Jawai,_Rajasthan_02.jpg, Kingshuk Mondal, CC BY 4.0). Label FILE PHOTO.
 - bollywood/shah-rukh-khan-2025-award.jpg: Shah Rukh Khan receiving the National Film Award, 23 Sep 2025, Commons File:Shah_Rukh_Khan_Best_Actor_for_Jawan.jpg, Government of India, GODL-India (1280x1599; crop to the right half, SRK alone)
 - politics/sharad-pawar-2013-closeup.jpg: Sharad Pawar, close face, Jai Maharashtra channel launch, Mumbai, 27 Apr 2013 (Commons, Ministry of Agriculture / PIB, GODL-India, 592x754; enlarge onto a dark extended top)
+- politics/amit-thackeray-2020.jpg: Amit Thackeray, MNS, 2020 (Reachprathamsawant, CC BY-SA 4.0, Wikimedia Commons, file "MNS Leader Amit Thackeray.jpg", 635 px)
+- politics/raj-thackeray-2025.jpg: Raj Thackeray, MNS chief, Aug 2025 (from @AmitThackerays' X post 1960688466821570571, cropped to him alone)
