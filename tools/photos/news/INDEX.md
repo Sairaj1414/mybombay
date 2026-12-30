@@ -102,3 +102,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - politics/sharad-pawar-2013-closeup.jpg: Sharad Pawar, close face, Jai Maharashtra channel launch, Mumbai, 27 Apr 2013 (Commons, Ministry of Agriculture / PIB, GODL-India, 592x754; enlarge onto a dark extended top)
 - politics/amit-thackeray-2020.jpg: Amit Thackeray, MNS, 2020 (Reachprathamsawant, CC BY-SA 4.0, Wikimedia Commons, file "MNS Leader Amit Thackeray.jpg", 635 px)
 - politics/raj-thackeray-2025.jpg: Raj Thackeray, MNS chief, Aug 2025 (from @AmitThackerays' X post 1960688466821570571, cropped to him alone)
+- food/burger-king-crispy-veg-tray.jpg: Burger King tray with two wrapped Crispy Veg burgers (Manvi.kesharii, CC BY-SA 4.0, Wikimedia Commons), file photo. food/pexels-38524183.jpg: Indian sweets on display (Pexels), Rep. image
