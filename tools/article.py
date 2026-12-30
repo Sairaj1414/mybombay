@@ -1,6 +1,7 @@
 """Print time, text and embedded reel/X links of news articles, read live from the shell.
 Usage: python3 article.py <url> [<url> ...]      Text without punctuation (Mid-Day) can hide decimals: "15 crore" may be 1.5."""
 import html, re, subprocess, sys
+import sys; sys.stdout.reconfigure(errors='replace')  # emoji surrogates in JSON-LD crashed print
 
 
 def parse(x):

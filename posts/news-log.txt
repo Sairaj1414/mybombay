@@ -467,3 +467,11 @@
 2026-12-30 | SKIPPED Shinde helps 14 Mumbai-Thane tourists stuck in Sonamarg snow (FPJ 20:57, Prahaar 20:58) SCORE 18+3+2+5+6+5+7=46, no clean clip found, rescue still under way VOICE=none
 2026-12-30 | SKIPPED Koli fish sellers v Central Railway Rs 1,000 fine (FPJ 01:30) SCORE 5+14+6+5+6+8+8=52 VOICE=none
 2026-12-30 | SKIPPED Complaint against SRK over burqa scene in King (IE 20:46, Loksatta 22:07) SCORE 20+13+0+15+5+4+7=64, religious row, filed Monday, no FIR VOICE=none
+2026-12-30 | SKIPPED Indian Embassy in Bucharest invites Romania to a free screening of SRK's King (BusinessToday 08:58, IE 09:47) SCORE 20+12+0+15+8+4+8=67, but the embassy's X post is 29 Dec 18:11 and Box Office Worldwide had it 21:40, over 12 h VOICE=none
+2026-12-30 | SKIPPED Yuvraj made Abhishek Sharma run 90 runs for sneaking out (Loksatta 23:20, Prahaar) SCORE 20+14+0+15+9+2+9=69, but clip on X 29 Dec 14:25, over 12 h; show footage belongs to Oaktree Sports VOICE=original
+2026-12-30 | SKIPPED Sanjay Raut answers BJP with a state-published book on Sambhaji Maharaj (Loksatta live 09:50) SCORE 18+18+0+15+5+4+6=66, but inflammatory row over a revered figure, his X post only, no reply from the government yet VOICE=original
+2026-12-30 | SKIPPED Mumbai concertgoers allege profiling in police drug tests (Mid-Day 07:36 only) SCORE 10+12+8+5+8+10+7=60 VOICE=none
+2026-12-30 | SKIPPED LPG cylinder 'may' go from Rs 942 to 1,281 in 2027 (Prabhat Khabar, Saam) SCORE 5+8+15+5+9+8+8=58, a forecast with Delhi prices, no decision VOICE=none
+2026-12-30 | SKIPPED BMC clears encroachments outside MNS shakha in Andheri West, MNS alleges vendetta (Mid-Day 21:39 only) SCORE 12+15+0+5+5+8+8=53, Monday's event, no clip VOICE=none
+2026-12-30 | SKIPPED MNS Pune chief Sainath Babar arrested after fake notes thrown at tehsildar (IE 29 Dec 20:56, Pioneer 08:24) SCORE 12+17+0+5+5+5+8=52, first reported 29 Dec 12:49, no clean clip, disputed modesty charge VOICE=original
+2026-12-30 | SKIPPED Shinde helps 24 Maharashtra tourists stuck in Kashmir snow, 14 out (Mid-Day 08:28) SCORE 18+3+2+10+6+4+7=50, no clean clip VOICE=original
