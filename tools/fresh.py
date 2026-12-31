@@ -8,7 +8,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 FEEDS = {"TOI": "https://timesofindia.indiatimes.com/sitemap/today", "MidDay": "https://www.mid-day.com/news-sitemap.xml",
          "FPJ": "https://www.freepressjournal.in/news-sitemap.xml", "IE": "https://indianexpress.com/news-sitemap.xml",
          "HT": "https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml", "Loksatta": "https://www.loksatta.com/news-sitemap.xml",
-         "Prahaar": "https://www.prahaar.in/news-sitemap.xml", "TV9": "https://www.tv9marathi.com/news-sitemap.xml"}
+         "Prahaar": "https://www.prahaar.in/news-sitemap.xml", "TV9": "https://www.tv9marathi.com/news-sitemap.xml",
+         "Mirror": "https://www.mumbaimirror.com/staticsitemap/news-sitemap.xml", "LokmatT": "https://www.lokmattimes.com/google-news-sitemap.xml"}
 KEY = re.compile(r"mumbai|bmc|thane|maharashtra|मुंबई|ठाणे|पालिका|लोकल|मेट्रो|महाराष्ट्र", re.I)
 
 
@@ -23,7 +24,7 @@ def when(s):
 
 def parse(xml):
     for b in re.findall(r"<(?:url|item)>(.*?)</(?:url|item)>", xml, re.S):
-        g = lambda p: (m := re.search(p, b, re.S)) and html.unescape(m[1].replace("<![CDATA[", "").replace("]]>", "")).strip() or ""
+        g = lambda p: (m := re.search(p, b, re.S)) and " ".join(html.unescape(m[1].replace("<![CDATA[", "").replace("]]>", "")).split()) or ""
         d = g(r"(?:publication_date|pubDate)>(.*?)</")
         if d:
             yield when(d), g(r"title>(.*?)</"), g(r"<(?:loc|link)>(.*?)</")
