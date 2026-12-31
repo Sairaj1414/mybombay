@@ -37,7 +37,7 @@ Before each post, check the page's latest post time (the one get-media call, ref
    Hook = first 2.5 s, makes people stop scrolling; facts only (from the 2 outlets). Keep the best 7-15 s (rule 17: a 7 s Reel beat a 33 s one 30x), never the whole clip. Hook text must be on screen from frame 1.
    --subs: English subtitles via Whisper; READ the printed subtitles: any wrong/odd line or a name not in the sources -> rerun without --subs.
    No creator handle on the video (owner). All text stays in the Reels safe zone (reel.py asserts it: lines <= ~840 px wide, so keep them short).
-   --voice (owner, 2026-12-17): Indian-English AI voiceover (edge-tts; pip install edge-tts). Script = facts from the 2 outlets only,
+   --voice (owner, 2026-12-17): Indian-English AI voiceover (tools/narrate.py, playbook rule 27d). Script = facts from the 2 outlets only,
    ~2.4 words/s, must end before the clip (asserts). Use it when the clip has no speech worth hearing. Check it by transcribing the result.
    --fill (owner, 2026-12-17: "like the moneycontrol Reels"): wide clips are zoomed to a tight 4:5 crop on the action; pick the
    value from a timed frame grid (0 = left, 1 = right). --music trending = original warm melodic track in that style.

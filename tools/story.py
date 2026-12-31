@@ -4,6 +4,7 @@ spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"
 "poll": two 1-word options -> the last beat shows "COMMENT 1 = METRO / 2 = ROAD" (comments were ~0 with yes/no questions); not with calm
 The last shot repeats the first one so the replay loops seamlessly (rewatches add watch time); "loop": false turns it off
 "voice": false = no AI voice and no word captions: big cards + music only (the "say" text still sets the timing, so put every fact on the cards)
+"female": true = the female narrator (default male). Spell numbers and abbreviations as words in "say" ("twenty eight", "I P R S")
 "calm": true for deaths, accidents, crimes with victims: same captions and voice, but slow shots, no punch-in, flash, shake or thumps
 beat: "say":   one spoken sentence (numbers in words or digits; facts only)
       "shots": ["clip.mp4@12.5", "photo.jpg@0.6", ...]  video @ start second, photo @ crop position 0-1; one per ~1 s of speech
@@ -19,6 +20,7 @@ import cv2, edge_tts
 import numpy as np
 from PIL import Image, ImageDraw
 from music import MOODS, pick
+from narrate import narrate
 from reel import F, H, M, RIGHT, TOP, W
 
 COL = {"w": r"\c&HFFFFFF&", "y": r"\c&H00D6FF&", "r": r"\c&H3C3CFF&"}
@@ -28,8 +30,11 @@ ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 ts = lambda s: f"0:{int(s // 60):02d}:{s % 60:05.2f}"
 
 
-def speak(says, tmp):
-    """One take for a natural flow, long pauses closed. Returns words (start, end, text) and the start time of each beat."""
+def speak(says, tmp, voice=True, female=False):
+    """Returns words (start, end, text) and the start time of each beat. voice: the narrator (narrate.py); without it edge-tts only sets the timing."""
+    if voice:
+        words, starts = narrate(says, f"{tmp}/v.wav", female)
+        return words, starts
     words = []
     async def go():
         c = edge_tts.Communicate(" ".join(says), "en-IN-NeerjaExpressiveNeural", rate="+6%", boundary="WordBoundary")
@@ -77,7 +82,7 @@ def build(spec, out):
     if spec.get("loop", True) and beats[0]["shots"][0] != beats[-1]["shots"][-1]:
         beats[-1]["shots"] = beats[-1]["shots"] + beats[0]["shots"][:1]
     tmp = tempfile.mkdtemp()
-    words, st = speak([b["say"] for b in beats], tmp)
+    words, st = speak([b["say"] for b in beats], tmp, spec.get("voice", True), spec.get("female", False))
     T = words[-1][1] + .35; nxt = st[1:] + [T]
     print(f"length {T:.1f} s, beats at", [round(x, 1) for x in st]); assert T <= 30, "too long: 30 s is the cap (length to aim for: playbook rules 23 and 26)"
     # shots -> frames, with punch-in, flash on each cut and a shake on each beat

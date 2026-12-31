@@ -6,9 +6,10 @@ Usage: python3 reel.py out.mp4 src.mp4 "VIRAL VIDEO" "White line 1|White line 2"
 --subs: speech -> English subtitles (Whisper large-v3, ~3 GB download on first use, ~1.5 min per 30 s).
         The subtitle text is printed and saved next to out.mp4 as .srt.txt: read it, and drop --subs if it looks wrong.
 """
-import argparse, os, subprocess, tempfile
+import argparse, os, re, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 from music import MOODS, pick
+from narrate import narrate
 
 W, H, M = 1080, 1920, 60
 # Instagram Reels safe zone: no text in the top 250 px (Reels header, camera), the bottom 420 px
@@ -99,16 +100,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f.write(f"Dialogue: 0,{t(a)},{t(b)},S,,0,0,0,,{text}\n")
 
 
-def tts(text, path, voice="en-IN-PrabhatNeural"):
-    """Neural voiceover (Microsoft Edge TTS, Indian English male). Needs pip install edge-tts."""
-    import asyncio, certifi
-    if os.path.exists("/root/.ccr/ca-bundle.crt"):  # cloud proxy re-signs TLS; edge-tts reads certifi at import
-        certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
-    import edge_tts
-    asyncio.run(edge_tts.Communicate(text, voice, rate="+8%").save(path))
-    assert os.path.getsize(path) > 1000, "voiceover came back empty"
-
-
 def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=False, music="news", voice="", fill=None, audio="mix"):
     probe = lambda *a: subprocess.check_output(["ffprobe", "-v", "error", *a, src], text=True).strip()
     dur = float(probe("-show_entries", "format=duration", "-of", "csv=p=0")) - start
@@ -148,10 +139,10 @@ def render(out, src, tag, lines, sub="", hook="", start=0.0, length=30.0, subs=F
     ins = (["[0:a]volume=0.25[r]"] if voice and keep else []) + mix
     labels = ("[r]" if voice and keep else "[0:a]" if keep else "") + "[m]"
     if voice:
-        tts(voice, f"{tmp}/v.mp3")
-        vlen = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/v.mp3"], text=True))
+        narrate(re.split(r"(?<=[.!?])\s+", voice.strip()), f"{tmp}/v.wav")
+        vlen = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{tmp}/v.wav"], text=True))
         assert vlen + 0.3 <= end, f"voiceover {vlen:.1f}s is longer than the clip {end:.1f}s: shorten the text"
-        inputs += ["-i", f"{tmp}/v.mp3"]
+        inputs += ["-i", f"{tmp}/v.wav"]
         ins.append(f"[{mi + 1}:a]adelay=300:all=1,volume=1.6[vo]"); labels += "[vo]"
     n = labels.count("[")
     v += ";" + ";".join(ins) + f";{labels}amix=inputs={n}:duration=longest:normalize=0,atrim=0:{end},loudnorm=I=-15:TP=-1.5[mx]"
