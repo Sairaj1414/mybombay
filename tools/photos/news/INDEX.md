@@ -108,3 +108,4 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - people/shailendra-stamp-2013.jpg: lyricist Shailendra on a 2013 stamp, Commons, India Post, GODL-India (500x379)
 - bollywood/karan-johar-2025-cannes.jpg: Karan Johar, Homebound photocall, Cannes, May 2025 (Kacy Bao, CC BY-SA 4.0, Wikimedia Commons)
 - bollywood/karan-johar-2017.jpg: Karan Johar, IIFA New York, July 2017 (Laura Lee Dooley, CC BY 2.0, Wikimedia Commons; sponsor wall behind)
+- politics/sandeep-deshpande-2025.jpg: Sandeep Deshpande, MNS, July 2025 (his own X post, @SandeepDadarMNS 1941314861604143503, 1080x1920 crop, FILE PHOTO label baked in)

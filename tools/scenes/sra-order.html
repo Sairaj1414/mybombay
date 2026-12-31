@@ -1,0 +1,20 @@
+<body style="margin:0;background:#000"><svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" font-family="Inter"></svg><script>
+// Government order stories: xdesk = name plate taken off a desk, xorder = the order with its one reason, xblank = complaint / inquiry not mentioned, xdates = two dates side by side
+const E=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},L=(a,b,x)=>a+(b-a)*E(x);
+const bg=(a,b)=>`<defs><radialGradient id=g cx=.5 cy=.32 r=.85><stop offset=0 stop-color="${a}"/><stop offset=1 stop-color="${b}"/></radialGradient></defs><rect width=1080 height=1920 fill="url(#g)"/>`;
+const tx=(x,y,s,c,t,a='middle')=>`<text x=${x} y=${y} text-anchor=${a} font-size=${s} font-weight=900 fill="${c}">${t}</text>`;
+const bar=(x,y,w,c='#c9c2b0')=>`<rect x=${x} y=${y} width=${w} height=14 rx=6 fill="${c}"/>`;
+const S={
+xdesk(t){const u=E((t-.7)/.7);return bg('#3f6f8f','#0a1a26')+`<rect x=330 y=470 width=420 height=330 rx=50 fill="#22303c"/><rect x=360 y=500 width=360 height=270 rx=36 fill="#2f4252"/>
+<rect x=90 y=790 width=900 height=60 rx=10 fill="#8a5a32"/><rect x=130 y=850 width=820 height=330 fill="#6f4524"/>
+<rect x=760 y=640 width=150 height=150 fill="#f3eddc"/>${[0,1,2,3].map(i=>bar(778,665+i*28,110)).join('')}
+<g transform="translate(${L(400,400,u)} ${L(735,470,u)}) rotate(${L(0,-14,u)})"><rect x=-230 y=-55 width=460 height=110 rx=12 fill="#1b1b1b"/><rect x=-218 y=-43 width=436 height=86 rx=8 fill="#d9a441"/>${tx(0,24,64,'#1b1b1b','TEHSILDAR')}</g>`},
+xorder(t){const k=L(.6,1,t/.5),h=E((t-.8)/.5);return bg('#8a6a3c','#1f1507')+`<g transform="translate(540 700) rotate(-2) scale(${k})"><rect x=-342 y=-262 width=720 height=600 fill="#0005"/><rect x=-360 y=-280 width=720 height=600 fill="#fbf7ec"/>
+${tx(0,-195,60,'#222','OFFICE ORDER')}<rect x=-310 y=-165 width=620 height=6 fill="#222"/>${bar(-310,-125,620)}${bar(-310,-90,560)}
+<rect x=-320 y=-48 width=${640*h} height=170 fill="#ffd600"/>${tx(0,24,64,'#222','ADMINISTRATIVE')}${tx(0,96,64,'#222','REASONS')}${bar(-310,160,620)}${bar(-310,195,590)}${bar(-310,230,340)}</g>`},
+xblank(t){const r=(y,a,d)=>{const s=E((t-d)/.25);return `<g transform="translate(0 ${y})"><rect x=130 y=-85 width=820 height=170 rx=24 fill="#fff"/>${tx(175,25,70,'#222',a,'start')}<g opacity=${s} transform="translate(790 0) scale(${L(1.8,1,(t-d)/.25)})"><rect x=-130 y=-52 width=260 height=104 rx=14 fill="#c62828"/>${tx(0,18,50,'#fff','NOT IN IT')}</g></g>`};
+return bg('#5b4a86','#120d22')+tx(540,470,54,'#cfc3f2','WHAT THE ORDER SAYS')+r(590,'COMPLAINT',.35)+r(800,'INQUIRY',1.1)},
+xdates(t){const c=(x,n,a,f,d)=>`<g transform="translate(${x} ${L(1400,650,(t-d)/.4)})"><rect x=-205 y=-200 width=410 height=420 rx=26 fill="#fff"/><path d="M-205 -110V-174a26 26 0 0 1 26 -26H179a26 26 0 0 1 26 26V-110Z" fill="${f}"/>${tx(0,-135,48,'#fff','DECEMBER')}${tx(0,70,190,'#222',n)}${tx(0,165,42,f,a)}</g>`;
+return bg('#1f6a5c','#06201c')+c(300,'29','BJP POST','#e65100',0)+c(780,'30','SRA ORDER','#c62828',.5)}};
+function go(n,t){document.getElementById('s').innerHTML=S[n](t)}
+</script>
