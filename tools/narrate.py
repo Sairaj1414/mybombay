@@ -3,7 +3,7 @@ Usage: python3 tools/narrate.py out.wav "First line." "Second line." [--female] 
 narrator-m/f.flac are synthetic voices made with Svara-TTS (Apache 2.0), not a real person. Never swap in a recording of a real person without their consent.
 First use installs about 5 GB into /root/tts (~5 min); then about 10 s of work per second of speech on 2 cores.
 Every line is transcribed and compared with the script; a misread line is spoken again. Names can still be off: read the "heard:" lines."""
-import difflib, json, os, re, subprocess, sys
+import ctypes, difflib, gc, json, os, re, subprocess, sys
 VENV = "/root/tts/v"; HERE = os.path.dirname(os.path.abspath(__file__)); GAP = .2
 norm = lambda w: re.sub(r"[^\w']", "", w.lower())
 
@@ -32,7 +32,8 @@ def narrate(lines, out, female=False):
         sh = lambda c: subprocess.run(c, shell=True, check=True)
         sh(f"pip install -q --break-system-packages uv; uv venv -q --clear -p 3.11 {VENV}")
         sh(f"uv pip install -q --python {VENV}/bin/python chatterbox-tts faster-whisper 'setuptools<80'; touch {VENV}/ok")
-    r = subprocess.run([f"{VENV}/bin/python", os.path.abspath(__file__), "--worker", json.dumps([lines, os.path.abspath(out), female])], stdout=subprocess.PIPE, text=True)
+    r = subprocess.run([f"{VENV}/bin/python", os.path.abspath(__file__), "--worker", json.dumps([lines, os.path.abspath(out), female])], stdout=subprocess.PIPE, text=True,
+                       env={**os.environ, "MALLOC_ARENA_MAX": "1", "MALLOC_TRIM_THRESHOLD_": "0"})  # memory grew per line until an 8 GB machine killed it
     assert r.returncode == 0, "narrator failed (see the error above)"
     res = json.loads(r.stdout.strip().split("\n")[-1])
     return [tuple(w) for w in res["words"]], res["starts"]
@@ -49,7 +50,7 @@ def worker(lines, out, female):
     for line in lines:
         best = None
         for seed in (7, 8, 9):
-            torch.manual_seed(seed)
+            gc.collect(); ctypes.CDLL("libc.so.6").malloc_trim(0); torch.manual_seed(seed)
             y = tts.generate(line, language_id="en", exaggeration=.6, cfg_weight=.4, temperature=.7)[0].numpy()
             y = librosa.effects.trim(y, top_db=38)[0]
             segs = ear.transcribe(librosa.resample(y, orig_sr=tts.sr, target_sr=16000), language="en", word_timestamps=True)[0]
