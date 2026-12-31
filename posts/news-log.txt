@@ -557,3 +557,9 @@
 2026-12-31 | SKIPPED Cine workers' body demands apology from Neetu Kapoor over a Dubai party (Prahaar 19:01) SCORE 14+13+0+10+6+3+7=53, one side only, statement of 30 Dec VOICE=none
 2026-12-31 | SKIPPED Nine Jharkhand Congress MLAs want ministers changed (TV9 16:57) SCORE 5+12+0+5+4+5+6=37, not Maharashtra VOICE=none
 2026-12-31 | SKIPPED Bawankule: will try to legalise encroached homes in Pune district (TV9 19:12) SCORE 10+6+8+10+6+5+6=51, a plan, Pune only VOICE=none
+2026-12-31 | POSTED STORY ENTERTAINMENT: Salman Khan's Monster, makers answer the AI claims with a video from the set | https://www.freepressjournal.in/entertainment/we-never-take-our-audience-for-granted-monster-makers-share-bts-video-of-salman-khan-performing-high-octane-action-in-front-of-fire-video https://www.lokmattimes.com/entertainment/monster-makers-release-behind-the-scenes-video-of-salman-khans-action-sequence-a001-w01/ | X post 16:49, FPJ 18:13 | @SKFilmsOfficial own clip | posts/2026-12-31-reel-salman-monster-real-or-ai.mp4 | SCORE 20+14+0+15+8+6+9=72 VOICE=ai (opens with the director's real 'three, two, one, action'), 27.8 s https://www.instagram.com/reel/DhnrEXiJaSg/
+2026-12-31 | SKIPPED Goregaon East 60-day traffic diversion (Mid-Day 20:02, Lokmat Times 20:19) SCORE 0+3+13+5+7+5+8=41, no clip VOICE=none
+2026-12-31 | SKIPPED Aaditya Thackeray on moving CISF staff from Kharghar to Kalyan (FPJ 19:57) SCORE 16+9+3+14+4+5+6=57, headline only read VOICE=none
+2026-12-31 | SKIPPED Four rock pythons and a monitor lizard rescued (Mid-Day 20:38) SCORE 0+8+4+13+7+3+8=43, clip not looked for VOICE=none
+2026-12-31 | SKIPPED Threat to Amitabh Bachchan's Jalsa, now NDTV, India Today, TOI too: same decision as 19:31 (56), gives hoaxers attention VOICE=none
+2026-12-31 | SKIPPED Mumbai's last sunset of 2026 at Marine Drive (FPJ 18:10) SCORE 5+0+2+12+7+3+9=38 VOICE=none
