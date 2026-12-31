@@ -517,3 +517,9 @@
 2026-12-31 | SKIPPED NCP (SP) reportedly told to be ready for realignment (FPJ 30 Dec 23:13) SCORE 18+15+2+14+6+5+6=66, passes the gate but one outlet, unnamed sources, denied by its MP VOICE=none
 2026-12-31 | SKIPPED SRK signs Jailer 2 director Nelson (TOI 06:41 from Pinkvilla) SCORE 20+5+0+15+6+5+8=59, unnamed source, no final call VOICE=none
 2026-12-31 | SKIPPED CR 8 more 15-car locals and WR 104 faster trains from 1 Jan (IE 19:55, Mid-Day 20:42, FPJ 21:18) SCORE 0+3+13+5+7+5+8=41 VOICE=none
+2026-12-31 | POSTED STORY BOLLYWOOD: Kangana hits back at Karan Johar, 'who is he to cut my lines' | https://x.com/KanganaTeam/status/2138464703097811104 https://indianexpress.com/article/entertainment/bollywood/kangana-ranaut-karan-johar-koffee-with-karan-nepotism-movie-mafia-fake-story-sore-loser-helpless-rattled-11027748/ https://www.freepressjournal.in/entertainment/who-is-he-to-cut-my-lines-kangana-ranaut-slams-karan-johar-over-his-koffee-with-karan-9-revelation-calls-him-a-clown | her X post 08:08, FPJ 08:35, IE 09:18 | @KanganaTeam 2020 file video + Commons photos | posts/2026-12-31-reel-kangana-karan-cut-my-lines.mp4 | SCORE 20+18+0+15+8+5+9=75 VOICE=ai (new narrator), 27.8 s https://www.instagram.com/reel/DhmX-lcAqfV/
+2026-12-31 | SKIPPED Gogawale taunts Uddhav Thackeray, hints at 'Operation Tiger' next phase (Mid-Day 08:28) SCORE 16+14+0+14+6+5+6=61, one outlet, no clip VOICE=none
+2026-12-31 | SKIPPED NCP (SP) rules out joining NDA (Mid-Day 08:32) SCORE 17+9+0+14+5+5+6=56, unnamed source, one outlet VOICE=none
+2026-12-31 | SKIPPED Reward offered for slapping Sanjay Raut over Sambhaji Maharaj book row (TV9 09:02): call to violence, inflammatory history row, not scored
+2026-12-31 | SKIPPED 18,000 police for New Year's Eve (HT 07:36, Mid-Day 07:57) SCORE 5+3+12+8+7+5+8=48, road closures already posted 30 Dec VOICE=none
+2026-12-31 | SKIPPED Siddhivinayak open all night (TV9 live blog 08:22) SCORE 14+0+10+8+8+5+9=54 VOICE=none
