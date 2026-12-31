@@ -532,3 +532,10 @@
 2026-12-31 | SKIPPED Cyber police stations only for frauds above Rs 1 crore (HT 07:37, Mumbai Mirror 04:00) SCORE 5+8+12+5+7+6+7=50 VOICE=none
 2026-12-31 | SKIPPED Amitabh Bachchan on meeting Virat Kohli (Loksatta 10:43) SCORE 20+4+0+14+6+2+8=54, broadcaster's show clip VOICE=original
 2026-12-31 | SKIPPED Undercover police and students at tonight's parties (Mumbai Mirror 04:00): same story as the owner's claimed drug-slang Reel, not scored
+2026-12-31 | POSTED STORY ENTERTAINMENT: makers of SRK's King publish a newspaper apology, film recertified | https://www.deccanherald.com/entertainment/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification-4273192 https://www.tribuneindia.com/news/entertainment/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification | PTI 11:55 | @iamsrk file videos 2024 and 2025 + own drawn scenes | posts/2026-12-31-reel-king-newspaper-apology.mp4 | SCORE 20+15+0+15+8+5+9=72 VOICE=ai, 26.2 s https://www.instagram.com/reel/DhmyBtABxih/
+2026-12-31 | SKIPPED Mundhe: Rs 17 paracetamol infusion, MRP Rs 810 (TV9 12:25) SCORE 12+16+14+13+9+8+10=82, but first reported 1-2 Dec (IE, TOI), letter dated 17 Nov, nothing new today VOICE=none
+2026-12-31 | SKIPPED Railway minister: 35 lakh bedsheets stolen in four years (TOI 08:01, HT clip) not scored, same figures in Loksatta 30 Dec 15:08, over 12 h VOICE=original
+2026-12-31 | SKIPPED No SMS alert for UPI payments up to Rs 500 from 1 January (Loksatta 12:10) not scored, first reported 7 Dec VOICE=none
+2026-12-31 | SKIPPED Goregaon call centre extorted card defaulters with leaked bank data (Mid-Day 13:28) SCORE 3+15+13+3+8+9+8=59, one outlet, bank not named VOICE=none
+2026-12-31 | SKIPPED Fire alarm at Shivaji Chhatrapati Maharaj metro station (Mid-Day 13:27) SCORE 8+8+13+5+8+5+9=56, one outlet, cause unknown VOICE=none
+2026-12-31 | SKIPPED Shami on respect for senior cricketers (Rediff 10:54) SCORE 15+14+0+15+8+3+8=63 VOICE=original
