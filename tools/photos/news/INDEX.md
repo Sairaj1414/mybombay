@@ -103,3 +103,6 @@ food/pexels-30669257.jpg, pexels-40475645.jpg, pexels-9316211.jpg: Asian restaur
 - politics/amit-thackeray-2020.jpg: Amit Thackeray, MNS, 2020 (Reachprathamsawant, CC BY-SA 4.0, Wikimedia Commons, file "MNS Leader Amit Thackeray.jpg", 635 px)
 - politics/raj-thackeray-2025.jpg: Raj Thackeray, MNS chief, Aug 2025 (from @AmitThackerays' X post 1960688466821570571, cropped to him alone)
 - food/burger-king-crispy-veg-tray.jpg: Burger King tray with two wrapped Crispy Veg burgers (Manvi.kesharii, CC BY-SA 4.0, Wikimedia Commons), file photo. food/pexels-38524183.jpg: Indian sweets on display (Pexels), Rep. image
+- people/salman-khan-2023.jpg: Salman Khan, serious face, Commons File:Salman_Khan_in_2023_(1)_(cropped).jpg, Bollywood Hungama, CC BY 3.0 (509x478)
+- people/javed-akhtar-2026.jpg: Javed Akhtar, Commons File:Javed_Akhtar_at_Jaipur_Literature_Festival_2026.jpg, Vikas Tanwar, CC BY-SA 4.0 (1280x1707)
+- people/shailendra-stamp-2013.jpg: lyricist Shailendra on a 2013 stamp, Commons, India Post, GODL-India (500x379)
