@@ -1,0 +1,20 @@
+<body style="margin:0;background:#000"><svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" font-family="Inter"></svg><script>
+// Apology and re-certified film stories: npaper = notice in a newspaper, npaper2 = close-up, ntrim = running time shrinks, ncert = cleared stamp, nver = old cut v new cut
+const E=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},L=(a,b,x)=>a+(b-a)*E(x);
+const bg=(a,b)=>`<defs><radialGradient id=g cx=.5 cy=.32 r=.85><stop offset=0 stop-color="${a}"/><stop offset=1 stop-color="${b}"/></radialGradient></defs><rect width=1080 height=1920 fill="url(#g)"/>`;
+const bar=(x,y,w,h=11,c='#bdb6a4')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=5 fill="${c}"/>`;
+const col=(x,y,w,n)=>[...Array(n)].map((_,i)=>bar(x,y+i*24,w*[1,.94,1,.88,.97,.6][i%6])).join('');
+const paper=(hl)=>`<rect x=-352 y=-262 width=730 height=640 fill="#0006"/><rect x=-370 y=-280 width=740 height=640 fill="#f3eddc"/><path d="M0 -280V360" stroke="#0001" stroke-width=10 />
+<text y=-205 text-anchor=middle font-size=58 font-weight=900 fill="#222">THE MORNING PAPER</text><rect x=-340 y=-182 width=680 height=5 fill="#222"/>${col(-340,-150,190,20)}${col(150,-150,190,20)}
+<rect x=-130 y=-155 width=260 height=480 fill="#fff" stroke="#c62828" stroke-width=${6+hl*6} /><text y=-95 text-anchor=middle font-size=42 font-weight=900 fill="#c62828">PUBLIC</text><text y=-48 text-anchor=middle font-size=42 font-weight=900 fill="#c62828">APOLOGY</text>${col(-105,-15,210,13)}`;
+const S={
+npaper(t){const k=L(.2,1,t/.6);return bg('#a8793f','#2a1808')+`<g transform="translate(540 690) rotate(${L(-380,-4,t/.6)}) scale(${k*.85})">${paper(t>.8?.5+.5*Math.sin(t*7):0)}</g>`},
+npaper2(t){const k=L(1.25,2.1,t/1.6);return bg('#a8793f','#2a1808')+`<g transform="translate(540 ${L(600,700,t/1.6)}) rotate(-3) scale(${k})">${paper(1)}</g>`},
+ntrim(t){const u=E((t-.5)/1.2),w=L(800,764,(t-.5)/1.2);return bg('#1f6a5c','#06201c')+`<g transform="translate(0 85)"><text x=540 y=430 text-anchor=middle font-size=46 font-weight=800 fill="#9fd6c9">RUNNING TIME</text><text x=540 y=600 text-anchor=middle font-size=170 font-weight=900 fill="#fff">${Math.floor((197*60+38-534*u)/60)} min</text>
+<rect x=140 y=680 width=800 height=70 rx=16 fill="#c62828"/><rect x=140 y=680 width=${w} height=70 rx=16 fill="#ffd600"/>${[...Array(16)].map((_,i)=>`<rect x=${162+i*47} y=702 width=22 height=26 rx=5 fill="#1f6a5c"/>`).join('')}</g>`},
+ncert(t){const s=E((t-.7)/.18);return bg('#27518f','#081428')+`<g transform="translate(540 670) rotate(-3) scale(.85)"><rect x=-262 y=-222 width=560 height=480 fill="#0005"/><rect x=-280 y=-240 width=560 height=480 rx=14 fill="#f6f1e4"/><text y=-155 text-anchor=middle font-size=50 font-weight=900 fill="#222">NEW VERSION</text>${bar(-220,-125,440,6,'#222')}${col(-220,-85,440,5)}
+${s>0?`<g transform="translate(20 130) rotate(-9) scale(${L(2.3,1,(t-.7)/.18)})" opacity=${s}><rect x=-215 y=-62 width=430 height=124 rx=16 fill="#f6f1e4" stroke="#14833f" stroke-width=12 /><text y=26 text-anchor=middle font-size=74 font-weight=900 fill="#14833f">CLEARED</text></g>`:''}</g>`},
+nver(t){const c=(x,a,f,b,d)=>`<g transform="translate(${x} ${L(1300,670,(t-d)/.45)})"><rect x=-205 y=-230 width=410 height=440 rx=26 fill="${f}"/><circle cy=-50 r=105 fill="#fff"/>${[0,72,144,216,288].map(q=>`<circle cx=${62*Math.cos((q+t*60)*Math.PI/180)} cy=${-50+62*Math.sin((q+t*60)*Math.PI/180)} r=23 fill="${f}"/>`).join('')}<circle cy=-50 r=13 fill="${f}"/><text y=125 text-anchor=middle font-size=66 font-weight=900 fill="#fff">${a}</text><text y=175 text-anchor=middle font-size=36 font-weight=800 fill="#fff">${b}</text></g>`;
+return bg('#5b4a86','#120d22')+c(300,'OLD','#c62828','197 min',0)+c(780,'NEW','#14833f','188 min',.35)}};
+function go(n,t){document.getElementById('s').innerHTML=S[n](t)}
+</script>
