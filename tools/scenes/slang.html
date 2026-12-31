@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}svg{display:block}text{font-family:Inter,'Inter Black',sans-serif;font-weight:900}</style><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const c=(x)=>Math.max(0,Math.min(1,x)),pop=(t,a,d=.28)=>{const p=c((t-a)/d);return p==0?0:p<.7?1.12*p/.7:1.12-.12*(p-.7)/.3};
+const T=(x,y,s,f,t,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const G=(x,y,k,b,r=0)=>k<=0?'':`<g transform="translate(${x},${y}) rotate(${r}) scale(${k})">${b}</g>`;
+const bg=(a,b,t)=>{let o=R(0,0,1080,1920,0,a);for(let i=-3;i<14;i++)o+=`<path d="M${i*180+(t*40)%180} 0 l90 0 l-500 1920 l-90 0z" fill="${b}"/>`;return o};
+const heart=(k)=>`<path transform="scale(${k})" d="M0 35C-70-15-55-70-25-70-8-70 0-55 0-48 0-55 8-70 25-70 55-70 70-15 0 35z" fill="#ff3d6e"/>`;
+// one chat bubble; me=right side, hot=[word, reveal time]
+const msg=(y,txt,me,t,a,hot)=>{const w=Math.min(700,txt.length*27+80),x=me?890-w:190,k=pop(t,a);const on=hot&&t>hot[1];
+ let b=R(-w/2,-52,w,104,34,on?'#ffd600':me?'#1f8f63':'#2b3942')+T(0,17,46,on?'#111':'#fff',txt);return G(x+w/2,y,k,b)};
+const phone=(b,t)=>'<g transform="translate(27,62) scale(.95)">'+R(130,350,820,1010,70,'#0b0f13','stroke="#fff" stroke-width="10"')+R(150,370,780,110,50,'#1c2830')+`<circle cx="215" cy="425" r="34" fill="#8a63ff"/>`+T(270,441,42,'#fff','NYE PARTY','start')+b+'</g>';
+const cop=(x,y,k,r=0)=>G(x,y,k,`<ellipse cx="0" cy="30" rx="215" ry="42" fill="#0d1733"/><path d="M-190 20C-240-90-130-150 0-150S240-90 190 20z" fill="#1d2f63"/>`+R(-190,-22,380,46,8,'#f28c1e')+`<circle cx="0" cy="-70" r="34" fill="#ffd54a"/><path d="M0-92l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#a8741a"/>`,r);
+const card=(w,top,bot,col,t,a,b2)=>{const flip=c((t-a)/.35),s=Math.abs(1-2*flip)||.02,f=flip>.5;return `<g transform="scale(${s},1)">`+R(-w/2,-130,w,260,40,f?col:'#fff','stroke="#111" stroke-width="10"')+(f?T(0,-48,58,'#ffd600','&quot;'+top.replace('?','')+'&quot;')+T(0,80,b2,'#fff',bot):T(0,34,100,'#111',top))+'</g>'};
+const S={
+ hook:t=>{const h=t>2.5,k=.92+.08*pop(t+.3,0)+.02*Math.sin(t*5);return bg(h?'#c3142b':'#ff6f9c',h?'#d1243b':'#ff80a9',t)+G(540,610,k*(h?1+.12*Math.max(0,1-(t-2.5)*4):1),R(-420,-170,840,340,90,h?'#111':'#fff')+`<path d="M-330 140l-70 130 190-105z" fill="${h?'#111':'#fff'}"/>`+T(0,58,h?165:180,h?'#fff':'#111',h?'HEROIN':'pookie'),-3+Math.sin(t*3))+(h?cop(760,930,.8*pop(t,2.7),8):G(800,900,1+.1*Math.sin(t*8),heart(1.5),12)+G(330,420,1+.1*Math.cos(t*7),heart(.9),-14))},
+ codes:t=>bg('#d81f36','#e23148',t)+G(540,520,pop(t+.3,0),card(760,'DELULU?','LSD','#111',t,.5,130),-2)+G(540,820,pop(t,1.35),card(760,'SKIBIDI?','MD','#111',t,1.95,120),2)+G(540,1120,pop(t,2.7),card(760,'GOOFY?','KETAMINE','#111',t,3.3,130),-2),
+ chat:t=>bg('#0f7a5a','#138a67',t)+phone(msg(560,'whts trndin fr nye party??',0,t,-.3)+msg(700,'No liquid story bruh?',1,t,.5,['',2.2])+msg(840,'Dont g ful delulu nw',0,t,.95,['',2.5])+msg(980,'skibidi is so last cson',1,t,1.4,['',2.8])+msg(1120,'nye gonna b W fr',0,t,1.85)+msg(1260,'Slay',1,t,2.1),t),
+ team:t=>{const x=540+190*Math.sin(t*1.7),y=640+70*Math.cos(t*2.3);let o=bg('#10224f','#152b61',t);['bruh','slay','W fr','rizz','no cap','pookie','sus','delulu'].forEach((w,i)=>{const X=250+(i%3)*290,Y=430+Math.floor(i/3)*200,d=Math.hypot(X-x,Y-y)<150;o+=G(X,Y,d?1.25:1,T(0,18,66,d?'#ffd600':'#7f93cf',w),i%2?5:-5)});return o+G(x,y,1,`<circle r="150" fill="#ffffff22" stroke="#fff" stroke-width="22"/><path d="M108 108l130 130" stroke="#ffd600" stroke-width="44" stroke-linecap="round"/>`)+cop(250,960,.62)},
+ cute:t=>bg('#ff8fb1','#ff9dbb',t)+[0,1,2,3,4].map(i=>G(180+i*180,980-((t*260+i*150)%640),.6+.15*(i%3),heart(1.2),i*14-28)).join('')+G(540,600,1+.03*Math.sin(t*6),R(-400,-150,800,300,90,'#fff')+T(0,45,150,'#111','pookie'),2*Math.sin(t*4)),
+ kit:t=>{const s=Math.max(0,120-Math.floor(c(t/2.2)*120)),m=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');return bg('#0b6fa8','#0f7cba',t)+G(360,650,pop(t+.3,0),R(-120,-280,240,560,44,'#fff','stroke="#111" stroke-width="10"')+R(-55,-190,110,230,20,'#dfe7ee')+R(-55,-150,110,20,0,'#d81f36')+(t>2.2?R(-55,-70,110,20,0,'#d81f36'):'')+`<circle cx="0" cy="160" r="52" fill="#dfe7ee"/>`,-7)+G(750,620,pop(t,.15),`<circle r="190" fill="#111" stroke="#fff" stroke-width="16"/><path d="M0-190A190 190 0 ${t>1.1?1:0} 1 ${190*Math.sin(c(t/2.2)*6.27)} ${-190*Math.cos(c(t/2.2)*6.27)}" fill="none" stroke="#ffd600" stroke-width="18"/>`+T(0,42,120,'#fff',m))}
+};
+function go(n,t){document.getElementById('s').innerHTML=S[n](t)}
+</script>
