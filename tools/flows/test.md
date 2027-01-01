@@ -3,9 +3,9 @@ WHICH FORMAT: slots are 0 = morning, 1 = midday, 2 = evening. Run:
 `python3 -c "import datetime as d,sys;n=d.datetime.now(d.timezone(d.timedelta(hours=5,minutes=30)));print(['ALERT','CHECK','GROUP CHAT'][((n.date()-d.date(2027,1,2)).days+int(sys.argv[1]))%3])" SLOT`
 Never swap the format because another one is easier: the rotation stops posting time from deciding the winner.
 
-SPEC for all three: `"flat": true, "loop": false, "voice": true`, the same narrator, 20-25 s. ALERT keeps word captions. CHECK and GROUP CHAT add `"captions": false`, their pictures already show the words. `"cards": []` in every beat.
+SPEC for all three: `"flat": true, "loop": false, "voice": true`, the same narrator, 15-20 s. ALERT adds `"speed": 1.2` (owner's choice), CHECK and GROUP CHAT use the default; keep this the same all 14 days. ALERT keeps word captions. CHECK and GROUP CHAT add `"captions": false`, their pictures already show the words. `"cards": []` in every beat.
 1. mkdir -p /tmp/w, write /tmp/w/data.json, then `python3 tools/scenes/render.py alert` (or check, gchat) -> /tmp/w/<name>.mp4, 24 s.
-   Times need the voice first: run tools/narrate.py once, read the line starts it prints, put them in "at" and "end", then render. The narrator blurs letters spoken one by one ("O T P"): say "code, password or pin" and show OTP on screen.
+   Times need the voice first: run tools/narrate.py once (`--speed=1.2` for ALERT), read the line starts it prints, put them in "at" and "end", then render. The narrator blurs letters spoken one by one ("O T P"): say "code, password or pin" and show OTP on screen.
 2. Shots play that file in order: give each beat the seconds it covers ("/tmp/w/alert.mp4@0", "@2.5" ...), so nothing jumps back. Set "end" to the second the last beat starts. No story.py "send" here: the send card is in the scene.
 3. story.py, then `python3 tools/qc.py <mp4> --clip` (drawn scenes have no cuts), then look at the grid. Something on screen must change at least every 3 s. Text cut off, overlapping or unreadable on a phone = rebuild.
 
