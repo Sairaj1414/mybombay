@@ -572,3 +572,10 @@
 2027-01-01 | SKIPPED Scotch, chocolates, cars may get cheaper from today (TV9 07:35) not scored, ET had it on 31 Dec 07:54, shop prices not certain VOICE=ai
 2027-01-01 | SKIPPED Raj Thackeray on the Shivaji Maharaj statue at a Dadar school (Google News 04:43) not scored, his statement is from 28 Dec VOICE=none
 2027-01-01 | SKIPPED Khushbu Purnekar resumes hunger strike in Thane (FPJ 31 Dec 21:44, Mirror 04:00) not scored, murder victim's family, health claims disputed VOICE=original
+2027-01-01 | POSTED STORY CIVIC: BEST bus fires, Rs 10,000 fine almost every time (21 fires, 12 on route) https://www.instagram.com/reel/Dho7XnABWgp/ | https://indianexpress.com/article/cities/mumbai/mumbai-best-bus-fires-rti-records-rs-10000-fine-wet-lease-operators-11029078/ | IE 09:05 (own RTI, single big source; fires confirmed by FPJ, Deccan Herald) SCORE 12+16+12+15+8+6+10=79 VOICE=ai | posts/2027-01-01-reel-best-bus-fires-fine.mp4
+2027-01-01 | SKIPPED Gujarat boy, 14, given chemo, Tata Memorial found no cancer (IE 06:55) SCORE 14+19+7+5+9+10+10=74 but first report TOI 31 Dec 05:27, probe order 31 Dec ~16:20, over 12 h; postable on a NEW step (committee report, hospital's reply); never name the boy VOICE=ai
+2027-01-01 | SKIPPED Auto strike on 4 January over bike taxis (TOI 05:56) not scored, announced since 14 Dec (HT), ANI 31 Dec; unclear if Mumbai autos stop or only protest at RTOs VOICE=ai
+2027-01-01 | SKIPPED Sanjay Raut v BJP, Golwalkar book (HT 07:32, Mid-Day 08:23) SCORE 16+16+0+14+6+4+6=62, press talk was 31 Dec VOICE=original
+2027-01-01 | SKIPPED CSMT trains honk at midnight, Central Railway's own 29 s clip SCORE 10+3+1+15+9+8+9=55, first four 29 VOICE=original
+2027-01-01 | SKIPPED Amitabh Bachchan on New Year (Lokmat Times 08:47) SCORE 19+7+0+14+7+8+8=63 VOICE=ai
+2027-01-01 | SKIPPED Koli women, Rs 1,000 fine for fish water at CSMT (Loksatta 09:29) SCORE 10+15+10+8+8+8+10=69, lower than the bus story, one outlet, announcement date not checked VOICE=ai
