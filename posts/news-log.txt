@@ -579,3 +579,4 @@
 2027-01-01 | SKIPPED CSMT trains honk at midnight, Central Railway's own 29 s clip SCORE 10+3+1+15+9+8+9=55, first four 29 VOICE=original
 2027-01-01 | SKIPPED Amitabh Bachchan on New Year (Lokmat Times 08:47) SCORE 19+7+0+14+7+8+8=63 VOICE=ai
 2027-01-01 | SKIPPED Koli women, Rs 1,000 fine for fish water at CSMT (Loksatta 09:29) SCORE 10+15+10+8+8+8+10=69, lower than the bus story, one outlet, announcement date not checked VOICE=ai
+2027-01-01 | TEST ALERT warm-up, outside the slots (owner asked for it in chat, not counted): fake New Year greeting cards that install an app, Maharashtra Cyber advisory, 1930. VOICE=ai, 23.6 s, lure + alert scenes | Mid-Day 07:34, FPJ 18 Dec | posts/2027-01-01-reel-alert-fake-new-year-card.mp4 | POSTED https://www.instagram.com/reel/Dho8z7mh_ty/ | the 12:38 ALERT must be a different story, not a scam
