@@ -580,3 +580,7 @@
 2027-01-01 | SKIPPED Amitabh Bachchan on New Year (Lokmat Times 08:47) SCORE 19+7+0+14+7+8+8=63 VOICE=ai
 2027-01-01 | SKIPPED Koli women, Rs 1,000 fine for fish water at CSMT (Loksatta 09:29) SCORE 10+15+10+8+8+8+10=69, lower than the bus story, one outlet, announcement date not checked VOICE=ai
 2027-01-01 | TEST ALERT warm-up, outside the slots (owner asked for it in chat, not counted): fake New Year greeting cards that install an app, Maharashtra Cyber advisory, 1930. VOICE=ai, 23.6 s, lure + alert scenes | Mid-Day 07:34, FPJ 18 Dec | posts/2027-01-01-reel-alert-fake-new-year-card.mp4 | POSTED https://www.instagram.com/reel/Dho8z7mh_ty/ | the 12:38 ALERT must be a different story, not a scam
+2027-01-01 | SKIPPED Koli women, Rs 1,000 fish-water fine at CSMT (Loksatta 09:29) still one outlet, announcement date unknown
+2027-01-01 | SKIPPED Two-wheeler ban on JNPA-Palaspe road (Loksatta 09:19) only a proposal, one outlet
+2027-01-01 | SKIPPED Auto-taxi protest at 50+ RTOs on 4 January (ANI 31 Dec) more than 48 h away, unclear if Mumbai autos stop; recheck for an ALERT on 2-3 January
+2027-01-01 | TEST ALERT slot 1 (warm-up, not counted): banks may skip SMS for payments of Rs 500 or less, HDFC UPI from today, ICICI 7 Jan; turn on app alerts + register email. Send to: parents. Gate yes/yes/yes. VOICE=ai, 16.8 s, alert scene | Business Standard 31 Dec, Outlook Money 28 Dec, News Karnataka 1 Jan 10:02 (rule starts today) | posts/2027-01-01-reel-alert-bank-sms-500.mp4 | POSTED https://www.instagram.com/reel/DhpR9yXBLug/
