@@ -563,3 +563,12 @@
 2026-12-31 | SKIPPED Four rock pythons and a monitor lizard rescued (Mid-Day 20:38) SCORE 0+8+4+13+7+3+8=43, clip not looked for VOICE=none
 2026-12-31 | SKIPPED Threat to Amitabh Bachchan's Jalsa, now NDTV, India Today, TOI too: same decision as 19:31 (56), gives hoaxers attention VOICE=none
 2026-12-31 | SKIPPED Mumbai's last sunset of 2026 at Marine Drive (FPJ 18:10) SCORE 5+0+2+12+7+3+9=38 VOICE=none
+2027-01-01 | SKIPPED Manoj Muntashir slams Neetu Kapoor, Sonakshi Sinha over the Dubai night with Pakistani artistes (TOI 01:03, India News 23:20, Moneycontrol 31 Dec 19:17) SCORE 13+17+0+13+8+4+8=63, first report over 12 h old, no reply from the stars found VOICE=original
+2027-01-01 | SKIPPED CSMT local trains honk at midnight (FPJ 00:00, @mumbaiheritage clip 00:25, 13 s) SCORE 10+3+1+15+9+3+9=50, first four 29, yearly tradition VOICE=original
+2027-01-01 | SKIPPED Agarkar on why Gill replaced Rohit Sharma as ODI captain (Loksatta 23:38, TOI 31 Dec 18:21) SCORE 18+8+0+12+8+5+7=58, over 12 h old, he praises Gill and does not criticise Rohit VOICE=original
+2027-01-01 | SKIPPED Rohit Sharma's 300th ODI at Eden Gardens (Prahaar 00:40) SCORE 20+3+0+12+8+6+9=58 VOICE=ai
+2027-01-01 | SKIPPED Rules from 1 January, no bank SMS for payments up to Rs 500 (Loksatta 07:00, TV9 07:29) SCORE 6+8+14+5+9+7+9=58, first four 33 VOICE=ai
+2027-01-01 | SKIPPED Woman allegedly abuses traffic police at Nariman Point (FPJ 00:06) SCORE 0+15+3+3+6+5+8=40, private person, one outlet, no clip VOICE=none
+2027-01-01 | SKIPPED Scotch, chocolates, cars may get cheaper from today (TV9 07:35) not scored, ET had it on 31 Dec 07:54, shop prices not certain VOICE=ai
+2027-01-01 | SKIPPED Raj Thackeray on the Shivaji Maharaj statue at a Dadar school (Google News 04:43) not scored, his statement is from 28 Dec VOICE=none
+2027-01-01 | SKIPPED Khushbu Purnekar resumes hunger strike in Thane (FPJ 31 Dec 21:44, Mirror 04:00) not scored, murder victim's family, health claims disputed VOICE=original
