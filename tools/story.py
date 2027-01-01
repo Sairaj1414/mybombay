@@ -3,7 +3,7 @@ Usage: python3 tools/story.py spec.json out.mp4        Example spec: tools/story
 spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"], "beats": [beat, ...]}      beats and length: playbook rules 23 and 26, 30 s cap
 "send": "YOUR OFFICE GROUP" -> the last beat shows "SEND THIS TO / YOUR OFFICE GROUP" (rule 28; replaces "poll": 2 comments on 145 Reels)
 "captions": false = no word captions (gchat scenes: the bubbles already show every word)
-"flat": true = no zoom, shake, flash or dark gradient: always use it with the drawn alert / check / gchat scenes, whose text must not be cropped
+"flat": true ON A BEAT = no zoom, shake, flash or dark gradient, black captions: put it on each beat that shows a drawn scene (alert, check, proof ...), never on the first beat
 "poll": two 1-word options -> the last beat shows "COMMENT 1 = METRO / 2 = ROAD" (comments were ~0 with yes/no questions); not with calm
 The last shot repeats the first one so the replay loops seamlessly (rewatches add watch time); "loop": false turns it off
 "voice": false = no AI voice and no word captions: big cards + music only (the "say" text still sets the timing, so put every fact on the cards)
@@ -80,7 +80,7 @@ def card(text):
 
 
 def build(spec, out):
-    beats = spec["beats"]; calm = spec.get("calm", False); flat = spec.get("flat", False); assert spec["music"] in MOODS, f"music must be one of {list(MOODS)}"
+    beats = spec["beats"]; calm = spec.get("calm", False); drawn = lambda b: b.get("flat", spec.get("flat", False)); assert spec["music"] in MOODS, f"music must be one of {list(MOODS)}"
     if spec.get("poll") and not calm:
         a, b = spec["poll"]; beats[-1]["cards"] = [["", f"70w:COMMENT|110y:1 = {a}|110y:2 = {b}"]]
     if spec.get("send"):
@@ -94,8 +94,10 @@ def build(spec, out):
     # shots -> frames, with punch-in, flash on each cut and a shake on each beat
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
                             "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", f"{tmp}/base.mp4"], stdin=subprocess.PIPE)
+    shade = np.array([1 - 110 / 255 * min(1, max(0, y - 850) / 450) for y in range(H)], np.float32)[:, None, None]  # darker lower half under the captions
     n = 0; xs = np.arange(W); fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     for b, a, e in zip(beats, st, nxt):
+        flat = drawn(b)
         assert (e - a) / len(b["shots"]) <= (3.6 if calm or flat else 2.2), f"add shots: {b['say']!r} holds each shot {(e - a) / len(b['shots']):.1f} s"
         for i, s in enumerate(b["shots"]):
             src, x = s.rsplit("@", 1); end = round((a + (e - a) * (i + 1) / len(b["shots"])) * 30); cnt = end - n
@@ -118,12 +120,11 @@ def build(spec, out):
                     cv2.polylines(f, [np.stack([xs, y], 1).astype(np.int32)], False, (255, 240, 200), 9, cv2.LINE_AA)
                 if k < 3 and n >= 3 and not calm and not flat:
                     f = cv2.addWeighted(f, 1, np.full_like(f, 255), (.35, .2, .08)[k], 0)
+                if not flat: f = (f * shade).astype(np.uint8)
                 enc.stdin.write(f.tobytes()); n += 1
     enc.stdin.close(); assert enc.wait() == 0
-    # tag + dark lower half
+    # tag
     im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im)
-    for y in range(H if flat else 850, H):
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(110 * min(1, (y - 850) / 450))))
     x = M
     for text, bg, fg in (("MY BOMBAY", (255, 214, 0), (0, 0, 0)), (spec["tag"], (220, 30, 40), (255, 255, 255))):
         f = F("Inter-Black.otf", 40); w = d.textlength(text, font=f)
@@ -143,9 +144,10 @@ def build(spec, out):
         groups[-1].append(w)
     nextw = [w[0] for w in words[1:]] + [T]; i = 0
     # drawn yellow scenes: black captions with a red word, lower down and without an outline
-    base, hot = (r"\c&H111111&", r"\c&H2F1EE0&") if flat else (COL["w"], COL["y"])
-    pre = r"{\bord0\shad0\an2\pos(495,1550)%s}" % base if flat else ""
     for g in groups if spec.get("voice", True) and spec.get("captions", True) else []:
+        flat = drawn(beats[max(k for k, x in enumerate(st) if x <= g[0][0] + .01)])
+        base, hot = (r"\c&H111111&", r"\c&H2F1EE0&") if flat else (COL["w"], COL["y"])
+        pre = r"{\bord0\shad0\an2\pos(495,1550)%s}" % base if flat else ""
         for j, w in enumerate(g):
             if (spec.get("send") or flat) and w[0] >= st[-1] - .01: break  # the send card says it
             say(w[0], nextw[i], "C", pre + " ".join("{%s}%s{%s}" % (hot, v[2], base) if q == j else v[2] for q, v in enumerate(g))); i += 1
