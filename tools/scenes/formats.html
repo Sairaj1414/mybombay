@@ -44,15 +44,31 @@ const S={
   b+=T(430,235,104,W,d.art[0],'middle',740)+T(430,350,104,Y,d.art[1],'middle',740)+'</g>'+(ask?G(430,580,.9+.1*q1,R(-450,-122,900,244,40,K)):'')+R(28,498,804,164,28,hit?RED:press?'#d8d8d8':'#efefef')+R(58,528,104,104,20,hit?W:RED)+T(110,595,40,hit?RED:W,'APK','middle',90)+T(190,572,50,hit?W:K,d.file,'start',600)+T(190,630,38,hit?W:'#5a5a5a',hit?'This installs an app':'Tap to open','start',600);
   const sh=hit?14*Math.sin(t*70)*(1-c((t-t2)/.35)):0;
   return o+G(70+sh,640,1,b)+(hit?G(500,880,1+.9*(1-p),`<path d="M-250-170L250 170M250-170L-250 170" stroke="${RED}" stroke-width="58" stroke-linecap="round"/>`):G(800,1270+(press?0:16*(1+Math.sin(t*3.9))),.72,`<path d="M-22 150v-170a24 24 0 0 1 48 0v80l70 14q30 8 26 44l-14 66q-8 40-50 40h-50q-26 0-44-24l-52-76q-14-24 8-34t58 34z" fill="#fff" stroke="#111" stroke-width="11" stroke-linejoin="round"/>`))},
+ // "source": "Post on X, 1 Jan" replaces "Forwarded many times" when we cannot show that it was forwarded
  // {claim, from, to, place, stamp:"OLD CLIP"|"FALSE"|"TRUE", at:[year rolls, stamp], send, end}
  check:t=>{const d=DATA.check,[t1,t2]=d.at||[1.2,3.1],p=c((t-t1)/1.7),yr=Math.round(d.from+(d.to-d.from)*p*p*(3-2*p)),hit=t>t2,good=d.stamp=='TRUE'?'#0b8f4d':RED;
   let[q,y1]=block(120,500,d.claim,K,112,760,4,400);y1=Math.min(Math.max(y1,760),880);
-  let o=R(0,0,1080,1920,0,W)+`<path d="M70 390h860v${y1-340}h-780l-80 70z" fill="${Y}"/>`+T(120,465,42,K,'Forwarded many times')+q;
-  if(t<t1-.2)o+=T(54,y1+420,330,K,'Real?');
+  let o=R(0,0,1080,1920,0,W)+`<path d="M70 390h860v${y1-340}h-780l-80 70z" fill="${Y}"/>`+T(120,465,42,K,d.source||'Forwarded many times')+q;
+  if(t<t1-.2)o+=G(54,y1+420,.96+.04*Math.cos(t*5),T(0,0,330,K,'Real?'));
   else o+=T(70,y1+215,54,K,'Actually from')+`<g style="font-variant-numeric:tabular-nums">`+T(54,y1+520,400,p>=1?good:K,yr,'start',890)+'</g>';
   if(p>=1)o+=block(70,y1+555,d.place,K,62,860,2)[0];
   const k=hit?1+1.1*(1-ease((t-t2)/.18)):0;
   return o+G(640,y1+50,k,R(-290,-82,580,164,10,good,'stroke="#fff" stroke-width="14"')+T(0,38,112,W,d.stamp,'middle',510),-6)+end(t,d)},
+ // {cards:[{at, kind, ...}], send, end}  full-screen cards for TRUE / FALSE checks, each slides over the last one. kinds:
+ //  phone {sms, label, value, at2: second the value appears}   quote {label, text, who}   verdict {claim, stamp, text, who}   todo {head, steps:[[text, second], ...]}
+ proof:t=>{const d=DATA.proof,i=Math.max(0,d.cards.findLastIndex(q=>t>=q.at)),draw=q=>{const a=t-q.at;
+   if(q.kind=='phone'){const hit=t>=q.at2,sh=hit?16*Math.sin(t*70)*(1-c((t-q.at2)/.4)):0;
+    return R(0,0,1080,1920,0,Y)+R(150,380,690,1300,80,K)+R(180,410,630,1240,56,W)+R(400,435,190,34,17,K)
+     +G(495,640,pop(a,.15),R(-280,-110,560,220,36,'#e9e9e9')+T(-245,-40,38,'#5a5a5a','Message from your bank')+T(-245,40,58,K,q.sms,'start',490))
+     +`<g transform="translate(${sh},0)">`+T(495,960,56,K,q.label,'middle',560)+(hit?T(495,1250,330,RED,q.value,'middle',570):T(495,1230,200,'#c4c4c4','. . .','middle'))+'</g>'}
+   if(q.kind=='quote'){const[b,y]=block(70,520,q.text,W,150,860,5,640),k=pop(a,1.3);
+    return R(0,0,1080,1920,0,K)+R(70,385,len(q.label,58)+60,96,14,Y)+T(100,453,58,K,q.label)+b+R(70,y+34,860*ease((a-.5)/.8),16,0,Y)+block(70,y+90,q.who,Y,66,600,3)[0]
+     +G(820,y+190,k,`<circle r="92" fill="#0b8f4d"/><path d="M-42 2l30 32 56-66" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}
+   if(q.kind=='verdict'){const[b,y]=block(70,400,q.claim,K,120,860,3),k=a<.3?0:1+1.1*(1-ease((a-.3)/.18)),[h,z]=block(70,y+370,q.text,K,118,860,4,480);
+    return R(0,0,1080,1920,0,W)+b+G(495,y+185,k,R(-360,-115,720,230,14,q.stamp=='TRUE'?'#0b8f4d':RED)+T(0,56,160,W,q.stamp,'middle',640),-5)+(a>1?h+block(70,z+40,q.who,'#5a5a5a',56,860,2)[0]:'')}
+   return R(0,0,1080,1920,0,Y)+block(70,390,q.head,K,170,860,2)[0]+q.steps.map(([m,at],j)=>G(70+600*(1-ease((t-at)/.35)),800+j*350,t<at?0:1,R(0,0,860,310,36,K)+T(50,205,150,Y,j+1)+block(190,50,m,W,96,620,2,220)[0])).join('')};
+  const p=ease((t-d.cards[i].at)/.3);
+  return(i&&p<1?draw(d.cards[i-1]):'')+`<g transform="translate(${i?1080*(1-p):0},0)">`+draw(d.cards[i])+'</g>'+end(t,d)},
  // {title, msgs:[[area, text, second], ...], send, end}  first message at 0. Areas with a face: Bandra Virar Andheri Dadar Ghatkopar Delhi. Use "captions": false in the spec
  gchat:t=>{const d=DATA.gchat,now=d.msgs.filter(m=>t>=m[2]),last=now.at(-1),talk=t-last[2]<Math.max(1,last[1].length*.055);let y=0,out=[];
   for(const[n,m,at]of now){const z=78,ls=wrap(m,z,720),h=104+ls.length*84,w=Math.max(...ls.map(l=>len(l,z)),len(n,42))+80,me=at==last[2];

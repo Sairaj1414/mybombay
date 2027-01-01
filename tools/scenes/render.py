@@ -1,5 +1,5 @@
 """Render the code-drawn scenes to /tmp/w/<scene>.mp4 (mkdir -p /tmp/w): python3 tools/scenes/render.py [scene ...]
-alert, check, gchat and lure (rule 28) read their facts from /tmp/w/data.json, see tools/flows/test.md"""
+alert, check, gchat, lure and proof (rule 28) read their facts from /tmp/w/data.json, see tools/flows/test.md"""
 import json,os,subprocess,sys
 from concurrent.futures import ProcessPoolExecutor
 HEIST='vault stumps raid evidence web rickshaw offer'.split()
@@ -17,7 +17,7 @@ APOL='npaper npaper2 ntrim ncert nver'.split()
 SLANG='hook codes chat team cute kit'.split()
 SRA='xdesk xorder xblank xdates'.split()
 TIDE='out steps old moon back walker'.split()
-FMT='alert check gchat lure'.split()
+FMT='alert check gchat lure proof'.split()
 DATA='/tmp/w/data.json'
 D=dict(deal=3.4,stack=3.6,door=2.8,trap=3,office=2.6,call=3,deal2=3.4,stack2=3.6,door2=2.8,trap2=3,office2=2.6,call2=3,strip=3.2,clock=3.8,notice=3.2,swarm=3,swarm2=3,queue=3,queue2=3,**{k+v:2.6 for k in HEIST for v in ('','2')},**{k+v:2.6 for k in OFF for v in ('','2')},**{k:2.6 for k in OVER},**{k+v:3 for k in TIDE for v in ('','2')},**{k+v:2.6 for k in GUN for v in ('','2')},**dict.fromkeys(BALC+DINNER+LEO+TUN+ALARM+FILMOFF+BTAXI+APOL,2.6),**dict.fromkeys(SRA,4),**dict.fromkeys(SLANG,5),**dict.fromkeys(FMT,24))
 PAGE=dict(strip='film-cut',clock='film-cut',notice='film-cut',**dict.fromkeys(['swarm','swarm2','queue','queue2'],'helipad'),**{k+v:'bank-heist' for k in HEIST for v in ('','2')},**{k+v:'bank-offline' for k in OFF for v in ('','2')},**dict.fromkeys(OVER,'cricket-over'),**{k+v:'low-tide' for k in TIDE for v in ('','2')},**{k+v:'highway-gun' for k in GUN for v in ('','2')},**dict.fromkeys(BALC,'balcony'),**dict.fromkeys(DINNER,'mayors-dinner'),**dict.fromkeys(LEO,'leopard'),**dict.fromkeys(TUN,'tunnel-heist'),**dict.fromkeys(ALARM,'false-alarm'),**dict.fromkeys(FILMOFF,'film-offline'),**dict.fromkeys(BTAXI,'bike-taxi'),**dict.fromkeys(SLANG,'slang'),**dict.fromkeys(APOL,'film-apology'),**dict.fromkeys(SRA,'sra-order'),**dict.fromkeys(FMT,'formats'))
