@@ -45,6 +45,7 @@ def worker(lines, out, female):
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from faster_whisper import WhisperModel
     tts = ChatterboxMultilingualTTS.from_pretrained(torch.device("cpu")); ear = WhisperModel("small.en", device="cpu", compute_type="int8")
+    digits = [-1] + [i for t, i in ear.hf_tokenizer.get_vocab().items() if re.search(r"\d", t) and not t.startswith("<|")]  # hear "twelve", not "12": number lines failed the match
     tts.prepare_conditionals(f"{HERE}/narrator-{'f' if female else 'm'}.flac", exaggeration=.6)
     audio, words, starts, pos = [], [], [], 0.0
     for line in lines:
@@ -53,7 +54,7 @@ def worker(lines, out, female):
             gc.collect(); ctypes.CDLL("libc.so.6").malloc_trim(0); torch.manual_seed(seed)
             y = tts.generate(line, language_id="en", exaggeration=.6, cfg_weight=.4, temperature=.7)[0].numpy()
             y = librosa.effects.trim(y, top_db=38)[0]
-            segs = ear.transcribe(librosa.resample(y, orig_sr=tts.sr, target_sr=16000), language="en", word_timestamps=True)[0]
+            segs = ear.transcribe(librosa.resample(y, orig_sr=tts.sr, target_sr=16000), language="en", word_timestamps=True, suppress_tokens=digits)[0]
             heard = [(float(w.start), float(w.end), w.word.strip()) for s in segs for w in s.words]
             score = difflib.SequenceMatcher(None, "".join(map(norm, line.split())), "".join(norm(h[2]) for h in heard)).ratio()
             if heard and (best is None or score > best[0]):
