@@ -5,6 +5,7 @@ Never swap the format because another one is easier: the rotation stops posting 
 
 SPEC for all three: `"flat": true, "loop": false, "voice": true`, the same narrator, 20-25 s. ALERT keeps word captions. CHECK and GROUP CHAT add `"captions": false`, their pictures already show the words. `"cards": []` in every beat.
 1. mkdir -p /tmp/w, write /tmp/w/data.json, then `python3 tools/scenes/render.py alert` (or check, gchat) -> /tmp/w/<name>.mp4, 24 s.
+   Times need the voice first: run tools/narrate.py once, read the line starts it prints, put them in "at" and "end", then render. The narrator blurs letters spoken one by one ("O T P"): say "code, password or pin" and show OTP on screen.
 2. Shots play that file in order: give each beat the seconds it covers ("/tmp/w/alert.mp4@0", "@2.5" ...), so nothing jumps back. Set "end" to the second the last beat starts. No story.py "send" here: the send card is in the scene.
 3. story.py, then `python3 tools/qc.py <mp4> --clip` (drawn scenes have no cuts), then look at the grid. Something on screen must change at least every 3 s. Text cut off, overlapping or unreadable on a phone = rebuild.
 
@@ -12,6 +13,8 @@ ALERT: what changes, where, when, what to do instead. Trains, roads, water, powe
   {"alert": {"head": "No locals this Sunday", "stops": ["Dadar", "Kurla", "Mulund"], "shut": [1, 2], "when": "10:30 am|to|3:30 pm", "instead": "Metro or|BEST bus", "at": [3, 7, 12], "send": "Your Sunday plan group", "end": 20}}
   "at" = the seconds at which the line turns red, the time appears and the advice appears: match them to the beats. A beat may also cut to a real photo or official clip for 2-3 s.
   "stops" are 2-6 stations, roads or areas; "shut" = first and last affected. "|" breaks a line. Head says who loses what, in under 6 words.
+  Words for the two panels: "labels": ["Never share", "Money gone? Call"] (default "Shut", "Instead"). Scam alerts open with the lure scene (the fake message itself), then the alert scene for the steps and the help number:
+  {"lure": {"head": "This card can|empty your bank", "art": ["Happy New", "Year 2027!"], "file": "New Year Card.apk", "ask": "It asks you to|install a file", "verdict": "It's an app,|not a card", "at": [4.3, 8.3]}}
 CHECK: a clip, photo or message about Mumbai that people are sharing now. Find the first upload and two separate proofs. Not proven = do not post. Use "FALSE", "TRUE" or "OLD CLIP".
   {"check": {"claim": "The sea has vanished!!", "from": 2027, "to": 2023, "place": "Juhu, low tide", "stamp": "OLD CLIP", "at": [6, 12], "send": "Whoever forwarded it", "end": 20}}
   "at" = the seconds at which the year rolls back and the stamp lands. Between them cut to the two proofs (the clip being checked at most 5 s).

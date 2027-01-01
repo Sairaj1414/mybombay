@@ -140,11 +140,14 @@ def build(spec, out):
         if not groups or len(groups[-1]) == 3 or any(abs(w[0] - s) < .01 for s in st[1:]):
             groups.append([])
         groups[-1].append(w)
-    flat = [w[0] for w in words[1:]] + [T]; i = 0
+    nextw = [w[0] for w in words[1:]] + [T]; i = 0
+    # drawn yellow scenes: black captions with a red word, lower down and without an outline
+    base, hot = (r"\c&H111111&", r"\c&H2F1EE0&") if flat else (COL["w"], COL["y"])
+    pre = r"{\bord0\shad0\an2\pos(495,1550)%s}" % base if flat else ""
     for g in groups if spec.get("voice", True) and spec.get("captions", True) else []:
         for j, w in enumerate(g):
-            if spec.get("send") and w[0] >= st[-1] - .01: break
-            say(w[0], flat[i], "C", " ".join("{%s}%s{%s}" % (COL["y"], v[2], COL["w"]) if q == j else v[2] for q, v in enumerate(g))); i += 1
+            if (spec.get("send") or flat) and w[0] >= st[-1] - .01: break  # the send card says it
+            say(w[0], nextw[i], "C", pre + " ".join("{%s}%s{%s}" % (hot, v[2], base) if q == j else v[2] for q, v in enumerate(g))); i += 1
     style = "&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1"
     open(f"{tmp}/s.ass", "w").write(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
