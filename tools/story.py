@@ -1,6 +1,7 @@
 """STORY REEL (owner's standard style, playbook rule 20): voiceover + a new real shot every ~1 s + big pop-up words + word-by-word captions.
 Usage: python3 tools/story.py spec.json out.mp4        Example spec: tools/story-example.json
 spec: {"tag": "CIVIC", "music": "alert", "calm": false, "poll": ["METRO", "ROAD"], "beats": [beat, ...]}      beats and length: playbook rules 23 and 26, 30 s cap
+"y": 1300 on a beat = centre of its cards (default 960): move them off the thing people should look at; the captions of that beat move down to 1500-1570
 "send": "YOUR OFFICE GROUP" -> the last beat shows "SEND THIS TO / YOUR OFFICE GROUP" (rule 28; replaces "poll": 2 comments on 145 Reels)
 "captions": false = no word captions (gchat scenes: the bubbles already show every word)
 "flat": true ON A BEAT = no zoom, shake, flash or dark gradient, black captions: put it on each beat that shows a drawn scene (alert, check, proof ...), never on the first beat
@@ -136,7 +137,7 @@ def build(spec, out):
         at = [a if not w else next((x[0] for x in words if a - .01 <= x[0] < e and norm(x[2]) == norm(w)), None) for w, _ in b["cards"]]
         assert None not in at, f"card word not spoken in: {b['say']!r}"
         for (_, text), c0, c1 in zip(b["cards"], at, at[1:] + [e]):
-            say(c0, c1 - .02, "B", ("" if c0 == 0 else r"{\fad(250,0)}" if calm else POP) + (r"{\pos(495,1450)}" if spec.get("send") and b is beats[-1] else "") + card(text))  # frame 0 shows the hook at full size
+            say(c0, c1 - .02, "B", ("" if c0 == 0 else r"{\fad(250,0)}" if calm else POP) + (r"{\pos(495,1450)}" if spec.get("send") and b is beats[-1] else r"{\an5\pos(495,%d)}" % b["y"] if "y" in b else "") + card(text))  # frame 0 shows the hook at full size
     groups = []
     for w in words:  # captions: up to 3 words, never across two beats
         if not groups or len(groups[-1]) == 3 or any(abs(w[0] - s) < .01 for s in st[1:]):
@@ -145,9 +146,9 @@ def build(spec, out):
     nextw = [w[0] for w in words[1:]] + [T]; i = 0
     # drawn yellow scenes: black captions with a red word, lower down and without an outline
     for g in groups if spec.get("voice", True) and spec.get("captions", True) else []:
-        flat = drawn(beats[max(k for k, x in enumerate(st) if x <= g[0][0] + .01)])
+        gb = beats[max(k for k, x in enumerate(st) if x <= g[0][0] + .01)]; flat = drawn(gb)
         base, hot = (r"\c&H111111&", r"\c&H2F1EE0&") if flat else (COL["w"], COL["y"])
-        pre = r"{\bord0\shad0\an2\pos(495,1550)%s}" % base if flat else ""
+        pre = r"{\bord0\shad0\an2\pos(495,1550)%s}" % base if flat else r"{\an2\pos(495,1570)}" if "y" in gb else ""  # low cards push the captions down
         for j, w in enumerate(g):
             if (spec.get("send") or flat) and w[0] >= st[-1] - .01: break  # the send card says it
             say(w[0], nextw[i], "C", pre + " ".join("{%s}%s{%s}" % (hot, v[2], base) if q == j else v[2] for q, v in enumerate(g))); i += 1
