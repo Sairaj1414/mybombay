@@ -1,5 +1,7 @@
 # mybombay.in PLAYBOOK
 
+**2-15 Jan 2027: rule 28 decides what is posted. Read it and tools/flows/test.md first.**
+
 Read this file fully at the start of EVERY run, follow it, and update the Lessons section at the end (see "How to learn").
 Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/flows/weather.md, tools/flows/cricket.md, tools/flows/night.md (nightly carousel summary). tools/flows/backup.md (evergreen post when a news run finds nothing). tools/flows/clips.md (viral video Reels). tools/flows/story.md = HOW TO MAKE MOST REELS (rule 20), read it every run.
 
@@ -120,6 +122,15 @@ Flows: tools/flows/morning.md (daily morning Reel), tools/flows/news.md, tools/f
     c) SCREEN: internet footage and our own animation together: licensed or original-uploader footage first, animation to explain what no camera saw. Clips opened from other people's posts did not do better (2 of 14 passed 1,000; 4 stopped under 35 views), so never post one unchanged. Never animate a real event as if it were footage.
     d) VOICE: the person's own voice first. Otherwise the new narrator (owner, 2026-12-31): tools/narrate.py, used by story.py and reel.py --voice by itself ("female": true for the female one). Never the old basic voice (edge-tts Neerja/Prabhat). Write the script with expression first (short lines, one feeling each, "So where did it start?"), about 75 words = 27 s, then check every printed "heard:" line for wrong names or words before posting. If the narrator fails to install: "voice": false for that run, and tell the owner. Say "AI voice" in the caption.
     e) LOG the seven numbers and the total in posts/news-log.txt for posted and skipped stories ("SCORE 20+20+0+15+5+5+5=70"), so the night run can check whether high scores really get more views and shares.
+
+28. FORMAT TEST (owner, 2027-01-01, after an audit of 145 Reels: "do whatever changes required now"). Valid 2 to 15 Jan 2027 IST (1 Jan from noon = warm-up, not counted). While valid it OVERRIDES rules 15, 17, 19, 20, 21a, 22, 23g (poll), 24, 25, 26 and the score in 27a.
+    Why: celebrity and politics Reels got views but 0.06-0.07% shares per reach; useful, safety and "is this true?" Reels got about 1.8%. 24 of 43 Reels since 26 Dec used other people's video, and Instagram may stop recommending accounts that mostly repost.
+    a) THREE FORMATS ONLY, 3 Reels a day at most, one per slot: ALERT, CHECK, GROUP CHAT. How to make each and which slot gets which: tools/flows/test.md. Nothing else is posted: no cricket, weather, speeches, celebrity news, cards or carousels. Rule 26 has ended; the hourly, morning, night, weather and cricket tasks stay off.
+    b) GATE, all three must be yes: 1 can you name who sends this to whom? 2 does it change someone's day, settle a real rumour, or tease an area? 3 is at least 80% of the screen our own graphics, text and voice? One no = skip. An empty slot is fine.
+    c) KEEP THE SAME so only the format changes: 20-25 s, the male narrator, one "send" ending, no "poll", first frame at full size.
+    d) Other people's video: only the clip being checked, at most 5 s, faces of private people blurred, or with written permission. Never footage from another Mumbai page.
+    e) All fact, freshness, sensitive, licence and duplicate checks stay.
+    f) JUDGE by median at 72 h, never by the best Reel. Pass marks: shares per reach 1.5%, under 40% of Reels below 200 views, watch 45% of length, 5 follows per 1,000 reached. After 15 Jan post nothing until the owner has chosen.
 
 ## Known limits
 - Instagram connector (mcp.ai): owner upgraded to Pro on 2026-12-16 (1,000 calls/day). Old Basic plan was 30 calls/day, resets 03:00 UTC (08:30 IST). One post = 3-4 calls

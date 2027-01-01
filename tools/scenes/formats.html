@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}svg{display:block}text{font-family:Inter,'Inter Black',sans-serif;font-weight:900;letter-spacing:-.02em}</style><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Rule 28 templates: alert, check, gchat, one family: yellow, black, white, signal red, Inter Black only. Facts come from DATA (tools/flows/test.md).
+// Safe zone: tags end at y 320; text stays x 60-930 and above y 1560 (Instagram's own buttons and caption cover the rest). "end" = second the send card starts.
+let DATA={};
+const Y='#ffd600',K='#111',W='#fff',RED='#e01e2f',cx=document.createElement('canvas').getContext('2d');
+const c=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-c(x))**3,pop=(t,a,d=.3)=>{const p=c((t-a)/d);return p==0?0:p<.7?1.05*p/.7:1.05-.05*(p-.7)/.3};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const len=(s,z)=>{cx.font=`900 ${z}px Inter,'Inter Black',sans-serif`;return cx.measureText(s).width*.98};
+const fit=(s,z,w)=>Math.min(z,z*w/len(s,z));
+const T=(x,y,z,f,s,a='start',w=870)=>`<text x="${x}" y="${y}" font-size="${fit(s,z,w)}" fill="${f}" text-anchor="${a}">${esc(s)}</text>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const G=(x,y,k,b,r=0)=>k<=0?'':`<g transform="translate(${x},${y}) rotate(${r}) scale(${k})">${b}</g>`;
+const wrap=(s,z,w)=>{if(String(s).includes('|'))return s.split('|').flatMap(q=>wrap(q,z,w));const o=[''];for(const v of String(s).split(' ')){const n=(o.at(-1)+' '+v).trim();if(len(n,z)>w&&o.at(-1))o.push(v);else o[o.length-1]=n}return o};
+// biggest size at which the text fits the box (w wide, h high) in at most n lines; "|" in the text forces a line break
+const block=(x,y,s,f,max,w,n,h=1e4)=>{let z=max;while(z>40&&(wrap(s,z,w).length*z*.94>h||wrap(s,z,w).length>n||wrap(s,z,w).some(l=>len(l,z)>w)))z-=4;const l=wrap(s,z,w);return[l.map((v,i)=>T(x,y+z*.76+i*z*.94,z,f,v,'start',w)).join(''),y+l.length*z*.94,z]};
+const bridge=(x,y,k,f)=>{let o='';for(let i=1;i<9;i++)o+=`<path d="M0 ${-200+i*12}L${i*23} 0M0 ${-200+i*12}L${-i*23} 0" stroke="${f}" stroke-width="4"/>`;return G(x,y,k,o+`<path d="M-9 0L0-215 9 0z" fill="${f}"/>`+R(-205,-4,410,12,0,f))};
+const end=(t,d)=>{if(!d.end||t<d.end)return'';const p=ease((t-d.end)/.35);return`<g transform="translate(0,${1920*(1-p)})">`+R(0,0,1080,1920,0,Y)+T(70,520,76,K,'Send this to')+block(70,560,d.send,K,190,850,4,650)[0]+bridge(290,1480,1,K)+T(70,1560,46,K,'@mybombay.in')+'</g>'};
+// one character per area, recognisable without its name; x,y = chin
+const P={bandra:'#ff5c8a',virar:'#3d8bff',andheri:'#21b573',dadar:'#ff8a1f',ghatkopar:'#a06bff',delhi:'#e01e2f'};
+const face=(name,x,y,k,t,talk)=>{const n=name.toLowerCase(),col=P[n]||Y,b=Math.sin(t*6)*(talk?6:2),m=talk?14+22*Math.abs(Math.sin(t*11)):8,S='stroke="#111" stroke-width="12" stroke-linejoin="round"';
+ let o=`<path d="M-230 440v-180c0-150 80-210 230-210s230 60 230 210v180z" fill="${col}" ${S}/>`+R(-45,-10,90,90,30,'#b8743f',S)+`<g transform="translate(0,${b})">`+`<path d="M-165-130c0-130 70-190 165-190s165 60 165 190S95 50 0 50s-165-50-165-180z" fill="#cf8a50" ${S}/>`;
+ const eyes='<circle cx="-62" cy="-125" r="15" fill="#111"/><circle cx="62" cy="-125" r="15" fill="#111"/>',hair=h=>`<path d="${h}" fill="#1b1b1b" ${S}/>`;
+ o+={bandra:hair('M-175-150c-40-150 60-240 175-230s215 80 175 230c-30-70-60-90-175-100s-145 30-175 100z')+R(-140,-165,125,82,34,'#111')+R(15,-165,125,82,34,'#111')+R(-20,-145,40,14,0,'#111')+`<path d="M-118-148l40 0-22 46z" fill="#fff" opacity=".35"/>`,
+  virar:hair('M-170-170c0-120 80-170 170-170s170 50 170 170c-60-50-280-50-340 0z')+eyes+`<path d="M-95-170q33-22 66-4M29-174q33-18 66 4" stroke="#111" stroke-width="12" fill="none"/><path d="M150-210q34 50 0 72-34-22 0-72z" fill="#7fd3ff" ${S}/>`,
+  andheri:`<path d="M-172-175c0-120 80-165 172-165s172 45 172 165z" fill="#fff" ${S}/>`+R(-200,-190,400,34,17,'#111')+eyes,
+  dadar:hair('M-168-180c10-100 80-150 168-150s158 50 168 150c-50-60-90-70-168-70s-118 10-168 70z')+eyes+'<circle cx="-62" cy="-125" r="48" fill="none" stroke="#111" stroke-width="10"/><circle cx="62" cy="-125" r="48" fill="none" stroke="#111" stroke-width="10"/><path d="M-14-125h28" stroke="#111" stroke-width="10"/><path d="M-80-50q80-50 160 0-80 26-160 0z" fill="#111"/>',
+  ghatkopar:hair('M-170-160c-10-130 70-180 170-180s180 50 170 180c-30-40-50-60-60-90-80 30-200 20-240 10-10 40-20 60-40 80z')+eyes+`<path d="M-172-130c0-280 344-280 344 0" fill="none" ${S}/>`+R(-200,-165,52,96,24,RED,S)+R(148,-165,52,96,24,RED,S),
+  delhi:`<path d="M-175-165c0-140 80-185 175-185s175 45 175 185z" fill="${RED}" ${S}/><circle cx="0" cy="-368" r="38" fill="#fff" ${S}/>`+R(-190,-215,380,54,27,'#fff',S)+eyes}[n]||hair('M-170-170c0-120 80-170 170-170s170 50 170 170c-60-50-280-50-340 0z')+eyes;
+ return G(x,y,k,o+`<ellipse cx="0" cy="-22" rx="${34+m*.3}" ry="${m}" fill="#5a1220" ${S}/></g>`)};
+const S={
+ // {head, stops:[2-6 names], shut:[first,last], when, instead, at:[line goes red, time, instead], send, end}
+ alert:t=>{const d=DATA.alert,n=d.stops.length,[h,y1]=block(70,360,d.head,K,190,860,2),top=y1+80,bot=1340,YY=i=>top+(bot-top)*i/(n-1),[a,b]=d.shut,[t1,t2,t3]=d.at||[.4,1.3,2.3],p=ease((t-t1)/.9);
+  let o=R(0,0,1080,1920,0,Y)+h+R(86,top,28,bot-top,0,K)+R(80,YY(a),40,Math.max(0,(YY(b)-YY(a))*p),0,RED);
+  d.stops.forEach((s,i)=>{const off=i>=a&&i<=b&&p>=(i-a)/Math.max(1,b-a)-.01,z=fit(s,66,360);
+   o+=`<circle cx="100" cy="${YY(i)}" r="36" fill="${off?RED:W}" stroke="${K}" stroke-width="12"/>`+(off?`<path d="M-14-14l28 28M14-14l-28 28" transform="translate(100,${YY(i)})" stroke="#fff" stroke-width="11" stroke-linecap="round"/>`:'')+T(170,YY(i)+z*.36,66,off?RED:K,s,'start',360)});
+  const q=ease((t-t2)/.4),u=ease((t-t3)/.4),mid=(top+bot)/2;
+  return o+`<g transform="translate(${560*(1-q)},0)">`+R(560,top-36,520,mid-top+6,0,K)+T(600,top+34,40,W,'Shut')+block(600,top+54,d.when,Y,110,320,3,mid-top-90)[0]+'</g>'
+   +`<g transform="translate(${560*(1-u)},0)">`+R(560,mid-10,520,bot-mid+46,0,W)+T(600,mid+60,40,K,'Instead')+block(600,mid+80,d.instead,K,100,320,3,bot-mid-70)[0]+'</g>'+end(t,d)},
+ // {claim, from, to, place, stamp:"OLD CLIP"|"FALSE"|"TRUE", at:[year rolls, stamp], send, end}
+ check:t=>{const d=DATA.check,[t1,t2]=d.at||[1.2,3.1],p=c((t-t1)/1.7),yr=Math.round(d.from+(d.to-d.from)*p*p*(3-2*p)),hit=t>t2,good=d.stamp=='TRUE'?'#0b8f4d':RED;
+  let[q,y1]=block(120,500,d.claim,K,112,760,4,400);y1=Math.min(Math.max(y1,760),880);
+  let o=R(0,0,1080,1920,0,W)+`<path d="M70 390h860v${y1-340}h-780l-80 70z" fill="${Y}"/>`+T(120,465,42,K,'Forwarded many times')+q;
+  if(t<t1-.2)o+=T(54,y1+420,330,K,'Real?');
+  else o+=T(70,y1+215,54,K,'Actually from')+`<g style="font-variant-numeric:tabular-nums">`+T(54,y1+520,400,p>=1?good:K,yr,'start',890)+'</g>';
+  if(p>=1)o+=block(70,y1+555,d.place,K,62,860,2)[0];
+  const k=hit?1+1.1*(1-ease((t-t2)/.18)):0;
+  return o+G(640,y1+50,k,R(-290,-82,580,164,10,good,'stroke="#fff" stroke-width="14"')+T(0,38,112,W,d.stamp,'middle',510),-6)+end(t,d)},
+ // {title, msgs:[[area, text, second], ...], send, end}  first message at 0. Areas with a face: Bandra Virar Andheri Dadar Ghatkopar Delhi. Use "captions": false in the spec
+ gchat:t=>{const d=DATA.gchat,now=d.msgs.filter(m=>t>=m[2]),last=now.at(-1),talk=t-last[2]<Math.max(1,last[1].length*.055);let y=0,out=[];
+  for(const[n,m,at]of now){const z=78,ls=wrap(m,z,720),h=104+ls.length*84,w=Math.max(...ls.map(l=>len(l,z)),len(n,42))+80,me=at==last[2];
+   out.push([y,h,yy=>G(70,yy,at?pop(t,at):1,R(0,0,w,h,36,me?W:'#3a3a3a')+T(40,64,42,me?K:(P[n.toLowerCase()]||Y),n)+ls.map((l,i)=>T(40,140+i*84,z,me?K:'#cfcfcf',l,'start',760)).join(''))]);y+=h+24}
+  const shift=Math.max(0,y-24-580);
+  return R(0,0,1080,1920,0,K)+T(70,425,84,Y,d.title,'start',860)+out.filter(([a])=>a-shift>=-1).map(([a,,f])=>f(470+a-shift)).join('')
+   +R(0,1120,1080,800,0,Y)+face(last[0],420,1500,1.0*(last[2]?.85+.15*pop(t,last[2]):1),t,talk)+end(t,d)}
+};
+function go(n,t){document.getElementById('s').innerHTML=S[n](t)}
+</script>

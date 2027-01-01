@@ -1,4 +1,5 @@
 # STORY REEL flow (owner rule 20): the page's standard Reel
+2-15 Jan 2027: rule 28 and tools/flows/test.md decide the format; this file is only the how-to for story.py.
 Why (22 Reels measured 22 Dec 2026): Instagram showed each to ~115 accounts and stopped. Average watch 4-6 s, almost no shares, video or photo alike.
 The first 2 s and a reason to share/comment decide whether it goes further.
 GATE: owner rule 27 decides what is made (python3 tools/score.py, 65+ of 100). The 0-6 score and "4+" below are only background.
